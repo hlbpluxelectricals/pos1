@@ -29,7 +29,7 @@ app/         → Supabase-backed version (cloud database, real multi-user accoun
 
 ## 3. Supabase version (`/app`)
 1. Create a free Supabase project.
-2. SQL Editor → run in order: `app/supabase/migrations/001` … `011` (in order).
+2. SQL Editor → run in order: `app/supabase/migrations/001` … `012` (in order).
 3. Authentication → turn **off** public sign-ups. Create the administrator with email `admin@hlbplux.local` (the sign-in page turns the username `admin` into this address). First user becomes Super Admin.
    Note: Supabase's minimum password length is 6 by default, so `12345` may be refused there; use at least 6 characters.
 4. Authentication → URL Configuration → set Site URL to your GitHub Pages URL.
@@ -95,3 +95,6 @@ Read `app/docs/DATA_RETENTION.md`. In short: use the Supabase version on a paid 
 - **Customers → Accounts** is the general overview of loyalty points, credit limits, available credit and debt for every customer, with receive-payment buttons and export.
 - **Owner protection.** The owner account cannot be disabled, deleted, demoted or have its password reset by anyone else; only the owner can create Super Administrators, clear data or restore backups, and change *Settings → Security & Protection*: automatic sign-out after inactivity, failed-sign-in lock, minimum password length, largest discount without price permission, and an amount above which refunds and deletions need a second approver (owner or manager).
 - **Dashboard → Access Control** lists sensitive activity from the last 7 days (failed sign-ins, refunds, deleted orders, price changes, permission and password changes, stock write-offs, restores).
+
+## Brands
+Products now have an optional **Brand**. Choose an existing brand or type a **New brand** when adding or editing a product (or import a *Brand* column). Under **Products → Brands** you can add, rename and delete brands (a brand with products cannot be deleted; renaming updates all its products) and click a brand to list its products. The product table has a Brand column (switch it on or off under *Columns*), a brand filter, and brand search; brand also appears on the POS list, stock levels, product record, exports, the *Sales by brand* report and a brand filter on *Sales by product*.
