@@ -29,7 +29,7 @@ app/         → Supabase-backed version (cloud database, real multi-user accoun
 
 ## 3. Supabase version (`/app`)
 1. Create a free Supabase project.
-2. SQL Editor → run in order: `app/supabase/migrations/001` … `012` (in order).
+2. SQL Editor → run in order: `app/supabase/migrations/001` … `013` (in order).
 3. Authentication → turn **off** public sign-ups. Create the administrator with email `admin@hlbplux.local` (the sign-in page turns the username `admin` into this address). First user becomes Super Admin.
    Note: Supabase's minimum password length is 6 by default, so `12345` may be refused there; use at least 6 characters.
 4. Authentication → URL Configuration → set Site URL to your GitHub Pages URL.
@@ -98,3 +98,11 @@ Read `app/docs/DATA_RETENTION.md`. In short: use the Supabase version on a paid 
 
 ## Brands
 Products now have an optional **Brand**. Choose an existing brand or type a **New brand** when adding or editing a product (or import a *Brand* column). Under **Products → Brands** you can add, rename and delete brands (a brand with products cannot be deleted; renaming updates all its products) and click a brand to list its products. The product table has a Brand column (switch it on or off under *Columns*), a brand filter, and brand search; brand also appears on the POS list, stock levels, product record, exports, the *Sales by brand* report and a brand filter on *Sales by product*.
+
+## Photos, tax, phones
+- **Product photos**: *Add* and *Edit Product* have **Take or choose photo** (on a phone this opens the camera or gallery). Photos are resized to a small JPEG, stored with the product and shown in the product table (tap to enlarge), the POS list and the product record. Remove or change a photo any time (the change is recorded in the audit log).
+- **Tax is optional**: nothing is added or shown until a rate is entered in *Settings → Tax rate*. Leave it empty for no tax. Each receipt keeps the rate it was sold at. A tax rate that was only the old default (15%) is switched off automatically when you update.
+- **No expiry dates**: the shop sells non-perishable goods, so expiry fields, columns, warnings and the Expired write-off reason are removed.
+- **Current Sale** starts empty; the Pay button is disabled until something is added.
+- **Phone friendly**: bottom navigation bar (Dashboard, POS, Products, Customers, Menu), larger touch targets, 16 px inputs (no zoom on iPhone), forms open as bottom sheets, the POS cart bar and messages sit above the nav bar.
+- **Install on a phone** (when hosted on GitHub Pages / any https address): open the site in Chrome (Android) or Safari (iPhone) and choose *Add to Home screen*. It opens full screen like an app and still loads when the connection drops. Files: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`.

@@ -1,0 +1,15 @@
+{
+  "name": "HLB PLUX Enterprise POS",
+  "short_name": "HLB POS",
+  "description": "Point of sale and business management for HLB PLUX Enterprise",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
