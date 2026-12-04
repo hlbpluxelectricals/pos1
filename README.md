@@ -128,3 +128,9 @@ Products now have an optional **Brand**. Choose an existing brand or type a **Ne
 - **Sharing**: with the shared cloud connected (see `CLOUD_SETUP.md`) messages reach every device within a few seconds, and two people sending at the same moment never lose a message. No new SQL is needed. Without the cloud, chat works only between people who sign in on the same device.
 - **Limits**: the latest 1,000 messages and the latest 80 photos are kept; older ones are dropped automatically to keep the shared data light. "Read" status is remembered per device. Direct messages are hidden by the app, but they are stored in the same encrypted shop data as everything else, so treat Chat as a work tool and not for secrets.
 
+## Click-to-display sections, codes and activity access
+- **Dashboard**: *Recent Activity*, *Recent Stock Movements* and *Sensitive activity* are collapsed. Click the heading to open or close it. **Inventory**: *Stock by Category* works the same way.
+- **Three different codes**: products are `PRD-0001`, customers are `CUS-0001` and receipts stay `HLB-000232` (already printed on receipts). Customer codes are assigned automatically to every existing and new customer, are never reused, and show in the customer list, the customer record, search and the customer export. Old product labels `HLB-0001` still scan.
+- **Administrator activity is private**: only a Super Admin can see what Super Admins did, in the Audit Log, dashboard feeds, user activity records, activity report, exports and the stock register's *By* column.
+- **Who can see activity** (Roles & Permissions, under *Activity & audit*): the *Audit Logs* module controls the Audit Log page, *View user activity records* controls the per-user logs, and the new *See Recent Activity on the dashboard* and *See Sensitive activity on the dashboard* control those dashboard sections. Existing roles keep what they could already see; Super Admins have all of them.
+
