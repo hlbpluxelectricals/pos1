@@ -69,7 +69,6 @@ begin
 end $$;
 
 grant execute on function sync_versions(text), sync_get(text, jsonb), sync_save(text, jsonb, jsonb, text), sync_snapshot(text, text) to anon, authenticated;
-notify pgrst, 'reload schema';  -- makes the new functions available straight away
 
 -- After running this script, open the app -> "Connect to cloud" and follow the steps there.
 -- The app will show you one more line to run (it stores the fingerprint of your shop key).
