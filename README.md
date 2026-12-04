@@ -106,3 +106,6 @@ Products now have an optional **Brand**. Choose an existing brand or type a **Ne
 - **Current Sale** starts empty; the Pay button is disabled until something is added.
 - **Phone friendly**: bottom navigation bar (Dashboard, POS, Products, Customers, Menu), larger touch targets, 16 px inputs (no zoom on iPhone), forms open as bottom sheets, the POS cart bar and messages sit above the nav bar.
 - **Install on a phone** (when hosted on GitHub Pages / any https address): open the site in Chrome (Android) or Safari (iPhone) and choose *Add to Home screen*. It opens full screen like an app and still loads when the connection drops. Files: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`.
+
+## Shared cloud data (one place, every device)
+`index.html` can now share its data through your own Supabase project, encrypted, with live updates between devices and a safe-save rule that stops two devices overwriting each other. Follow `CLOUD_SETUP.md`; run `cloud-setup.sql` once. Without it the app keeps working as before, saving on the one device.
