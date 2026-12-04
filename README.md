@@ -118,3 +118,13 @@ Products now have an optional **Brand**. Choose an existing brand or type a **Ne
 - **Receipt logo** – the HLB PLUX logo prints at the top of every receipt (a dark-lettered copy so it reads on white paper and thermal printers).
 - **Editable receipt details** – Settings → *Receipt Details* (Super Admin / owner only): address, phone, email, website, Tax ID, extra header lines, footer message, and show/hide for logo, cashier, customer and barcode. Includes a live preview and *Reset to default*.
 - Added a browser-tab icon and iPhone home-screen title; `sw.js` cache bumped to v2 so devices pick up the new version.
+
+## Chat and message notifications
+- **Chat** (People → Chat; on a phone, *More → Chat*) is open to every active user, whatever their role or permissions.
+- **Team chat**: one shared conversation for all staff, for work talk. Everyone can read and write in it.
+- **Direct messages**: a Super Admin can message any active user individually. The user finds it under *From administrators* and can reply. Other users cannot start direct messages with each other, and a direct message is only shown to the two people in it.
+- **Photos**: the paperclip button attaches a photo (on a phone it opens the camera or gallery). Photos are resized before sending; tap one to enlarge or download it.
+- **The bell in the top bar now counts unread messages only** (no more stock alert there). The number goes away when you open the conversation; tapping the bell opens the newest unread one. The same count shows beside *Chat* in the menu and as a dot on *More* on phones. A small pop-up announces each new message, and the browser tab title shows the count.
+- **Sharing**: with the shared cloud connected (see `CLOUD_SETUP.md`) messages reach every device within a few seconds, and two people sending at the same moment never lose a message. No new SQL is needed. Without the cloud, chat works only between people who sign in on the same device.
+- **Limits**: the latest 1,000 messages and the latest 80 photos are kept; older ones are dropped automatically to keep the shared data light. "Read" status is remembered per device. Direct messages are hidden by the app, but they are stored in the same encrypted shop data as everything else, so treat Chat as a work tool and not for secrets.
+
