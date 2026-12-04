@@ -1,6 +1,6 @@
 // Keeps the app opening when the connection drops: always tries the network first (so updates arrive),
 // falls back to the last copy. Business data is stored in the browser's own database, not here.
-const CACHE = 'hlb-pos-v3';
+const CACHE = 'hlb-pos-v4';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

@@ -134,3 +134,6 @@ Products now have an optional **Brand**. Choose an existing brand or type a **Ne
 - **Administrator activity is private**: only a Super Admin can see what Super Admins did, in the Audit Log, dashboard feeds, user activity records, activity report, exports and the stock register's *By* column.
 - **Who can see activity** (Roles & Permissions, under *Activity & audit*): the *Audit Logs* module controls the Audit Log page, *View user activity records* controls the per-user logs, and the new *See Recent Activity on the dashboard* and *See Sensitive activity on the dashboard* control those dashboard sections. Existing roles keep what they could already see; Super Admins have all of them.
 
+## Keeping the site out of search engines
+The site asks search engines not to list it: `index.html` (and `app/index.html`) carry a *noindex, nofollow* tag, `robots.txt` disallows everything, and `_headers` sends the same instruction on hosts that support it (Netlify, Cloudflare Pages). Upload `robots.txt` and `_headers` next to `index.html`. Keep the site address private and never post it publicly. This stops well-behaved crawlers such as Google and Bing, but it is not a lock: the sign-in and your private data are what protect the business.
+
