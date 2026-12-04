@@ -109,3 +109,12 @@ Products now have an optional **Brand**. Choose an existing brand or type a **Ne
 
 ## Shared cloud data (one place, every device)
 `index.html` can now share its data through your own Supabase project, encrypted, with live updates between devices and a safe-save rule that stops two devices overwriting each other. Follow `CLOUD_SETUP.md`; run `cloud-setup.sql` once. Without it the app keeps working as before, saving on the one device.
+
+---
+
+## Recent updates
+
+- **Phone "More" menu** – a slide-up sheet that lists only what is not already on the bottom bar (Receipts, Inventory, Suppliers, Expenses, Reports and the admin pages), plus Change password and Sign out. Shows a red badge for low-stock items. Swipe the top of the sheet down, tap outside it, or press Esc to close.
+- **Receipt logo** – the HLB PLUX logo prints at the top of every receipt (a dark-lettered copy so it reads on white paper and thermal printers).
+- **Editable receipt details** – Settings → *Receipt Details* (Super Admin / owner only): address, phone, email, website, Tax ID, extra header lines, footer message, and show/hide for logo, cashier, customer and barcode. Includes a live preview and *Reset to default*.
+- Added a browser-tab icon and iPhone home-screen title; `sw.js` cache bumped to v2 so devices pick up the new version.
