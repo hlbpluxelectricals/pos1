@@ -20,6 +20,7 @@ app/         → Supabase-backed version (cloud database, real multi-user accoun
 ## 2. Signing in
 - The site opens on a **sign-in page**.
 - Administrator: username **`admin`**, password **`12345`**.
+- Every user has a **username** (3–30 letters, numbers, dot, dash or underscore; not case-sensitive; must be unique) and an email. They can sign in with either one. Set the username when creating a user in **Users → New User**, and change it later with **Users → Username**. Existing users were given a username automatically from the part of their email before the `@` (for example `akosua@hlbplux.com` → `akosua`). Changing a username does not affect the user's password, sales or activity history.
 - After signing in, a banner asks you to change the default password. You can change it any time from **Password** in the sidebar.
 - The administrator sets or resets other users' passwords in **Users → Password**. A user whose password was set by an administrator must choose their own at next sign-in.
 - Five wrong attempts lock sign-in for 30 seconds. Passwords are stored only as salted SHA-256 hashes in the browser; failed and successful sign-ins appear in Audit Logs.
