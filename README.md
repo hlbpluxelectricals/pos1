@@ -20,7 +20,6 @@ app/         → Supabase-backed version (cloud database, real multi-user accoun
 ## 2. Signing in
 - The site opens on a **sign-in page**.
 - Administrator: username **`admin`**, password **`12345`**.
-- Every user has a **username** (3–30 letters, numbers, dot, dash or underscore; not case-sensitive; must be unique) and an email. They can sign in with either one. Set the username when creating a user in **Users → New User**, and change it later with **Users → Username**. Existing users were given a username automatically from the part of their email before the `@` (for example `akosua@hlbplux.com` → `akosua`). Changing a username does not affect the user's password, sales or activity history.
 - After signing in, a banner asks you to change the default password. You can change it any time from **Password** in the sidebar.
 - The administrator sets or resets other users' passwords in **Users → Password**. A user whose password was set by an administrator must choose their own at next sign-in.
 - Five wrong attempts lock sign-in for 30 seconds. Passwords are stored only as salted SHA-256 hashes in the browser; failed and successful sign-ins appear in Audit Logs.
@@ -42,11 +41,6 @@ app/         → Supabase-backed version (cloud database, real multi-user accoun
 
 ## Features
 Dashboard with any period (today … custom range) · POS with barcode entry, discounts, split payments, hold/resume · receipts (58mm/80mm/A4, searchable numbers like `HLB-000232`) · refunds, change order user, delete order (permission + audit) · inventory with shop/warehouse stock and adjustments · customers, suppliers, expenses · CSV/Excel/JSON import with column mapping · reports with PDF/Excel/CSV export · users, roles, granular and Premium POS permissions · audit log · light/dark mode.
-
-## Roles
-- **Roles & Permissions** (needs the *Manage roles* permission): **+ New role** (name, description, and which role to copy permissions from), tick module and special permissions then **Save role**, **Edit name & description**, and **Delete role** (custom roles with no users only).
-- Every role can be renamed, including the built-in ones (for example Cashier → Till Operator, Accountant → Finance Officer). Renaming updates every user who has the role and keeps its permissions. Renamed built-in roles keep their behaviour (for example, a renamed Manager can still approve refunds and discounts). The only exception is **Super Admin**, whose name is fixed; its description can still be edited.
-- Role names cannot contain quotes, `&`, `<`, `>` or backslash.
 
 ## Customer & product records
 - **Customers → click a name**: full record with purchases (every receipt and item), products bought, loyalty points history and the credit account ledger. Edit details, set the **credit limit** (needs the *Set customer credit limits* permission), receive payments, adjust points.
@@ -143,3 +137,11 @@ Products now have an optional **Brand**. Choose an existing brand or type a **Ne
 ## Keeping the site out of search engines
 The site asks search engines not to list it: `index.html` (and `app/index.html`) carry a *noindex, nofollow* tag, `robots.txt` disallows everything, and `_headers` sends the same instruction on hosts that support it (Netlify, Cloudflare Pages). Upload `robots.txt` and `_headers` next to `index.html`. Keep the site address private and never post it publicly. This stops well-behaved crawlers such as Google and Bing, but it is not a lock: the sign-in and your private data are what protect the business.
 
+## Desktop program and working offline
+A desktop version of the same system can be installed on shop computers. It works with no internet, backs up to the computer by itself, and merges with the shared cloud as soon as internet returns. The website works the same way after its first visit. Step-by-step instructions are in `DESKTOP_APP.md`. The sources are in the `desktop` folder and the installers are built by the *Build desktop app* workflow in `.github/workflows`.
+
+## Usernames and editable roles
+- **Username**: every user has a username (3 to 20 letters, numbers, dots, dashes or underscores). People sign in with it; an email still works if the user has one. Existing users received one automatically (for example `ama` from `ama@hlbplux.com`). *Users → Edit* changes a person's name and username. Email is optional when adding a user.
+- **Roles can be edited, including the built-in ones**: *Roles & Permissions → pick a role (Cashier, Accountant, …) → Edit name & description* renames it and updates every user who has it, with their access unchanged. Tick or untick the boxes and press *Save role* to change what the role can do. A role with no users can be deleted. Only Super Admin is protected.
+- The orange **+ New** control in the top bar has been removed. Each page keeps its own add button.
+- **Offline codes never repeat**: each computer has its own device number, so receipts (`HLB-420001`), customers (`CUS-D42-001`) and products (`PRD-D42-001`) created while offline are different on every computer. See `CLOUD_SETUP.md`.

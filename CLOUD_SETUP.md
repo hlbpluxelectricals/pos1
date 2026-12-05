@@ -25,9 +25,14 @@ Do this once, on the computer:
 Change a product price on the computer. Within about 5 seconds the phone shows it (the top bar shows *Synced*). Make a sale on the phone; the computer shows the sale and the reduced stock.
 
 ## What to expect
-- **Selling needs a connection.** A sale is only confirmed once it is saved to the shared cloud, so two devices can never sell the same stock twice or reuse a receipt number. If the connection is down, the cart is kept and you are told the sale was not saved.
-- **Two devices saving at the same instant**: the second one is told *Another device saved at the same moment, so your last change was not kept. Please check and repeat it.* Nothing is overwritten silently.
-- **Other changes while offline** are kept on the device and are replaced by the cloud data when it reconnects, so reconnect before doing important work.
-- **Backups**: Settings → Shared Cloud → *Create cloud backup* (kept permanently in Supabase). Also keep downloading a backup file from Settings → Data & Backup. Restore steps for a cloud backup are at the bottom of `cloud-setup.sql`.
+- **You can keep selling with no internet.** On the desktop program (and on a phone or computer that already has the site open), sales, new customers, stock changes and everything else keep working. They are kept on that device and uploaded automatically as soon as the connection returns. The top bar shows *Offline: saved on this device only* until then.
+- **Changes from different devices are combined, never overwritten.** When a device reconnects, its sales, customers, expenses and stock changes are merged with what the other devices did meanwhile. Stock is added up correctly (if two computers sell the same item while offline, both sales are taken off the stock). You see *Changes from another device were combined with yours.*
+- **No repeated numbers while offline.** Every computer gets its own device number the first time it connects (the cloud makes sure no two computers share one). While a computer is offline, everything it creates carries that number, so two offline computers can never produce the same code:
+  - receipts: `HLB-420001`, `HLB-880001` (online sales keep the normal `HLB-000233`);
+  - customers: `CUS-D42-001`, `CUS-D88-001` (online customers keep `CUS-0005`);
+  - products without a typed barcode: `PRD-D42-001`, `PRD-D88-001` (online products keep `PRD-0009`).
+  These codes stay as they are after reconnecting. In the very rare case two devices still clash, the later one is renumbered automatically and you are told to reprint the receipt.
+- **If two people change the very same field of the very same record while apart** (for example the price of one product), the cloud's version is kept for that one field.
+- **Backups**: the desktop program also saves a backup file on the computer by itself (see `DESKTOP_APP.md`). Settings → Shared Cloud → *Create cloud backup* (kept permanently in Supabase). Also keep downloading a backup file from Settings → Data & Backup. Restore steps for a cloud backup are at the bottom of `cloud-setup.sql`.
 - **Limits**: this mode sends whole sections of data on each change. It suits one shop with a few devices and a moderate history. For many devices, many years of sales and the 10-year plan, the next step is the full database version (`app/`), which stores each sale as its own record.
 - **Privacy**: the app encrypts everything before sending it, so Supabase only holds scrambled text. Anyone who gets the shop key can read the data, so treat it like a password.
