@@ -43,6 +43,11 @@ app/         → Supabase-backed version (cloud database, real multi-user accoun
 ## Features
 Dashboard with any period (today … custom range) · POS with barcode entry, discounts, split payments, hold/resume · receipts (58mm/80mm/A4, searchable numbers like `HLB-000232`) · refunds, change order user, delete order (permission + audit) · inventory with shop/warehouse stock and adjustments · customers, suppliers, expenses · CSV/Excel/JSON import with column mapping · reports with PDF/Excel/CSV export · users, roles, granular and Premium POS permissions · audit log · light/dark mode.
 
+## Roles
+- **Roles & Permissions** (needs the *Manage roles* permission): **+ New role** (name, description, and which role to copy permissions from), tick module and special permissions then **Save role**, **Edit name & description**, and **Delete role** (custom roles with no users only).
+- Every role can be renamed, including the built-in ones (for example Cashier → Till Operator, Accountant → Finance Officer). Renaming updates every user who has the role and keeps its permissions. Renamed built-in roles keep their behaviour (for example, a renamed Manager can still approve refunds and discounts). The only exception is **Super Admin**, whose name is fixed; its description can still be edited.
+- Role names cannot contain quotes, `&`, `<`, `>` or backslash.
+
 ## Customer & product records
 - **Customers → click a name**: full record with purchases (every receipt and item), products bought, loyalty points history and the credit account ledger. Edit details, set the **credit limit** (needs the *Set customer credit limits* permission), receive payments, adjust points.
 - **Credit sales**: choose *Credit* at the POS for a customer; it is blocked above the available credit (limit minus balance). Part-payment now is supported.
