@@ -49,6 +49,14 @@ Dashboard with any period (today … custom range) · POS with barcode entry, di
 - **Inventory → click a product**: stock history (every sale, refund, adjustment, import), sales by receipt, and which customers bought it. Edit name, category, SKU/barcode, unit, prices and reorder level; quantities change only through *Adjust stock*.
 - Past receipts always keep the price and product name they were sold at.
 
+## Send SMS to customers
+- **People → Send SMS** (also a button on the Customers page). Choose who: all customers, those who owe money, those with loyalty points, those who bought recently or have not bought for N days, or customers you tick yourself. Extra numbers can be pasted in. Phone numbers are cleaned automatically (`024 555 0101` → `233245550101`); numbers that are not usable are skipped and listed, and duplicates are merged.
+- Write the message with placeholders `{name}`, `{balance}`, `{points}`, `{business}`. The page shows the character count, how many SMS each customer gets, an approximate credit total and a live preview. The GH₵ sign switches an SMS to Unicode (70 characters instead of 160); one click replaces it with GHS.
+- **Sending** needs an account with an SMS provider (credit is bought from them): **Arkesel** or **mNotify**. In *Send SMS → Settings* choose the provider, paste the API key and the registered Sender ID. These details are stored on that computer only. **Test mode** (the default) sends nothing and costs nothing so you can practise.
+- A confirmation shows the count and an example before anything is sent. A progress bar, failure reasons and *Try the failed again* follow. *History* lists sends from that computer; every send on any computer is also written to the Audit Logs (`SMS_SENT`).
+- **Permissions:** Roles & Permissions has a new **Send SMS** module: View = see the page and history, Create = send, Edit = change provider settings. Super Admin and Manager get it automatically.
+- The **desktop program** talks to the provider itself. In a web browser the provider must allow direct calls from web pages; if it does not, the page says so and you send from the desktop program.
+
 ## Product columns and the stock register
 - **Inventory → Products**: choose which columns to show with **Columns** (SKU, supplier, shelf/location, cost, price, shop, warehouse, total, total in, total out, reorder level, expiry, date added, status). Click a price, cost, reorder level or location in the table to edit it in place (Enter saves, Esc cancels; below-cost prices are refused).
 - **Receive stock** (supplier, invoice no., unit cost, shop or warehouse, optional weighted-average cost and supplier balance) and **Issue stock** (damaged, expired, lost, returned, internal use, samples) record every entry and exit. Sales, refunds, imports, adjustments and deleted products are recorded too.

@@ -20,6 +20,17 @@ const info = () => {
   return { dir: backupDir(), last, count: fl.length };
 };
 
+// Sending SMS: the page asks this program to call the SMS provider (no browser restrictions apply here).
+// Only the two supported providers may be called.
+const SMS_HOSTS = ['sms.arkesel.com', 'api.mnotify.com'];
+ipcMain.handle('hlb:http', async (e, rq) => {
+  const u = new URL(String(rq && rq.url));
+  if (u.protocol !== 'https:' || !SMS_HOSTS.includes(u.hostname)) throw new Error('This address is not allowed');
+  const method = rq.method === 'GET' ? 'GET' : 'POST';
+  const { net } = require('electron');
+  const r = await net.fetch(u.toString(), { method, headers: rq.headers || {}, body: method === 'POST' ? String(rq.body || '') : undefined });
+  return { ok: r.ok, status: r.status, text: (await r.text()).slice(0, 20000) };
+});
 ipcMain.handle('hlb:info', () => info());
 ipcMain.handle('hlb:open', () => { fs.mkdirSync(backupDir(), { recursive: true }); return shell.openPath(backupDir()); });
 ipcMain.handle('hlb:backup', (e, json) => {

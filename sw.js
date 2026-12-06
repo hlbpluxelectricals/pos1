@@ -1,7 +1,7 @@
 // Lets the website open with no internet: the program files are saved on first visit, and every later visit
 // uses the network when available (so updates arrive) and the saved copy when not.
 // Business data is stored in the browser's own database, not here.
-const CACHE = 'hlb-pos-v5';
+const CACHE = 'hlb-pos-v7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'vendor/xlsx.full.min.js',
   'vendor/fonts/inter-latin-400-normal.woff2', 'vendor/fonts/inter-latin-500-normal.woff2', 'vendor/fonts/inter-latin-600-normal.woff2', 'vendor/fonts/inter-latin-700-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(
