@@ -146,3 +146,6 @@ A desktop version of the same system can be installed on shop computers. It work
 - The orange **+ New** control in the top bar has been removed. Each page keeps its own add button.
 - **Offline codes never repeat**: each computer has its own device number, so receipts (`HLB-420001`), customers (`CUS-D42-001`) and products (`PRD-D42-001`) created while offline are different on every computer. See `CLOUD_SETUP.md`.
 - **Offline work is never lost**: the computer remembers what it last shared with the cloud even after the program is closed or refreshed, so everything entered offline is uploaded and merged when the internet returns. Offline receipts carry an orange *Offline* tag.
+
+## Expenses on the dashboard
+The **Expenses** card on the dashboard now has its own permission, *See Expenses on the dashboard* (Roles & Permissions, group *Stock, cost & data*). It no longer depends on the profit permission, so a person can see expenses without seeing Gross or Net Profit. Everyone who already existed has it switched on; a Super Admin can switch it off for any role (tick/untick, then *Save role*) or for one person (*Users → Permissions*). The Expenses page itself is still controlled by the *Expenses* module permission.
