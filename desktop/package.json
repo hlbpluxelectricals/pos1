@@ -1,7 +1,7 @@
 {
   "name": "hlb-plux-pos-desktop",
   "productName": "HLB PLUX POS",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "HLB PLUX Enterprise POS - desktop version that works without internet",
   "author": "HLB PLUX Enterprise",
   "main": "main.js",
