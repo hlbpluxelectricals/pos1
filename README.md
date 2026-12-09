@@ -57,6 +57,15 @@ Dashboard with any period (today … custom range) · POS with barcode entry, di
 - **Permissions:** Roles & Permissions has a new **Send SMS** module: View = see the page and history, Create = send, Edit = change provider settings. Super Admin and Manager get it automatically.
 - The **desktop program** talks to the provider itself. In a web browser the provider must allow direct calls from web pages; if it does not, the page says so and you send from the desktop program.
 
+## Mobile money payment prompt (Hubtel)
+At the POS, choosing **MoMo** shows a panel: enter the customer's number (filled from the customer if selected), pick the network (suggested from the number), optionally confirm the number with a text code, then **Request payment**. The customer approves on their phone and the sale can only be completed once it shows **Paid**. The reference is saved on the receipt automatically.
+- It needs the **MoMo server** in `momo-server/` (it holds the Hubtel keys, has the fixed IP Hubtel allows, and receives Hubtel's result). Setup steps are in `momo-server/README.md`.
+- **Settings → Mobile money payment prompt:** *Off* (type the reference by hand, as before), *Test mode* (pretend customers, no server, no money) or *Payment prompts through my MoMo server*. In test mode a number ending in 0 declines, ending in 9 never answers, anything else approves after about 6 seconds.
+- **Two ways to take MoMo** (the cashier switches at the top of the MoMo panel; the choice is remembered): **Send prompt to phone** (above) or **Customer pays from own phone**. The second shows the amount, the shop's MoMo number and registered name and the dial instructions (set in Settings), then the cashier types the **Transaction ID** from the confirmation SMS and ticks that the money arrived. Use it whenever Hubtel or the network is down. It also works on its own with no server (Settings mode *Customer pays from their own phone only*).
+- A Transaction ID can be used **once**: the same ID (any capitalisation) is refused on a later sale, which stops one payment SMS being reused. This check also applies to the plain reference box when MoMo prompts are off.
+- Audit Logs record `MOMO_REQUEST`, `MOMO_PAID`, `MOMO_FAILED`, `MOMO_SALE` and `MOMO_SELF` (customer paid from their own phone, confirmed by the cashier; shown as a sensitive action).
+- Split payments still use a typed reference for MoMo lines.
+
 ## Product columns and the stock register
 - **Inventory → Products**: choose which columns to show with **Columns** (SKU, supplier, shelf/location, cost, price, shop, warehouse, total, total in, total out, reorder level, expiry, date added, status). Click a price, cost, reorder level or location in the table to edit it in place (Enter saves, Esc cancels; below-cost prices are refused).
 - **Receive stock** (supplier, invoice no., unit cost, shop or warehouse, optional weighted-average cost and supplier balance) and **Issue stock** (damaged, expired, lost, returned, internal use, samples) record every entry and exit. Sales, refunds, imports, adjustments and deleted products are recorded too.

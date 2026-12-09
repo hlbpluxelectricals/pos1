@@ -1,0 +1,1 @@
+{ "name": "hlb-plux-momo-server", "version": "1.0.0", "private": true, "description": "MoMo payment prompts for HLB PLUX POS via Hubtel", "main": "server.js", "scripts": { "start": "node server.js", "test": "node selftest.js" }, "engines": { "node": ">=18" } }

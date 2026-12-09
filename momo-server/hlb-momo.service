@@ -1,0 +1,18 @@
+[Unit]
+Description=HLB PLUX MoMo payment server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/hlb-momo
+ExecStart=/usr/bin/node /opt/hlb-momo/server.js
+Restart=always
+RestartSec=3
+User=hlbmomo
+# the secret keys live only in /opt/hlb-momo/.env
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/hlb-momo/data
+
+[Install]
+WantedBy=multi-user.target

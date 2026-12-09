@@ -1,0 +1,5 @@
+# Replace pay.yourshop.com with your own address (see README step 4).
+# Caddy gets and renews the https certificate by itself.
+pay.yourshop.com {
+	reverse_proxy 127.0.0.1:8787
+}

@@ -876,7 +876,7 @@ const payUI=(t,qc)=>{const ms=pmOn();if(pay!='Split'&&!ms.some(m=>m.n==pay))pay=
 const btns=`<div class="pm">${ms.map(m=>`<button class="btn ${m.n==pay?'on':''}" onclick="pay='${m.n}';payRef='';go('pos')">${esc(m.n)}</button>`).join('')}${BZ.splitOn?`<button class="btn ${pay=='Split'?'on':''}" onclick="pay='Split';splitInit();go('pos')">Split</button>`:''}</div>`;
 if(pay=='Split')return btns+splitUI(t);if(k=='credit')return btns+creditPanel(t);
 if(k=='cash')return btns+`<div class="dr"><label>Cash received</label><input type="number" min="0" step="0.01" id="tend" value="${tend}" placeholder="0.00" oninput="tend=this.value;upd()"></div><div class="qc">${qc.map(v=>`<button class="btn" onclick="tend=${v};go('pos')">${v}</button>`).join('')}</div><div class="row2"><span>Change due</span><b id="chg">${M(Math.max(0,(+tend||0)-t))}</b></div>`;
-return btns+`<div class="dr"><label>Reference${pmRef(pay)?' *':''}</label><input id="pref" style="width:170px;text-align:left" value="${esc(payRef)}" placeholder="e.g. transaction ID" oninput="payRef=this.value"></div><div class="note">${k=='card'?'Present the card terminal to the customer.':k=='mobile'?'Confirm the customer’s mobile money payment before completing.':'Confirm the transfer has arrived before completing.'}</div>`};
+if(k=='mobile'&&momoPanelOn())return btns+momoPanel(t);return btns+`<div class="dr"><label>Reference${pmRef(pay)?' *':''}</label><input id="pref" style="width:170px;text-align:left" value="${esc(payRef)}" placeholder="e.g. transaction ID" oninput="payRef=this.value"></div><div class="note">${k=='card'?'Present the card terminal to the customer.':k=='mobile'?'Confirm the customer’s mobile money payment before completing.':'Confirm the transfer has arrived before completing.'}</div>`};
 const splitUI=t=>{const paid=sl.reduce((a,l)=>a+(+l.a||0),0),rem=+(t-paid).toFixed(2),ms=pmOn();
 return`<div style="border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0">${sl.map((l,i)=>`<div style="display:grid;grid-template-columns:1fr 90px auto;gap:6px;margin-bottom:6px"><select class="s" onchange="sl[${i}].m=this.value;go('pos')">${ms.map(m=>`<option ${m.n==l.m?'selected':''}>${esc(m.n)}</option>`).join('')}</select><input class="s" type="number" min="0" step="0.01" value="${l.a}" style="text-align:right" onchange="sl[${i}].a=this.value;go('pos')"><button class="btn" onclick="sl.splice(${i},1);go('pos')">×</button>${pmRef(l.m)?`<input class="s" style="grid-column:1/-1" placeholder="Reference *" value="${esc(l.r||'')}" oninput="sl[${i}].r=this.value">`:''}</div>`).join('')}<button class="btn" onclick="splitAdd()">+ Add payment</button>
 <div class="row2" style="margin-top:8px;font-size:13px"><span>Paid</span><b style="color:var(--tx)">${M(paid)}</b></div><div class="row2" style="font-size:13px"><span>${rem>0?'Remaining':'Change due'}</span><b style="color:${rem>0?'var(--red)':'var(--grn)'}">${M(Math.abs(rem))}</b></div></div>`};
@@ -894,8 +894,9 @@ tendered=cashS;over=+(paid-t).toFixed(2);if(over>0)for(let i=lines.length-1;i>=0
 else if(k=='credit'){if(!c)return toast('Select a customer to sell on credit','er');const pn=Math.min(Math.max(+paidNow||0,0),t);credit=+(t-pn).toFixed(2);const e=creditErr(credit);if(e)return toast(e,'er');
 if(pn>0){const cm0=pmOn().find(x=>x.k=='cash')||pmOn().find(x=>x.k!='credit')||{n:'Cash'};lines.push({m:cm0.n,a:pn})}if(credit>0)lines.push({m:pay,a:credit})}
 else if(k=='cash'){if((+tend||0)<t)return toast('Cash received is less than the total','er');lines=[{m:pay,a:t}];tendered=+tend}
-else{if(pmRef(pay)&&!payRef.trim())return toast('Enter the payment reference','er');lines=[{m:pay,a:t,r:payRef.trim()}]}
-const pr={},nm={};for(const id in cart){const p=P[id-1],s0=sh(p);pr[id]=p[3];nm[id]=p[1];p[6]-=cart[id];p[7]=Math.min(p[6],Math.max(0,s0-cart[id]))}
+else if(k=='mobile'&&momoPanelOn()){if(mmVia()=='self'){const e=momoSelfGate(t);if(e)return toast(e,'er');lines=[{m:pay,a:t,r:MM.self.trim()}]}else{const e=momoGate(t);if(e)return toast(e,'er');lines=[{m:pay,a:t,r:MM.txn}]}}
+else{if(pmRef(pay)&&!payRef.trim())return toast('Enter the payment reference','er');if(k=='mobile'){const d=momoDupe(payRef);if(d)return toast('This reference was already used on receipt '+d,'er')}lines=[{m:pay,a:t,r:payRef.trim()}]}
+momoDone();const pr={},nm={};for(const id in cart){const p=P[id-1],s0=sh(p);pr[id]=p[3];nm[id]=p[1];p[6]-=cart[id];p[7]=Math.min(p[6],Math.max(0,s0-cart[id]))}
 const sn=saleNo(),ref=rn({n:sn}),earn=c?Math.floor(t/BZ.earn):0,o={live:1,n:sn,...((CL.on&&!CL.ok)?{off:1}:{}),c:cust,u:meName(),ue:U[me].e,m:pay,it:{...cart},pr,nm,d:gg?+(100*dd/gg).toFixed(6):0,da:dd,rp,rv,credit,earn,pl:lines,tend:tendered,tr:+BZ.vat||0,time:new Date()};
 for(const id in cart){const p=P[id-1];mv(p[0],'Sale',-cart[id],p[6],ref)}
 if(c){if(credit){c[4]+=credit;LG.push({t:o.time,c:c[0],type:'Credit sale',amt:credit,ref,by:meName()})}if(rp){c[3]-=rp;LY.push({t:o.time,c:c[0],type:'Redeemed',pts:-rp,ref,note:'Worth '+M(rv)})}if(earn){c[3]+=earn;LY.push({t:o.time,c:c[0],type:'Earned',pts:earn,ref,note:'On '+M(t)})}}
@@ -934,7 +935,7 @@ return`<div class="card" style="margin-top:14px"><h3>Security & Protection</h3><
 <ul style="color:var(--mut);margin:14px 0 0;padding-left:18px"><li>The owner account cannot be disabled, deleted, demoted or have its password reset by anyone else, and only the owner can create Super Administrators.</li><li>Only the owner can clear data or restore backups.</li><li>Profit, losses and total stock value are hidden from anyone without the matching permission.</li><li>Receipts, ledgers, uploads and the audit log can never be deleted.</li></ul></div>`};
 window.saveSec=e=>{e.preventDefault();if(!isOwner())return false;const f=e.target,v=k=>+f[k].value,r=[['idle',0,240],['maxFail',3,10],['lockSec',10,3600],['minPw',6,32],['maxDisc',0,100],['approveAbove',0,1e6]];for(const[k,a,b]of r){const x=v(k);if(f[k].value===''||!Number.isInteger(x)||x<a||x>b){$('#er').textContent='Check the values: each must be a whole number from '+a+' to '+b+'.';return false}}
 const old=JSON.stringify(BZ.sec);r.forEach(([k])=>BZ.sec[k]=v(k));log('SECURITY_EDIT','Security settings changed');toast('Security settings saved');go('settings');return false};
-const SENS=/LOGIN_FAILED|REFUND|ORDER_DELETED|ORDER_EDIT|PAYMENT_EDIT|PRODUCT_EDIT|ROLE_EDIT|PERMISSIONS|PASSWORD|DATA_RESET|RESTORE|STOCK_OUT|^DELETE|SECURITY|APPROVAL|USER_CHANGE/;
+const SENS=/LOGIN_FAILED|REFUND|ORDER_DELETED|ORDER_EDIT|PAYMENT_EDIT|PRODUCT_EDIT|ROLE_EDIT|PERMISSIONS|PASSWORD|DATA_RESET|RESTORE|STOCK_OUT|^DELETE|SECURITY|APPROVAL|USER_CHANGE|MOMO_MANUAL|MOMO_SELF/;
 const secFeed=()=>{if(!can('dashsens'))return'';const wk=Date.now()-7*864e5,L=vAUD().filter(a=>a[5]&&a[5]>wk&&SENS.test(a[2]));return fold('dsens','Sensitive activity · last 7 days',L.length?tb(['Date','User','Action','Details'],L.slice(0,8).map(a=>[dtt(a[5]),userLnk(a),bd(a[2],/FAILED|DELETED|RESET/.test(a[2])?'er':'wn'),a[3]])):none('Nothing sensitive happened this week.'),0,'margin-top:16px;border-top:1px solid var(--bd);padding-top:12px',L.length)};
 V.settings=()=>_vs()+payCard()+secCard()+dataCard2();
 // ===== brands =====
@@ -1511,6 +1512,132 @@ const smsHistory=()=>{const h=smsLogGet();
 window.smsHist=i=>{const x=smsLogGet()[i];if(!x)return;$('#mo').innerHTML=`<div class="md" style="max-width:560px" onclick="event.stopPropagation()"><h3>Message details</h3><p style="margin-top:0;color:var(--mut)">${dtt(new Date(x.t))} · ${esc(x.by)} · ${x.ok} sent, ${x.fail} failed</p><div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;white-space:pre-wrap;max-height:160px;overflow:auto">${esc(x.msg)}</div><div style="max-height:260px;overflow:auto;margin-top:10px">${tb(['Number','Name','Result'],x.rows.map(r=>[r.to,esc(r.name),r.st=='sent'?bd('Sent','ok'):bd(esc(r.err||'Failed'),'er')]))}</div><div class="act"><button class="btn" onclick="cm()">Close</button></div></div>`;$('#mo').classList.add('show')};
 
 V.sms=()=>`${smsTabs()}${SMS.tab=='History'?smsHistory():smsSendCard()}`;
+
+// ===== MOBILE MONEY PAYMENT PROMPT (Hubtel, via the HLB PLUX MoMo server) =====
+const MMNET=[['mtn-gh','MTN'],['vodafone-gh','Telecel'],['tigo-gh','AirtelTigo']];
+const MMHOW='On MTN dial *170#. On Telecel or AirtelTigo dial *110#. Choose Transfer Money / Pay, enter the number above and the amount, then confirm with the PIN.';
+const mmDef=()=>({mode:'off',url:'',token:'',otp:true,shop:'',shopNum:'',how:MMHOW});
+const mmCfg=()=>{try{return{...mmDef(),...JSON.parse(localStorage.getItem('hlb-momo-cfg')||'{}')}}catch(e){return mmDef()}};
+const momoOn=()=>{const c=mmCfg();return c.mode=='demo'||(c.mode=='server'&&!!c.url&&!!c.token)};   // prompts available
+const momoPanelOn=()=>mmCfg().mode!='off';                                                           // panel shown (prompt and/or customer pays by themselves)
+const mmVia=()=>momoOn()?(['wait','paid','timeout','otp'].includes(MM.st)?'prompt':MM.via||(()=>{try{return localStorage.getItem('hlb-momo-via')}catch(e){return''}})()||'prompt'):'self';
+const mmNetFor=n=>{const p=String(n||'').slice(3,5);return['24','25','53','54','55','59'].includes(p)?'mtn-gh':['20','50'].includes(p)?'vodafone-gh':['26','27','56','57'].includes(p)?'tigo-gh':''};
+const MM0=()=>({st:'idle',phone:'',ch:'',chAuto:true,amt:0,ref:'',txn:'',msg:'',code:'',codeExp:0,codeTry:0,ok:{},t0:0,via:'',self:'',seen:false,by:'',sim:'',simAt:0,demo:false,test:false,shown:''});
+let MM=MM0(),MMT=null,MMN=0;
+const momoSave=()=>{try{if(['wait','paid','timeout'].includes(MM.st)){const{code,...s}=MM;localStorage.setItem('hlb-momo-state',JSON.stringify(s))}else localStorage.removeItem('hlb-momo-state')}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('hlb-momo-state')||'null');if(s&&Date.now()-s.t0<30*60000)MM=Object.assign(MM0(),s,{self:'',seen:false});else localStorage.removeItem('hlb-momo-state')}catch(e){}
+
+const momoApi=async(path,opt={})=>{const c=mmCfg();let r;
+  try{r=await fetch(c.url.replace(/\/+$/,'')+path,{method:opt.method||'GET',headers:{Authorization:'Bearer '+c.token,'Content-Type':'application/json'},body:opt.body?JSON.stringify(opt.body):undefined})}
+  catch(e){throw new Error('Cannot reach the payment server. Check the internet connection and the server address in Settings.')}
+  const j=await r.json().catch(()=>({}));if(r.status==401)throw new Error('The payment server did not accept the access token. Check it in Settings.');if(!r.ok&&!j.ref)throw new Error(j.error||'The payment server refused the request ('+r.status+').');return Object.assign(j,{_http:r.status})};
+
+const mmUsable=()=>{const n=smsNum(MM.phone);return n&&n.startsWith('233')&&n.length==12?n:''};
+const mmBadge=()=>MM.demo||MM.test?'<span class="bg wn" style="margin-left:6px">TEST · no real money</span>':'';
+const mmSwitch=()=>{if(!momoOn())return'';const v=mmVia();return`<div class="pm" style="margin-bottom:10px"><button class="btn ${v=='prompt'?'on':''}" onclick="momoVia('prompt')">Send prompt to phone</button><button class="btn ${v=='self'?'on':''}" onclick="momoVia('self')">Customer pays from own phone</button></div>`};
+const mmSelf=t=>{const c=mmCfg(),amt=M(t);
+  return`${mmSwitch()}<div style="border:1px solid var(--bd);border-radius:10px;padding:10px;background:var(--bg)"><div style="font-size:13px;color:var(--mut)">Ask the customer to send exactly</div><div style="font-size:22px;font-weight:700;margin:2px 0">${amt}</div>
+    ${c.shopNum?`<div style="font-size:13px;color:var(--mut)">to this mobile money number</div><div style="font-size:20px;font-weight:700;letter-spacing:.5px">${esc(c.shopNum)}</div>${c.shop?`<div style="font-size:13px">Name shown: <b>${esc(c.shop)}</b></div>`:''}`:'<div class="err" style="display:block">The shop’s MoMo number is not set yet. An administrator can add it in Settings → Mobile money payment prompt.</div>'}
+    ${c.how?`<div style="font-size:12px;color:var(--mut);margin-top:6px">${esc(c.how)}</div>`:''}</div>
+    <div class="dr"><label>Transaction ID *</label><input id="mm-r" style="width:170px;text-align:left" value="${esc(MM.self)}" placeholder="from the confirmation SMS" autocomplete="off" oninput="MM.self=this.value"></div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" ${MM.seen?'checked':''} onchange="MM.seen=this.checked"> I saw ${amt} arrive (SMS, MoMo app or Hubtel)</label>
+    <div class="note" style="text-align:left">When the money has arrived, press the pay button below.</div>`};
+const mmInner=()=>{const{t}=totals(),amt=M(t),n=mmUsable(),c=mmCfg();
+  if(mmVia()=='self')return mmSelf(t);
+  if(MM.st=='idle'||MM.st=='failed'){
+    if(!MM.phone&&!MM.touched){const cu=CU.find(x=>x[0]==cust);if(cu&&smsNum(cu[1]))MM.phone=cu[1]}
+    if(MM.chAuto&&n&&!MM.ch)MM.ch=mmNetFor(n);
+    return`${mmSwitch()}${MM.st=='failed'?`<div class="err" style="display:block;margin-bottom:8px">${esc(MM.msg)}<div style="margin-top:6px"><a class="lnk" onclick="momoVia('self')">Customer can pay from their own phone instead →</a></div></div>`:''}
+    <div class="dr"><label>Customer’s MoMo number${mmBadge()}</label><input id="mm-p" style="width:170px;text-align:left" inputmode="tel" value="${esc(MM.phone)}" placeholder="024 555 0101" oninput="momoPhone(this.value)"></div>
+    <div class="dr"><label>Network</label><select id="mm-c" class="s" style="width:170px" onchange="MM.ch=this.value;MM.chAuto=false"><option value="">Choose…</option>${MMNET.map(x=>`<option value="${x[0]}" ${MM.ch==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+    <button class="btn p" style="width:100%;margin-top:8px" onclick="momoSend()">Request ${amt} on customer’s phone</button>
+`}
+  if(MM.st=='otp')return`<div class="note" style="text-align:left">A confirmation code was sent to <b>${esc(MM.phone)}</b>. Ask the customer to read it out.${MM.shown?` <b style="color:var(--or)">Test code: ${MM.shown}</b>`:''}</div>
+    <div class="dr"><label>Code from customer</label><input id="mm-o" style="width:120px;text-align:left" inputmode="numeric" maxlength="4" placeholder="••••" onkeydown="if(event.key=='Enter')momoCheckCode()"></div>
+    <div class="act" style="justify-content:flex-start"><button class="btn p" onclick="momoCheckCode()">Confirm</button><button class="btn" onclick="momoReset()">Change number</button></div>`;
+  if(MM.st=='wait')return`<div style="display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:10px"><div class="mmspin"></div><div><b>Waiting for the customer to approve${mmBadge()}</b><div style="color:var(--mut);font-size:13px">${esc(MM.msg)} <span id="mm-t"></span></div><div style="color:var(--mut);font-size:13px">${amt} · ${esc(MM.phone)}</div></div></div>
+    <div class="act" style="justify-content:flex-start;margin-top:8px"><button class="btn" onclick="momoTick(true)">Check now</button><button class="btn" onclick="momoStopWait()">Stop waiting</button></div>`;
+  if(MM.st=='timeout')return`<div class="err" style="display:block">${esc(MM.msg)}</div><div class="act" style="justify-content:flex-start;margin-top:8px"><button class="btn p" onclick="MM.st='wait';MM.t0=Date.now()-60000;momoStart();momoTick(true);momoDraw()">Check again</button><button class="btn" onclick="momoReset()">Start over</button></div>`;
+  if(MM.st=='paid'){const ok=Math.abs(MM.amt-t)<.005;return`<div style="padding:10px;border:1px solid var(--grn);border-radius:10px;background:rgba(26,157,92,.08)"><b style="color:var(--grn)">✓ Paid ${M(MM.amt)}${mmBadge()}</b><div style="color:var(--mut);font-size:13px">From ${esc(MM.phone)} · Ref ${esc(MM.txn)}</div></div>
+    ${ok?'<div class="note">Press the pay button below to complete the sale.</div>':`<div class="err" style="display:block;margin-top:8px">The customer paid ${M(MM.amt)} but the total is now ${amt}. Change the cart back to ${M(MM.amt)}, or refund the customer in your Hubtel dashboard.</div>`}`}
+  return''};
+window.momoPanel=t=>`<div id="mm" style="margin:8px 0">${mmInner()}</div><style>.mmspin{width:22px;height:22px;border:3px solid var(--bd);border-top-color:var(--or);border-radius:50%;animation:mmr 1s linear infinite;flex:none}@keyframes mmr{to{transform:rotate(360deg)}}</style>`;
+window.momoDraw=()=>{const e=$('#mm');if(e)e.innerHTML=mmInner();momoTimer()};
+const momoTimer=()=>{const e=$('#mm-t');if(e&&MM.st=='wait')e.textContent='· '+Math.floor((Date.now()-MM.t0)/1000)+'s'};
+window.momoPhone=v=>{MM.phone=v;MM.touched=true;const n=smsNum(v);if(MM.chAuto&&n){const c=mmNetFor(n);if(c){MM.ch=c;const s=$('#mm-c');if(s)s.value=c}}};
+window.momoReset=()=>{momoStop();MM=Object.assign(MM0(),{ok:MM.ok});momoSave();momoDraw()};
+window.momoVia=v=>{try{localStorage.setItem('hlb-momo-via',v)}catch(e){}MM.via=v;if(MM.st=='failed'||MM.st=='idle'){MM=Object.assign(MM0(),{ok:MM.ok,via:v,phone:MM.phone,ch:MM.ch,touched:MM.touched,chAuto:MM.chAuto});momoSave()}momoDraw()};
+
+window.momoSend=async()=>{const n=mmUsable(),c=mmCfg();
+  if(!n)return toast('Enter a valid mobile money number, for example 024 555 0101','er');
+  if(!MM.ch)return toast('Choose the customer’s network','er');
+  const{t}=totals();if(!(t>0))return toast('Add products to the cart first','er');
+  if(c.otp&&!MM.ok[n]){
+    if(!smsReady())return toast('Set up SMS first (People → Send SMS), or switch off the confirmation code in Settings.','er');
+    MM.code=String(1000+Math.floor(Math.random()*9000));MM.codeExp=Date.now()+5*60000;MM.codeTry=0;MM.shown='';
+    try{const e=await smsSend(smsCfg(),[n],'Your '+BZ.name+' payment code is '+MM.code+'. Tell it to the cashier to continue. If you did not ask to pay, ignore this.');if(e)return toast(e,'er')}catch(x){return toast(x.message,'er')}
+    if(smsCfg().prov=='demo')MM.shown=MM.code;MM.st='otp';return momoDraw()}
+  momoRequest()};
+window.momoCheckCode=()=>{const v=($('#mm-o')||{}).value||'',n=mmUsable();
+  if(Date.now()>MM.codeExp){MM.st='failed';MM.msg='The code expired. Start again.';return momoDraw()}
+  if(v.trim()==MM.code){MM.ok[n]=1;MM.code='';MM.shown='';return momoRequest()}
+  if(++MM.codeTry>=3){MM.st='failed';MM.msg='Wrong code entered 3 times. Start again.';MM.code='';return momoDraw()}
+  toast('That code is not right','er')};
+async function momoRequest(){
+  const c=mmCfg(),{t}=totals(),n=mmUsable();
+  Object.assign(MM,{st:'wait',amt:+(+t).toFixed(2),ref:'',txn:'',msg:'Sending the prompt…',t0:Date.now(),by:U[me].n,demo:c.mode=='demo',test:false,sim:'',simAt:0});
+  momoSave();momoDraw();momoStart();
+  log('MOMO_REQUEST',U[me].n+' asked '+M(MM.amt)+' from '+n.slice(0,5)+'•••••'+n.slice(-2)+' ('+(MMNET.find(x=>x[0]==MM.ch)||[])[1]+')'+(MM.demo?' [TEST]':''));
+  try{
+    if(MM.demo){const l=n.slice(-1);MM.sim=l=='0'?'decline':l=='9'?'silent':'approve';MM.simAt=Date.now()+(MM.sim=='decline'?5000:6000);MM.ref='DEMO'+Date.now().toString(36).toUpperCase();MM.msg='Prompt sent (test). Waiting for the customer to approve.';momoSave()}
+    else momoApply(await momoApi('/api/pay',{method:'POST',body:{amount:MM.amt,phone:n,channel:MM.ch,description:BZ.name+' sale',idem:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}}))
+  }catch(e){MM.st='failed';MM.msg=e.message;momoStop();momoSave()}
+  momoDraw()}
+function momoApply(r){
+  if(r.mode=='test')MM.test=true;MM.ref=r.ref||MM.ref;
+  if(r.status=='paid'){if(MM.st!='paid'){MM.st='paid';MM.txn=r.ext||r.txn||r.ref;MM.msg='Paid';momoStop();log('MOMO_PAID',M(MM.amt)+' received · ref '+MM.txn+(MM.demo||MM.test?' [TEST]':''));toast('Payment received: '+M(MM.amt))}}
+  else if(r.status=='failed'||r.status=='refunded'){MM.st='failed';MM.msg=r.message||'The payment did not go through.';momoStop();log('MOMO_FAILED',M(MM.amt)+' · '+MM.msg)}
+  else{MM.msg=r.message||MM.msg}
+  momoSave()}
+const momoStop=()=>{clearInterval(MMT);MMT=null};
+const momoStart=()=>{momoStop();MMN=0;MMT=setInterval(()=>{MMN++;momoTimer();if(MMN%3==0)momoTick()},1000)};
+window.momoStart=momoStart;
+window.momoTick=async force=>{
+  if(MM.st!='wait')return momoStop();
+  const age=Date.now()-MM.t0;
+  try{
+    if(MM.demo){if(Date.now()>=MM.simAt){if(MM.sim=='approve')momoApply({status:'paid',txn:'TEST-'+MM.ref.slice(-6),mode:'test'});else if(MM.sim=='decline')momoApply({status:'failed',message:'The customer declined the payment (test).'})}}
+    else if(MM.ref)momoApply(await momoApi('/api/pay/'+MM.ref+(force?'?verify=1':'')))
+  }catch(e){if(force)toast(e.message,'er')}
+  if(MM.st=='wait'&&age>150000){MM.st='timeout';MM.msg='No answer from the customer yet. If they say they approved, press Check again before trying anything else, so they are not charged twice.';momoStop();momoSave()}
+  momoDraw()};
+window.momoStopWait=()=>{if(!confirm('Stop waiting? If the customer approves later, the money still arrives. Use Check again to see it.'))return;MM.st='timeout';MM.msg='Stopped waiting. If the customer approved, press Check again.';momoStop();momoSave();momoDraw()};
+
+// checks used by the Pay button
+window.momoGate=t=>{if(MM.st!='paid')return MM.st=='wait'?'Still waiting for the customer to approve on their phone.':'Request the MoMo payment first, and wait until it shows Paid.';if(Math.abs(MM.amt-t)>.005)return'The customer paid '+M(MM.amt)+' but the total is '+M(t)+'. Make them match first.';if(Date.now()-MM.t0>30*60000)return'This payment is more than 30 minutes old. Check the Hubtel dashboard.';return''};
+window.momoDupe=r=>{r=String(r||'').trim().toLowerCase();if(!r)return'';const o=SL.find(o=>(o.pl||[]).some(l=>String(l.r||'').trim().toLowerCase()==r));return o?'#'+o.n:''};
+window.momoSelfGate=t=>{const r=(MM.self||'').trim();if(r.length<6)return'Enter the Transaction ID from the customer’s confirmation SMS (at least 6 characters).';if(!/^[A-Za-z0-9\-_.\/]+$/.test(r))return'The Transaction ID should have only letters and numbers.';const d=momoDupe(r);if(d)return'This Transaction ID was already used on receipt '+d+'. Each payment can be used once.';if(!MM.seen)return'Tick the box to confirm you saw '+M(t)+' arrive.';return''};
+window.momoDone=()=>{if(pmKind(pay)!='mobile'||!momoPanelOn())return;
+  if(mmVia()=='self'){log('MOMO_SELF','Customer paid from own phone · ref '+(MM.self||'').trim()+' · cashier confirmed receipt');MM.self='';MM.seen=false;momoSave()}
+  else if(MM.st=='paid'){log('MOMO_SALE','Sale paid by MoMo · '+M(MM.amt)+' · ref '+MM.txn);momoStop();MM=Object.assign(MM0(),{ok:MM.ok});momoSave()}};
+
+// ---------- Settings card ----------
+const momoCard=()=>{if(!perm('Settings','E'))return'';const c=mmCfg();
+  return`<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Mobile money payment prompt ${momoOn()?bd(c.mode=='demo'?'Test mode':'On','ok'):bd('Off','in')}</h3>
+  <p style="color:var(--mut);margin-top:0">Lets the cashier press one button so the customer gets the MoMo approval prompt on their phone. Needs the HLB PLUX MoMo server and your Hubtel account. Kept on <b>this computer only</b>.</p>
+  <div class="set"><div style="grid-column:1/-1"><label>How should MoMo work at checkout?</label><select id="mmc-m" onchange="momoCfgSave(true)"><option value="off" ${c.mode=='off'?'selected':''}>Off: cashier types the transaction ID by hand (as before)</option><option value="self" ${c.mode=='self'?'selected':''}>Customer pays from their own phone only (no prompts, no server)</option><option value="demo" ${c.mode=='demo'?'selected':''}>Test mode: pretend customers, no server, no real money</option><option value="server" ${c.mode=='server'?'selected':''}>Payment prompts through my MoMo server</option></select></div>
+  ${c.mode=='server'?`<div><label>Server address</label><input id="mmc-u" value="${esc(c.url)}" placeholder="https://pay.yourshop.com"></div><div><label>Access token</label><input id="mmc-t" type="password" autocomplete="off" value="${esc(c.token)}" placeholder="The POS_TOKEN from the server"></div>`:''}
+  ${c.mode=='server'||c.mode=='demo'?`<label style="display:flex;gap:8px;align-items:center;grid-column:1/-1"><input type="checkbox" id="mmc-o" ${c.otp?'checked':''}> Confirm the customer’s number with a text code before sending the prompt (uses Send SMS; protects people from unwanted prompts)</label>`:''}
+  ${c.mode!='off'?`<div style="grid-column:1/-1;border-top:1px solid var(--bd);padding-top:10px"><b>When the customer pays from their own phone</b><div style="color:var(--mut);font-size:13px">Shown to the customer at checkout. Use this when Hubtel or the network is down.</div></div><div><label>Shop MoMo number</label><input id="mmc-sn" value="${esc(c.shopNum)}" placeholder="e.g. 024 555 0101"></div><div><label>Registered name (what the customer sees)</label><input id="mmc-sh" value="${esc(c.shop)}" placeholder="e.g. HLB PLUX ENTERPRISE"></div><div style="grid-column:1/-1"><label>Instructions for the customer</label><textarea id="mmc-hw" style="width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);min-height:64px">${esc(c.how)}</textarea><small style="color:var(--mut)">Check the dial codes with each network and edit if needed.</small></div>`:''}</div>
+  ${c.mode=='demo'?'<p class="note" style="text-align:left;padding:0">In test mode: a number ending in <b>0</b> declines, ending in <b>9</b> never answers, anything else approves after about 6 seconds.</p>':''}
+  <div class="err" id="mmc-e"></div><div class="act" style="justify-content:flex-start"><button class="btn p" onclick="momoCfgSave()">Save</button>${c.mode=='server'?'<button class="btn" onclick="momoConn()">Test connection</button>':''}</div></div>`};
+window.momoCfgSave=redraw=>{if(!$('#mmc-m'))return;const c=mmCfg(),n={...c,mode:$('#mmc-m').value};
+  if($('#mmc-u'))n.url=$('#mmc-u').value.trim();if($('#mmc-t'))n.token=$('#mmc-t').value.trim();if($('#mmc-o'))n.otp=$('#mmc-o').checked;if($('#mmc-sn')){n.shopNum=$('#mmc-sn').value.trim();n.shop=$('#mmc-sh').value.trim();n.how=$('#mmc-hw').value.trim()}
+  if(!redraw&&n.mode=='server'){const e=[];if(!/^https:\/\//.test(n.url))e.push('The server address must start with https://');if(n.token.length<16)e.push('Paste the access token (POS_TOKEN) from your server.');if(e.length){$('#mmc-e').innerHTML=e.join('<br>');return}}
+  localStorage.setItem('hlb-momo-cfg',JSON.stringify(n));if(!redraw)log('UPDATE','Mobile money payment prompt set to '+n.mode);momoReset();go('settings');if(!redraw)toast('Saved')};
+window.momoConn=async()=>{momoCfgSave(true);try{const r=await momoApi('/api/ping');toast('Connected. The server is in '+r.mode.toUpperCase()+' mode.')}catch(e){toast(e.message,'er')}};
+{const _vs3=V.settings;V.settings=()=>_vs3()+momoCard()}
+if(MM.st=='wait')momoStart();
 
 initAuth();
 </script></body></html>
