@@ -57,14 +57,32 @@ Dashboard with any period (today … custom range) · POS with barcode entry, di
 - **Permissions:** Roles & Permissions has a new **Send SMS** module: View = see the page and history, Create = send, Edit = change provider settings. Super Admin and Manager get it automatically.
 - The **desktop program** talks to the provider itself. In a web browser the provider must allow direct calls from web pages; if it does not, the page says so and you send from the desktop program.
 
+## Stock changes happen only in Inventory
+- **Products** is for product details (name, category, brand, supplier, prices). It has **no** stock controls: no opening stock when adding a product, no Adjust button, no reorder-level or shelf-location editing, and no quantity or reorder columns in the products import. The product page shows stock read-only with a **Manage stock in Inventory** button.
+- **Inventory** is the only place to change quantities: **Receive stock**, **Issue stock**, **Adjust**, a new **Import → Stock quantities** (matched by SKU / barcode, quantities are *added* to current stock and recorded in the Stock Movement Register), and **click-to-edit Reorder level and Shelf location** in the stock table. Whatever is done there shows on the product side automatically.
+- New products start with 0 stock. Add quantity with Inventory → Receive stock (or Import → Stock quantities).
+
+## "Other: type your own" on every reason and category
+- **Expenses** (Category), **Refund**, **Stock adjustment**, **Issue stock**, **Change user / Delete order / Change payment method** reasons: each list ends with **+ Other: type your own…**. Typing a reason of 3+ letters saves it with the record (symbols such as < > & quotes are removed).
+- Typed reasons and categories are **remembered**: they appear in the list next time (and in the expense-category report filter), so the lists grow by themselves. The existing Notes box is unchanged.
+
 ## Mobile money payment prompt (Hubtel)
 At the POS, choosing **MoMo** shows a panel: enter the customer's number (filled from the customer if selected), pick the network (suggested from the number), optionally confirm the number with a text code, then **Request payment**. The customer approves on their phone and the sale can only be completed once it shows **Paid**. The reference is saved on the receipt automatically.
-- It needs the **MoMo server** in `momo-server/` (it holds the Hubtel keys, has the fixed IP Hubtel allows, and receives Hubtel's result). Setup steps are in `momo-server/README.md`.
+- It needs the **MoMo server** in `momo-server/` (it holds the Hubtel keys, has the fixed IP Hubtel allows, and receives Hubtel's result). Setup is one script: see `momo-server/README.md` (Quick setup). The installer prints a connection code that you paste in Settings.
 - **Settings → Mobile money payment prompt:** *Off* (type the reference by hand, as before), *Test mode* (pretend customers, no server, no money) or *Payment prompts through my MoMo server*. In test mode a number ending in 0 declines, ending in 9 never answers, anything else approves after about 6 seconds.
 - **Two ways to take MoMo** (the cashier switches at the top of the MoMo panel; the choice is remembered): **Send prompt to phone** (above) or **Customer pays from own phone**. The second shows the amount, the shop's MoMo number and registered name and the dial instructions (set in Settings), then the cashier types the **Transaction ID** from the confirmation SMS and ticks that the money arrived. Use it whenever Hubtel or the network is down. It also works on its own with no server (Settings mode *Customer pays from their own phone only*).
 - A Transaction ID can be used **once**: the same ID (any capitalisation) is refused on a later sale, which stops one payment SMS being reused. This check also applies to the plain reference box when MoMo prompts are off.
 - Audit Logs record `MOMO_REQUEST`, `MOMO_PAID`, `MOMO_FAILED`, `MOMO_SALE` and `MOMO_SELF` (customer paid from their own phone, confirmed by the cashier; shown as a sensitive action).
 - Split payments still use a typed reference for MoMo lines.
+
+### Hubtel directly from the shop computer (no server, no monthly cost)
+In the Windows program: **Settings → Mobile money payment prompt → Hubtel directly from this computer.**
+1. Enter the **API ID**, **API Key**, the **Collection Account Number** (the *Collection* account, not Disbursement) and a **callback address** (any https web address of yours; Hubtel requires one, the program reads the result itself).
+2. Press **Find this shop's IP** and send that IP to Hubtel to be **allowed**, and ask Hubtel to switch on **Receive Money** for your keys.
+3. Press **Test connection**. It says whether Hubtel accepts the keys and the IP, then **Save**, then try a payment of GHS 1.
+- The key is stored **encrypted by Windows** on that computer and is never shown again or sent to the screen. This option does not exist in the website version.
+- If the internet provider changes the shop's IP, payments say *IP not allowed*; send Hubtel the new IP.
+- The POS asks Hubtel for the result every few seconds (Hubtel's status check) instead of using a server.
 
 ## Product columns and the stock register
 - **Inventory → Products**: choose which columns to show with **Columns** (SKU, supplier, shelf/location, cost, price, shop, warehouse, total, total in, total out, reorder level, expiry, date added, status). Click a price, cost, reorder level or location in the table to edit it in place (Enter saves, Esc cancels; below-cost prices are refused).

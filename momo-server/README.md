@@ -1,5 +1,37 @@
 # HLB PLUX MoMo payment server
 
+> **You may not need this at all.** The Windows program can now talk to Hubtel directly (Settings → Mobile money payment prompt → *Hubtel directly from this computer*), with no server and no monthly cost. This server is only for shops that want the website version to take MoMo prompts too, or that have a fixed IP/server anyway.
+
+## Quick setup (recommended): about 15 minutes, no technical skills
+
+You need: a small cloud server (about US$5-6 a month) and the file **hlb-momo-install.sh**.
+
+1. **Create the server.** At DigitalOcean, Hetzner or Vultr create a server with **Ubuntu 24.04**, the smallest size, in Europe (Frankfurt or London is fine). Choose a password for it. Wait one minute until it shows an IP address.
+2. **Open its console in your browser.** On the provider's website click the server, then **Console** (or "Launch Droplet Console"). Log in as `root` with the password. No other program is needed.
+3. **Put the installer on the server.** In the console type `nano hlb-momo-install.sh` and press Enter. Open the file `hlb-momo-install.sh` on your computer in Notepad, select all, copy, then paste into the console (right-click > Paste). Press **Ctrl+O**, **Enter**, then **Ctrl+X** to save.
+4. **Run it:** type `sudo bash hlb-momo-install.sh` and press Enter. It asks only two things:
+   - *Web address*: just press **Enter**. A free one is created for you.
+   - *Hubtel details*: if you don't have them yet, press **Enter** three times. It starts in TEST mode (pretend customers).
+5. **Copy the connection code** it prints at the end (the long line starting `HLBMOMO:`).
+6. **In the POS:** Settings > Mobile money payment prompt > *Payment prompts through my MoMo server*, paste the code, press **Connect**. Done. Try a payment with a pretend number (ending 1 approves, 0 declines).
+
+**Going live later**
+- Run `hlb-momo ip` on the server and give that address to Hubtel to be allowed.
+- When Hubtel confirms, run `hlb-momo keys` (paste your Hubtel details) and then `hlb-momo live`.
+- First real payment: GHS 1 with your own number.
+
+**Handy commands** (type them in the server console): `hlb-momo code` (show the connection code again), `hlb-momo status`, `hlb-momo logs`, `hlb-momo test` (back to pretend payments).
+To update the program later, run the newest installer again. Your settings and keys are kept.
+
+> The *access token* is not something Hubtel gives you. The installer makes it for you and hides it inside the connection code, so you never have to find or type it.
+>
+> If the free web address ever fails to get its security certificate, buy a cheap domain, point an **A record** (for example `pay`) to the server's IP, and run the installer again, typing that address at the first question.
+
+---
+
+## Manual setup (advanced)
+The rest of this page is the manual way. Most people should use the quick setup above.
+
 The cashier presses **Request payment**. The customer gets the MoMo approval prompt on their phone. When they enter their PIN, the POS shows **Paid** and the sale completes.
 
 This small server is the go-between. It keeps your Hubtel keys safe (they never touch the shop computers), asks Hubtel to send the prompt, and receives Hubtel's answer.
