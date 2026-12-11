@@ -4,6 +4,9 @@ contextBridge.exposeInMainWorld('hlbDesktop', {
   backup: json => ipcRenderer.invoke('hlb:backup', json),
   openFolder: () => ipcRenderer.invoke('hlb:open'),
   http: rq => ipcRenderer.invoke('hlb:http', rq),
+  printers: () => ipcRenderer.invoke('hlb:printers'),
+  printHtml: o => ipcRenderer.invoke('hlb:printHtml', o),
+  printPage: o => ipcRenderer.invoke('hlb:printPage', o),
   hubtel: {
     info: () => ipcRenderer.invoke('hlb:hubtel:info'),
     save: c => ipcRenderer.invoke('hlb:hubtel:save', c),

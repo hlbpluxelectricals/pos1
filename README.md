@@ -57,6 +57,15 @@ Dashboard with any period (today … custom range) · POS with barcode entry, di
 - **Permissions:** Roles & Permissions has a new **Send SMS** module: View = see the page and history, Create = send, Edit = change provider settings. Super Admin and Manager get it automatically.
 - The **desktop program** talks to the provider itself. In a web browser the provider must allow direct calls from web pages; if it does not, the page says so and you send from the desktop program.
 
+## Importing files: administrators only
+Only a **Super Admin** (or the owner) can import files. The Import button is hidden for everyone else (products, customers, suppliers, expenses and stock quantities), and the import window refuses to open or run for anyone who is not an administrator, whatever role permissions they have.
+
+## Printing straight to the printer
+- **When a sale is paid, the receipt prints immediately** and the POS stays ready for the next customer. There is no receipt screen in between. If the printer fails (off, unplugged), the sale is still saved and the receipt screen opens so nothing is lost.
+- **Settings → Printing** (top of the page, per computer): choose the **printer** (list of the printers installed in Windows, *Refresh list* to reload), the **receipt paper** (58 mm, 80 mm, A4), the **copies**, whether to print **straight away when a sale is paid**, and whether to print **without a print window**. *Print the latest receipt as a test* checks it.
+- In the **Windows program** receipts and reports go silently to the chosen printer. In a **web browser** a browser cannot print silently or pick a printer, so its own print window opens straight away instead (still no receipt screen first).
+- Receipts page **Print** reprints on the chosen printer; **Save as PDF** and report PDFs still open the normal save/print window.
+
 ## Stock changes happen only in Inventory
 - **Products** is for product details (name, category, brand, supplier, prices). It has **no** stock controls: no opening stock when adding a product, no Adjust button, no reorder-level or shelf-location editing, and no quantity or reorder columns in the products import. The product page shows stock read-only with a **Manage stock in Inventory** button.
 - **Inventory** is the only place to change quantities: **Receive stock**, **Issue stock**, **Adjust**, a new **Import → Stock quantities** (matched by SKU / barcode, quantities are *added* to current stock and recorded in the Stock Movement Register), and **click-to-edit Reorder level and Shelf location** in the stock table. Whatever is done there shows on the product side automatically.

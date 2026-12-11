@@ -31,7 +31,8 @@ ipcMain.handle('hlb:http', async (e, rq) => {
   const r = await net.fetch(u.toString(), { method, headers: rq.headers || {}, body: method === 'POST' ? String(rq.body || '') : undefined });
   return { ok: r.ok, status: r.status, text: (await r.text()).slice(0, 20000) };
 });
-require('./hubtel');   // direct Hubtel MoMo prompt (keys kept encrypted on this computer)
+require('./hubtel');
+require('./print');       // silent receipt printing + printer list   // direct Hubtel MoMo prompt (keys kept encrypted on this computer)
 ipcMain.handle('hlb:info', () => info());
 ipcMain.handle('hlb:open', () => { fs.mkdirSync(backupDir(), { recursive: true }); return shell.openPath(backupDir()); });
 ipcMain.handle('hlb:backup', (e, json) => {
