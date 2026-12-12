@@ -22,7 +22,7 @@ const info = () => {
 
 // Sending SMS: the page asks this program to call the SMS provider (no browser restrictions apply here).
 // Only the two supported providers may be called.
-const SMS_HOSTS = ['sms.arkesel.com', 'api.mnotify.com'];
+const SMS_HOSTS = ['sms.arkesel.com', 'api.mnotify.com', 'sms.nalosolutions.com', 'sms.hubtel.com'];
 ipcMain.handle('hlb:http', async (e, rq) => {
   const u = new URL(String(rq && rq.url));
   if (u.protocol !== 'https:' || !SMS_HOSTS.includes(u.hostname)) throw new Error('This address is not allowed');

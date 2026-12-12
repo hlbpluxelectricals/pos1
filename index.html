@@ -1422,15 +1422,23 @@ window.prTest=()=>{prSave(true);const o=SL.find(x=>!x.st)||SL[0];if(!o)return to
 // ===== SEND SMS TO CUSTOMERS =====
 IC.sms='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>';
 const SMS={aud:'all',days:30,sel:new Set(),extra:'',msg:'',q:'',tab:'Send',run:null,stop:false,cfgOpen:false};
+const SND=/^[A-Za-z0-9]{3,11}$/;
+// To add another provider: add a row here and a branch in smsSend() below (and its web address to SMS_HOSTS in desktop/main.js).
 const SMSP={
-  demo:{n:'Test mode (nothing is really sent)',keys:[]},
-  arkesel:{n:'Arkesel',keys:['key','sender'],help:'Arkesel → SMS API → API key. The Sender ID must be registered in your Arkesel account.'},
-  mnotify:{n:'mNotify',keys:['key','sender'],help:'mNotify → API → your API key. The Sender ID must be approved in your mNotify account.'}
+  demo:{n:'Test mode (nothing is really sent)'},
+  hubtel:{n:'Hubtel',id:'API ID (username)',key:'API Key (password)',sender:SND,senderHint:'3 to 11 letters or numbers, no spaces',help:'Hubtel dashboard → your SMS API ID and API Key (these can be different from your payment keys). The Sender ID must be approved by Hubtel. Hubtel SMS needs no IP allowlisting.'},
+  nalo:{n:'Nalo Solutions',key:'Auth key',sender:/^(?!\d+$)[A-Za-z0-9 ._'\-]{3,11}$/,senderHint:'3 to 11 characters: letters, numbers, spaces and . \' - _ (not only digits)',help:'Nalo dashboard → your API auth key. The Sender ID must be approved in your Nalo account (SMS → Sender IDs).'},
+  arkesel:{n:'Arkesel',key:'API key',sender:SND,senderHint:'3 to 11 letters or numbers, no spaces',help:'Arkesel → SMS API → API key. The Sender ID must be registered in your Arkesel account.'},
+  mnotify:{n:'mNotify',key:'API key',sender:SND,senderHint:'3 to 11 letters or numbers, no spaces',help:'mNotify → API → your API key. The Sender ID must be approved in your mNotify account.'}
 };
-const smsCfg=()=>{try{return{prov:'demo',key:'',sender:'',...JSON.parse(localStorage.getItem('hlb-sms-cfg')||'{}')}}catch(e){return{prov:'demo',key:'',sender:''}}};
+// each provider keeps its own saved details (so one company's key is never sent to another)
+const smsCfg=()=>{let j={};try{j=JSON.parse(localStorage.getItem('hlb-sms-cfg')||'{}')}catch(e){}
+  const prov=SMSP[j.prov]?j.prov:'demo',by={...(j.by||{})};if(!j.by&&j.key!==undefined)by[prov]={id:j.id||'',key:j.key||'',sender:j.sender||''};
+  return{id:'',key:'',sender:'',...(by[prov]||{}),prov,_by:by}};
+const smsCfgWrite=(prov,fields)=>{const by={...smsCfg()._by};if(fields)by[prov]=fields;localStorage.setItem('hlb-sms-cfg',JSON.stringify({prov,by}))};
 const smsLogGet=()=>{try{return JSON.parse(localStorage.getItem('hlb-sms-log')||'[]')}catch(e){return[]}};
 const smsLogAdd=x=>{try{const a=smsLogGet();a.unshift(x);localStorage.setItem('hlb-sms-log',JSON.stringify(a.slice(0,40)))}catch(e){}};
-const smsReady=()=>{const c=smsCfg();return c.prov=='demo'||(!!c.key&&/^[A-Za-z0-9]{3,11}$/.test(c.sender))};
+const smsReady=()=>{const c=smsCfg(),P=SMSP[c.prov];if(c.prov=='demo')return true;return !!c.key&&(!P.id||!!c.id)&&(P.sender||SND).test(c.sender)};
 
 // Ghana-aware phone clean-up → 233XXXXXXXXX (digits only), or '' when it is not a usable number
 const smsNum=raw=>{let d=String(raw||'').replace(/[^\d+]/g,'');if(!d)return'';const plus=d[0]=='+'||d.startsWith('00');d=d.replace(/\+/g,'');if(d.startsWith('00'))d=d.slice(2);
@@ -1486,7 +1494,19 @@ async function smsSend(cfg,numbers,message){
     const r=await smsHttp({url:'https://api.mnotify.com/api/sms/quick?key='+encodeURIComponent(cfg.key),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipient:numbers,sender:cfg.sender,message,is_schedule:false,schedule_date:''})}),j=smsJ(r.text);
     if(r.ok&&(String(j.status||'').toLowerCase()=='success'||String(j.code)=='2000'))return'';
     return j.message||('mNotify refused the message (HTTP '+r.status+')')}
+  if(cfg.prov=='hubtel'){
+    const r=await smsHttp({url:'https://sms.hubtel.com/v1/messages/batch/simple/send',method:'POST',headers:{Authorization:'Basic '+btoa(cfg.id+':'+cfg.key),'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({From:cfg.sender,Recipients:numbers,Content:message})}),j=smsJ(r.text),st=String(j.status??'');
+    if((r.status==200||r.status==201)&&(st==='0'||(j.batchId&&st==='')))return'';
+    return HUBMSG[st]||HUBHTTP[r.status]||j.message||j.Message||('Hubtel refused the message ('+(st?'code '+st:'HTTP '+r.status)+')')}
+  if(cfg.prov=='nalo'){
+    const r=await smsHttp({url:'https://sms.nalosolutions.com/smsbackend/Resl_Nalo/send-message/',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:cfg.key,msisdn:numbers.join(','),message,sender_id:cfg.sender})}),j=smsJ(r.text);
+    const code=String(j.status??j.code??j.Status??String(r.text||'').trim().split(/[|\s]/)[0]).trim();
+    if(r.ok&&(code.startsWith('1701')||code.toLowerCase()=='success'))return'';
+    return NALOMSG[code]||j.message||j.msg||('Nalo refused the message ('+(/^\d{3,4}$/.test(code)?'code '+code:'HTTP '+r.status)+')')}
   return'Unknown provider'}
+const HUBMSG={'1':'Hubtel says a phone number is not valid.','2':'Hubtel does not accept this Sender ID. Check it is approved in your Hubtel account.','3':'The message is too long.','4':'Hubtel cannot deliver to this number.','6':'Hubtel rejected the message text.','12':'Hubtel says payment is required: top up your Hubtel account.','100':'Hubtel did not understand the request.'};
+const HUBHTTP={401:'Hubtel did not accept the API ID / API key.',402:'Your Hubtel SMS credit is finished. Buy more credit.',403:'Hubtel refused: the recipient has not agreed to receive messages, or the account is not allowed.',500:'Hubtel had a problem. Try again shortly.',502:'Hubtel had a problem. Try again shortly.'};
+const NALOMSG={'1702':'Nalo says something is missing: the message, a number, or the Sender ID.','1703':'Nalo did not accept the auth key.','1705':'Nalo rejected the message text.','1706':'One of the phone numbers is not valid.','1707':'Nalo does not accept this Sender ID. Check it is approved in your Nalo account.','1709':'Nalo could not verify the account.','1710':'Nalo had an internal problem. Try again shortly.','1025':'Your Nalo credit is finished. Buy more SMS credit.','1715':'Nalo timed out. Check the Nalo dashboard before sending again.'};
 
 // ---------- page ----------
 const smsTabs=()=>`<div class="chips" style="margin:0 0 14px">${['Send','History'].map(t=>`<span class="chip ${SMS.tab==t?'on':''}" onclick="SMS.tab='${t}';smsDraw()">${t}</span>`).join('')}</div>`;
@@ -1494,12 +1514,13 @@ const smsCfgCard=()=>{const c=smsCfg(),pv=SMSP[c.prov],open=SMS.cfgOpen||!smsRea
   return`<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">SMS provider ${smsReady()?bd(c.prov=='demo'?'Test mode':'Connected: '+pv.n,c.prov=='demo'?'wn':'ok'):bd('Not set up','er')}</h3>${perm('Send SMS','E')?`<button class="btn" onclick="SMS.cfgOpen=!SMS.cfgOpen;smsDraw()">${open?'Hide':'Settings'}</button>`:''}</div>
   ${open&&perm('Send SMS','E')?`<p style="color:var(--mut);margin:8px 0">Messages go out through an SMS provider account you pay for (credit is bought from them). These details are kept on <b>this computer only</b>, so set them on each computer that will send messages.</p>
   <div class="set"><div><label>Provider</label><select id="smp" onchange="smsCfgSave(true)">${Object.entries(SMSP).map(([k,v])=>`<option value="${k}" ${c.prov==k?'selected':''}>${v.n}</option>`).join('')}</select></div>
-  ${c.prov!='demo'?`<div><label>Sender ID (max 11 letters / numbers)</label><input id="sms-s" value="${esc(c.sender)}" maxlength="11" placeholder="e.g. HLBPLUX"></div><div style="grid-column:1/-1"><label>API key</label><input id="sms-k" type="password" value="${esc(c.key)}" autocomplete="off" placeholder="Paste your API key"><small style="color:var(--mut)">${pv.help}</small></div>`:`<div style="grid-column:1/-1"><p class="note" style="text-align:left;padding:0">Test mode lets you try the whole screen safely. No message leaves this computer and nothing is charged. Choose a real provider to send for real.</p></div>`}</div>
+  ${c.prov!='demo'?`${pv.id?`<div><label>${pv.id}</label><input id="sms-i" value="${esc(c.id)}" autocomplete="off" placeholder="Paste it here"></div>`:''}<div><label>Sender ID (${pv.senderHint})</label><input id="sms-s" value="${esc(c.sender)}" maxlength="11" placeholder="e.g. HLBPLUX"></div><div style="grid-column:1/-1"><label>${pv.key}</label><input id="sms-k" type="password" value="${esc(c.key)}" autocomplete="off" placeholder="Paste it here"><small style="color:var(--mut)">${pv.help}</small></div>`:`<div style="grid-column:1/-1"><p class="note" style="text-align:left;padding:0">Test mode lets you try the whole screen safely. No message leaves this computer and nothing is charged. Choose a real provider to send for real.</p></div>`}</div>
   <div class="err" id="sms-e"></div><div class="act" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn p" onclick="smsCfgSave()">Save</button><input id="sms-t" class="s" style="max-width:200px" placeholder="My number, to test"><button class="btn" onclick="smsTest()">Send a test message</button></div>`:(!smsReady()?`<p style="color:var(--mut);margin:8px 0 0">${perm('Send SMS','E')?'':'Ask an administrator to set up the SMS provider.'}</p>`:'')}</div>`};
-window.smsCfgSave=reDraw=>{const c=smsCfg(),pv=$('#smp').value,n={prov:pv,key:($('#sms-k')?.value??c.key).trim(),sender:($('#sms-s')?.value??c.sender).trim()};
-  if(reDraw){localStorage.setItem('hlb-sms-cfg',JSON.stringify({...c,prov:pv}));SMS.cfgOpen=true;return smsDraw()}
-  if(pv!='demo'){const e=[];if(!n.key)e.push('Paste the API key.');if(!/^[A-Za-z0-9]{3,11}$/.test(n.sender))e.push('The Sender ID must be 3 to 11 letters or numbers, with no spaces.');if(e.length){$('#sms-e').innerHTML=e.join('<br>');return}}
-  localStorage.setItem('hlb-sms-cfg',JSON.stringify(n));log('UPDATE','SMS provider set to '+SMSP[pv].n);SMS.cfgOpen=false;toast('SMS settings saved');smsDraw()};
+window.smsCfgSave=reDraw=>{const c=smsCfg(),pv=$('#smp').value,P=SMSP[pv];
+  if(reDraw){smsCfgWrite(pv);SMS.cfgOpen=true;return smsDraw()}
+  const n={id:($('#sms-i')?.value??'').trim(),key:($('#sms-k')?.value??'').trim(),sender:($('#sms-s')?.value??'').trim()};
+  if(pv!='demo'){const e=[];if(P.id&&!n.id)e.push('Enter the '+P.id+'.');if(!n.key)e.push('Paste the '+P.key+'.');if(!(P.sender||SND).test(n.sender))e.push('The Sender ID must be '+P.senderHint+'.');if(e.length){$('#sms-e').innerHTML=e.join('<br>');return}}
+  smsCfgWrite(pv,n);log('UPDATE','SMS provider set to '+P.n);SMS.cfgOpen=false;toast('SMS settings saved');smsDraw()};
 window.smsTest=async()=>{const c=smsCfg(),n=smsNum($('#sms-t').value);if(!smsReady())return toast('Save the SMS settings first','er');if(!n)return toast('Type your own phone number in the box first','er');
   try{const e=await smsSend(c,[n],'Test message from '+BZ.name+'. SMS is working.');e?toast(e,'er'):toast(c.prov=='demo'?'Test mode: nothing was sent, but all is in order':'Test message sent to '+n)}catch(x){toast(x.message,'er')}};
 
@@ -1581,7 +1602,7 @@ const MMNET=[['mtn-gh','MTN'],['vodafone-gh','Telecel'],['tigo-gh','AirtelTigo']
 const MMHOW='On MTN dial *170#. On Telecel or AirtelTigo dial *110#. Choose Transfer Money / Pay, enter the number above and the amount, then confirm with the PIN.';
 const mmDef=()=>({mode:'off',url:'',token:'',otp:true,shop:'',shopNum:'',how:MMHOW});
 const mmCfg=()=>{try{return{...mmDef(),...JSON.parse(localStorage.getItem('hlb-momo-cfg')||'{}')}}catch(e){return mmDef()}};
-const APPV='1.10.0';
+const APPV='1.11.0';
 const hubD=()=>window.hlbDesktop&&window.hlbDesktop.hubtel;
 let MMD={ready:false,available:false,id:'',account:'',callback:'',hasKey:false};
 const momoDirectLoad=async()=>{try{if(hubD()){const r=await hubD().info();if(!r.error)MMD={...r,ready:!!(r.id&&r.hasKey&&r.account&&r.callback)}}}catch(e){}};
