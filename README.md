@@ -57,6 +57,18 @@ Dashboard with any period (today … custom range) · POS with barcode entry, di
 - **Permissions:** Roles & Permissions has a new **Send SMS** module: View = see the page and history, Create = send, Edit = change provider settings. Super Admin and Manager get it automatically.
 - The **desktop program** talks to the provider itself. In a web browser the provider must allow direct calls from web pages; if it does not, the page says so and you send from the desktop program.
 
+## Analytics (sales, customers, products, forecast)
+**Finance → Analytics** (new permission module **Analytics**: *View* sees it, *Export* can print/download; Super Admin, Manager and Accountant have it by default and any role can be given it in Roles & Permissions).
+- Pick a **Month**, a **Year** or **Choose dates**. A month that is still running is compared with the *same number of days* of the month before.
+- **The story in plain words**: an automatic written summary (number of sales, money received, sold on credit, customers who bought, best seller, best day, refunds, a forecast sentence) that can be read out as the report, with a *Copy this text* button.
+- **Numbers**: sales value, number of sales, money received, sold on credit, customers who bought (and walk-ins), items sold, average sale, refunds, and (with the cost permission) estimated gross profit and profit after expenses, each with a change against the period before.
+- **Charts**: sales each day (or each month), how customers paid, best-selling products (by money or number), sales by category, busiest weekdays and hours, and a month-by-month chart.
+- **Forecast** (needs 3+ full months of history): a trend line through the last 12 full months for sales, number of sales and customers, with a likely range and a plain explanation of the method; plus **Stock we are likely to need** (units sold per month, expected next month, months of stock left, Order now / soon / OK).
+- **Customers who bought** and **Products sold** tables, with search. **Extract the data**: *Excel (all data)* (one workbook, a sheet for each table), *Download CSV* for customers and products, and **Print / save report** (a clean A4 report with the summary, numbers, charts and tables; choose *Save as PDF* in the print window).
+
+## SMS history charts
+**Send SMS → History** now opens with charts: messages sent and not sent (each day or each month), an overall donut, your last campaigns, success rate, and why messages failed. Choose 30 days, 6 months or all time; test sends are hidden unless ticked. The totals come from the shared Audit Log, so sends from every computer are included.
+
 ## Importing files: administrators only
 Only a **Super Admin** (or the owner) can import files. The Import button is hidden for everyone else (products, customers, suppliers, expenses and stock quantities), and the import window refuses to open or run for anyone who is not an administrator, whatever role permissions they have.
 
