@@ -1,0 +1,43 @@
+# HLB PLUX POS · Quick guide
+
+## Making a sale
+1. **POS Terminal** → search or scan a product → it goes in the cart.
+2. Choose the customer (or leave *Walk-in*), then the payment type: **Cash, MoMo, Card, Credit, Split**.
+3. Press **Pay**. The receipt **prints straight away** and the till is ready for the next customer.
+   (If the printer fails the sale is still saved and the receipt screen opens.)
+
+## Mobile money (MoMo)
+Choose **MoMo**, then pick one of two buttons at the top of the MoMo box:
+- **Send prompt to phone**: enter the customer's number, confirm the text code, press *Request*. Wait for **Paid**. (Needs Hubtel set up in Settings → Mobile money payment prompt.)
+- **Customer pays from own phone**: show the customer the amount and your MoMo number. When the money arrives, type the **Transaction ID** from the SMS and tick the box. Use this whenever Hubtel or the network is down. A Transaction ID can only be used once.
+
+## Stock
+- **Products** holds product details and prices only. It never changes stock.
+- **Inventory** is the only place for stock: **Receive stock**, **Issue stock** (damaged, lost…), **Adjust**, **Import → Stock quantities**, and click-to-edit **Reorder level** and **Location**.
+- Reason not in the list? Choose **+ Other: type your own…**. It is remembered for next time.
+
+## Customers who owe money
+Choose **Credit** when selling. See balances and record payments under **Customers → Accounts**.
+
+## Send SMS
+**Send SMS** → choose who (all, owing, bought recently, not bought for a while, or pick) → write the message (use *{name}* and *{balance}*) → send. **History** shows charts of what went and what did not. Set the provider (Hubtel, Nalo, Arkesel, mNotify) once under *Send SMS → Settings*; start in *Test mode* to practise.
+
+## Monthly report for the manager
+1. **Finance → Analytics**, choose the month.
+2. Read the **story in plain words** aloud, or press **Copy this text**.
+3. For paper: **Print / save report** (choose *Save as PDF* to keep a file). For the raw data: **Excel (all data)**.
+4. Charts, customers who bought, products sold, a sales forecast and the stock we are likely to need are all on the same page.
+
+## Administrator only
+- **Import** files (products, customers, suppliers, expenses, stock): administrators only.
+- **Roles & Permissions**: who can see what (Analytics, cost prices, SMS…).
+- **Settings**: business details, **Printing** (choose the receipt printer), Mobile money, backups.
+- Download a **backup** regularly (Settings → Data & Backup).
+
+## If something goes wrong
+| Problem | What to do |
+|---|---|
+| Receipt does not print | Settings → Printing → pick the printer → *Print the latest receipt as a test*. |
+| MoMo says *IP not allowed* (403) | Settings → Mobile money → *Find this shop's IP* and send it to Hubtel. Meanwhile use *Customer pays from own phone*. |
+| SMS says credit is finished | Buy more SMS credit from your provider. |
+| Not sure which version this computer has | Bottom of the left menu (click it to see what's new). |

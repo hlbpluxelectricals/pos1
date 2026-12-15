@@ -1,5 +1,7 @@
 # HLB PLUX Enterprise – POS & Business Management
 
+> New here? Read **docs/QUICK-GUIDE.md** (plain-language steps for selling, MoMo, stock, SMS and the monthly report) and **CHANGELOG.md**.
+
 ```
 index.html   → Complete working system in one page. Runs on GitHub Pages with no setup.
 app/         → Supabase-backed version (cloud database, real multi-user accounts). Schema, login, dashboard built.
@@ -56,6 +58,12 @@ Dashboard with any period (today … custom range) · POS with barcode entry, di
 - A confirmation shows the count and an example before anything is sent. A progress bar, failure reasons and *Try the failed again* follow. *History* lists sends from that computer; every send on any computer is also written to the Audit Logs (`SMS_SENT`).
 - **Permissions:** Roles & Permissions has a new **Send SMS** module: View = see the page and history, Create = send, Edit = change provider settings. Super Admin and Manager get it automatically.
 - The **desktop program** talks to the provider itself. In a web browser the provider must allow direct calls from web pages; if it does not, the page says so and you send from the desktop program.
+
+## Motion and polish
+- **Analytics and SMS charts animate**: bars grow, donuts sweep round, horizontal bars slide out, cards fade up in turn, and each chart plays when it scrolls into view. Hover a bar or donut segment to highlight it.
+- **Numbers count up** on every summary card (Dashboard, Inventory, Analytics, SMS) when you open a page or change the period. A page that merely refreshes does not replay it.
+- Pages fade in when you move between sections, pop-ups ease in, the login card rises in, buttons and filter chips respond to touch, and table rows highlight under the pointer.
+- **Respects "reduce motion"**: if the computer is set to reduce animations, all of this is skipped and everything shows immediately. The printed report and exports are never animated.
 
 ## Analytics (sales, customers, products, forecast)
 **Finance → Analytics** (new permission module **Analytics**: *View* sees it, *Export* can print/download; Super Admin, Manager and Accountant have it by default and any role can be given it in Roles & Permissions).
