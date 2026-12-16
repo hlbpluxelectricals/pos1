@@ -1,5 +1,9 @@
 # Change log
 
+## 1.15.0
+- **Product import now brings in stock too**: shop floor, warehouse and total quantity columns (plus reorder level and shelf) create the products and their inventory in one step, recorded in the Stock Movement Register. Option to add quantities to products that already exist. *Download a sample file*. Smarter column recognition.
+- Inventory → Stock quantities import also accepts shop floor / warehouse columns.
+
 ## 1.14.2
 - Settings → Data & Backup: **Deleted records** and **Saved backups** are now closed, click-to-open sections with a count, so the Settings page is much shorter. They remember whether you left them open.
 

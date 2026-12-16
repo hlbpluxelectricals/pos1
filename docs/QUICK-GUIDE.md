@@ -13,7 +13,8 @@ Choose **MoMo**, then pick one of two buttons at the top of the MoMo box:
 
 ## Stock
 - **Products** holds product details and prices only. It never changes stock.
-- **Inventory** is the only place for stock: **Receive stock**, **Issue stock** (damaged, lost…), **Adjust**, **Import → Stock quantities**, and click-to-edit **Reorder level** and **Location**.
+- **Importing a product file** (administrators) creates the products *and* their stock at once: put the shop floor and warehouse quantities in the file (press *Download a sample file* to see the layout).
+- **Inventory** is the place for day-to-day stock: **Receive stock**, **Issue stock** (damaged, lost…), **Adjust**, **Import → Stock quantities**, and click-to-edit **Reorder level** and **Location**.
 - Reason not in the list? Choose **+ Other: type your own…**. It is remembered for next time.
 
 ## Customers who owe money

@@ -86,9 +86,16 @@ Only a **Super Admin** (or the owner) can import files. The Import button is hid
 - In the **Windows program** receipts and reports go silently to the chosen printer. In a **web browser** a browser cannot print silently or pick a printer, so its own print window opens straight away instead (still no receipt screen first).
 - Receipts page **Print** reprints on the chosen printer; **Save as PDF** and report PDFs still open the normal save/print window.
 
+## Importing products with their stock (administrators)
+**Products → Import** now creates the products **and their stock in one step**. The file can have: Product name, SKU / Barcode, Category, Brand, Cost, Selling price, **Shop floor quantity**, **Warehouse quantity**, a **Total quantity**, Reorder level and Shelf / location. Column names are recognised automatically (for example *Shop Front*, *Warehouse Stock*, *Qty*, *Barcode*), and *Download a sample file* shows the layout.
+- Shop floor + warehouse quantities go straight into Inventory and are recorded as **Import · Shop floor** / **Import · Warehouse** in the Stock Movement Register. Nothing needs correcting afterwards.
+- Only a total? Choose whether it goes to the shop floor or the warehouse. A total with just one of the two (for example total 100, shop 30) puts the rest in the other (warehouse 70). Numbers that do not add up are shown as errors for that row.
+- A product already in the system is **skipped** by default (its details are never overwritten). Choose **Add the quantities to its stock** to top up existing products from the same file.
+- **Inventory → Import → Stock quantities** does the same for existing products, matched by SKU / barcode.
+
 ## Stock changes happen only in Inventory
-- **Products** is for product details (name, category, brand, supplier, prices). It has **no** stock controls: no opening stock when adding a product, no Adjust button, no reorder-level or shelf-location editing, and no quantity or reorder columns in the products import. The product page shows stock read-only with a **Manage stock in Inventory** button.
-- **Inventory** is the only place to change quantities: **Receive stock**, **Issue stock**, **Adjust**, a new **Import → Stock quantities** (matched by SKU / barcode, quantities are *added* to current stock and recorded in the Stock Movement Register), and **click-to-edit Reorder level and Shelf location** in the stock table. Whatever is done there shows on the product side automatically.
+- **Products** is for product details (name, category, brand, supplier, prices). It has **no** stock controls: no opening stock when adding a product, no Adjust button, no reorder-level or shelf-location editing, and quantities can only come in through Inventory or through an administrator's product import (see below). The product page shows stock read-only with a **Manage stock in Inventory** button.
+- **Inventory** is the only place to change quantities: **Receive stock**, **Issue stock**, **Adjust**, **Import → Stock quantities** (shop floor / warehouse / total, matched by SKU) (matched by SKU / barcode, quantities are *added* to current stock and recorded in the Stock Movement Register), and **click-to-edit Reorder level and Shelf location** in the stock table. Whatever is done there shows on the product side automatically.
 - New products start with 0 stock. Add quantity with Inventory → Receive stock (or Import → Stock quantities).
 
 ## "Other: type your own" on every reason and category
