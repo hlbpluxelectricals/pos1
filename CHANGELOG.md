@@ -1,5 +1,10 @@
 # Change log
 
+## 1.16.0
+- **Change Fund**: new Finance page for the money kept at the shop for change. Tracks money added, borrowed by the owner, returned, taken out and counted, with passwords for withdrawals, a list of who owes the fund, a 30-day chart and CSV export. Completely separate from sales, expenses and reports. New *Change Fund* permission.
+- **Expenses can only be backdated by an administrator** (with a reason); everyone else has no date box and always records today. Backdated expenses are logged.
+- Orders can already be backdated by an administrator only (reason required); confirmed and documented.
+
 ## 1.15.0
 - **Product import now brings in stock too**: shop floor, warehouse and total quantity columns (plus reorder level and shelf) create the products and their inventory in one step, recorded in the Stock Movement Register. Option to add quantities to products that already exist. *Download a sample file*. Smarter column recognition.
 - Inventory → Stock quantities import also accepts shop floor / warehouse columns.

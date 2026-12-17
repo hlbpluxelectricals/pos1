@@ -86,6 +86,20 @@ Only a **Super Admin** (or the owner) can import files. The Import button is hid
 - In the **Windows program** receipts and reports go silently to the chosen printer. In a **web browser** a browser cannot print silently or pick a printer, so its own print window opens straight away instead (still no receipt screen first).
 - Receipts page **Print** reprints on the chosen printer; **Save as PDF** and report PDFs still open the normal save/print window.
 
+## Dates: only an administrator can go back in time
+- **Orders**: in the POS an administrator sees *Record this sale for an earlier date*. They choose the date and time and give a **reason**; the sale then counts on that day in every report and daily total, the stock register shows the same date, the receipt shows the sale date (and when it was really entered), and the Audit Log records `ORDER_BACKDATED`. Everyone else always records sales as today.
+- **Expenses**: only an administrator sees a **Date** box on a new expense. An earlier date needs a **reason** and is logged as `EXPENSE_BACKDATED`. For everyone else there is no date box and the expense is always dated today (a date forced into the form is ignored). Dates in the future are never accepted.
+- Importing files (which can carry dates) is also administrator-only.
+
+## Change Fund (money kept for change)
+**Finance → Change Fund** (permission module **Change Fund**: *View*, *Create* to record entries, *Edit* to correct the balance to a count, *Delete* to cancel entries, *Export*; Super Admin has all, Manager has View/Create/Export, Accountant View/Export by default).
+- It is **separate from sales, expenses, profit and every report**: nothing recorded here changes them.
+- **Buttons**: *Add money*, *Owner borrowed*, *Owner returned*, *Take money out* and *Count the money*. Each entry records who did it, the person involved, the reason, and the date.
+- **Safety**: borrowing, taking money out, counting and cancelling ask for the user's **password**; you cannot take out more than the fund holds, and a return cannot be more than what the person owes. Entries are never edited or deleted: a mistake is **cancelled** and stays visible, marked cancelled.
+- **Page**: balance now, what the owner has borrowed and not yet returned (with a *Record return* button), money in and out this month, the last count and its difference, a 30-day balance chart, and the full list with filters and **Download CSV**.
+- **Count the money**: type what is really there; the difference from the system is recorded, and (with the Edit permission) the balance can be corrected to the count.
+- Only an administrator can give an earlier date to an entry, with a reason, like expenses and orders.
+
 ## Importing products with their stock (administrators)
 **Products → Import** now creates the products **and their stock in one step**. The file can have: Product name, SKU / Barcode, Category, Brand, Cost, Selling price, **Shop floor quantity**, **Warehouse quantity**, a **Total quantity**, Reorder level and Shelf / location. Column names are recognised automatically (for example *Shop Front*, *Warehouse Stock*, *Qty*, *Barcode*), and *Download a sample file* shows the layout.
 - Shop floor + warehouse quantities go straight into Inventory and are recorded as **Import · Shop floor** / **Import · Warehouse** in the Stock Movement Register. Nothing needs correcting afterwards.

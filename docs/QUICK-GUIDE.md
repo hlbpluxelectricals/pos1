@@ -17,6 +17,12 @@ Choose **MoMo**, then pick one of two buttons at the top of the MoMo box:
 - **Inventory** is the place for day-to-day stock: **Receive stock**, **Issue stock** (damaged, lost…), **Adjust**, **Import → Stock quantities**, and click-to-edit **Reorder level** and **Location**.
 - Reason not in the list? Choose **+ Other: type your own…**. It is remembered for next time.
 
+## The change fund
+**Finance → Change Fund** tracks the money kept at the shop for change. Use *Add money*, *Owner borrowed*, *Owner returned*, *Take money out* and *Count the money*. It is not sales and not an expense, so it never appears in sales or profit reports. Withdrawals ask for your password, and a mistake is *cancelled* (it stays in the list, marked cancelled).
+
+## Dates
+Everyone records orders and expenses for **today**. Only an administrator can date an order or an expense earlier (for example when the system was down), and must give a reason.
+
 ## Customers who owe money
 Choose **Credit** when selling. See balances and record payments under **Customers → Accounts**.
 
