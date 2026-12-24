@@ -1,5 +1,16 @@
 # Change log
 
+## 1.17.1
+- **Fixed: a minus figure (for example -280) on the Dashboard with no sale behind it, and a Dashboard amount that differed from the receipt.** Daily sales, order counts and profit are no longer adjusted by hand; they are recalculated from the saved receipts every time (sale, refund, delete, receipt date change, sync, restore). A refund of an older day's sale can no longer take money off today. A wrong minus figure found in old data is corrected automatically and recorded in the audit log (TOTALS_CORRECTED).
+- Stronger "do not index / do not crawl" settings (robots.txt, robots meta for Google and Bing, no AI-training tags, no referrer).
+
+## 1.17.0
+- **Fixed: the Change Fund (and other new entries) showed on one computer only.** The Change Fund now has its own shared part in the cloud; entries made on 1.16.0 are merged back in without duplicates. Settings → Shared Cloud lists every computer and its version and warns when one is out of date. **Install 1.17.0 on every computer.**
+- **Change Fund: only an administrator can add money** (and correct the balance to a count).
+- **Back-dating is for expenses only.** The till no longer records orders for an earlier date. An administrator can change a receipt's date afterwards (Receipts → Change date, or on the receipt screen) with password and reason; totals, stock movements and ledgers move with it and it is logged.
+- **Expenses → Charts & trend**: story in plain words, spending per day/month, categories, biggest expenses, payment methods, 12-month trend with forecast.
+- **Receipt printer text mode (ESC/POS)**: Settings → Printing → Print mode. Sends plain ASCII straight to thermal printers (fixes receipts printing as strange characters). Characters per line, paper cut and a *Print a test page* button.
+
 ## 1.16.0
 - **Change Fund**: new Finance page for the money kept at the shop for change. Tracks money added, borrowed by the owner, returned, taken out and counted, with passwords for withdrawals, a list of who owes the fund, a 30-day chart and CSV export. Completely separate from sales, expenses and reports. New *Change Fund* permission.
 - **Expenses can only be backdated by an administrator** (with a reason); everyone else has no date box and always records today. Backdated expenses are logged.

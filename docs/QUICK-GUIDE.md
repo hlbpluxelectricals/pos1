@@ -18,10 +18,13 @@ Choose **MoMo**, then pick one of two buttons at the top of the MoMo box:
 - Reason not in the list? Choose **+ Other: type your own…**. It is remembered for next time.
 
 ## The change fund
-**Finance → Change Fund** tracks the money kept at the shop for change. Use *Add money*, *Owner borrowed*, *Owner returned*, *Take money out* and *Count the money*. It is not sales and not an expense, so it never appears in sales or profit reports. Withdrawals ask for your password, and a mistake is *cancelled* (it stays in the list, marked cancelled).
+**Finance → Change Fund** tracks the money kept at the shop for change. An administrator uses *Add money*; everyone with access can use *Owner borrowed*, *Owner returned*, *Take money out* and *Count the money*. It is not sales and not an expense, so it never appears in sales or profit reports. Withdrawals ask for your password, and a mistake is *cancelled* (it stays in the list, marked cancelled).
 
 ## Dates
-Everyone records orders and expenses for **today**. Only an administrator can date an order or an expense earlier (for example when the system was down), and must give a reason.
+Orders are always recorded for **today**. Only an administrator can date an **expense** earlier (reason required). To correct the date of a receipt already printed, an administrator opens **Receipts → Change date** (password and reason needed).
+
+## Several computers
+Install the **same version on every computer** (shown at the bottom of the menu). Settings → Shared Cloud lists each computer and warns about one that is out of date.
 
 ## Customers who owe money
 Choose **Credit** when selling. See balances and record payments under **Customers → Accounts**.
@@ -44,6 +47,7 @@ Choose **Credit** when selling. See balances and record payments under **Custome
 ## If something goes wrong
 | Problem | What to do |
 |---|---|
+| Receipt prints strange symbols (like Chinese writing) | Settings → Printing → Print mode: *Thermal printer text mode*, then *Print a test page*. |
 | Receipt does not print | Settings → Printing → pick the printer → *Print the latest receipt as a test*. |
 | MoMo says *IP not allowed* (403) | Settings → Mobile money → *Find this shop's IP* and send it to Hubtel. Meanwhile use *Customer pays from own phone*. |
 | SMS says credit is finished | Buy more SMS credit from your provider. |
