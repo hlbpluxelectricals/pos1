@@ -1,5 +1,8 @@
 # Change log
 
+## 1.17.25
+- **Warehouse and Shop floor links in Inventory.** Above the stock list there are now three links: All products, Warehouse and Shop floor (Retail), each with a count. Tap Warehouse to see only products that have stock in the warehouse, or Shop floor to see only what is on the shop floor. In those views each row has one button, **Move to shop floor** or **Move to warehouse**, that opens the move form already set the right way. The Warehouse and Shop floor lines in "Stock by Location" are links too. The search box works together with the chosen link.
+
 ## 1.17.24
 - **Tighter security.** Passwords are now stored with slow, salted PBKDF2 (old passwords upgrade automatically the first time each person signs in; update every computer to this version). Wrong-password pauses grow longer each round and survive a page reload; every pause is recorded in the audit log. Sign-in is also forced out after 12 hours. The page blocks foreign scripts, cannot be embedded in other sites, and asks for no camera, microphone or location. Search engines and AI crawlers are told not to index it (robots.txt, page tags and headers). New SECURITY.md explains the free Cloudflare steps that hide the site from strangers.
 
