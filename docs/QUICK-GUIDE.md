@@ -1,5 +1,11 @@
 # HLB PLUX POS · Quick guide
 
+## Earlier dates (administrator only)
+Only an administrator can date an entry earlier: a sale (link on the sale screen), expenses, stock received or taken out, stock moves and customer payments. Pick the date and a reason. Everyone else's entries are always dated today.
+
+## Signing in
+On the sign-in page choose **your name** from the list, then type your password.
+
 ## Making a sale
 1. **POS Terminal** → search or scan a product → it goes in the cart.
 2. Choose the customer (or leave *Walk-in*), then the payment type: **Cash, MoMo, Card, Credit, Split**.

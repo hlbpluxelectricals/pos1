@@ -54,6 +54,7 @@ function createWindow() {
   });
   win.once('ready-to-show', () => win.show());
   win.loadURL('app://hlb/index.html');
+  win.webContents.on('context-menu', e => e.preventDefault());   // no right-click menu in the program
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://')) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url); } });
   win.on('close', e => {

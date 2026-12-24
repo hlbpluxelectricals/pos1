@@ -1,5 +1,20 @@
 # Change log
 
+## 1.17.9
+- **Administrator can date any entry earlier; everyone else is always today.** The earlier-date box is back on the sale screen (administrator only), and stock received, stock taken out, stock moves and customer payments now have an administrator-only date too, together with a required reason. Entries made by anyone else are always stamped with today, and a typed or forged date is ignored. Every earlier-dated entry keeps the real time it was entered and is written in the Audit Log.
+
+## 1.17.8
+- The sign-in list shows **only the username** (no name or role).
+
+## 1.17.7
+- **Sign-in with a list of names.** The sign-in box now has a drop-down of everyone on the system (name and role). Choose your name, then type your password. The last person who signed in is remembered, and new users appear in the list without reloading. Wrong passwords and the lock-out after too many tries work as before.
+
+## 1.17.6
+- **No highlighting and no right-click** in the web version and the Windows program. Text on the screen cannot be selected, double-clicked, dragged or selected with Ctrl+A, and the right-click menu is off. Typing boxes still work normally (you can type, select and correct inside them). Copy buttons in the app (for example *Copy this text*) still work.
+
+## 1.17.5
+- **New logo** on the sign-in page, the menu, printed receipts and the app icon (browser tab, phone home screen). A white-lettered version is used on the dark blue areas.
+
 ## 1.17.4
 - **Pay and print are now one safe step (Windows program and web).** The sale is saved on the computer first; only then is the receipt printed. If the sale fails for any reason, nothing is charged, stock and customer balances are put back exactly as they were, and **nothing is printed**. If the sale is saved, the receipt always prints.
 - **Internet problems can no longer delay, block or undo a sale.** The shared cloud is checked for at most 0.8 seconds; if it is slow or offline the sale carries on with its own receipt number and uploads in the background. Before, a failed upload could cancel a sale after its receipt had already printed, so the printout and the records disagreed.
