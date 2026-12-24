@@ -1,5 +1,8 @@
 # HLB PLUX POS · Quick guide
 
+## Downloads and expense graphs (administrator only)
+Only the administrator can download or export anything (CSV, Excel, PDF reports, backups) and see the expense graphs. To allow someone, open Users (or Roles) and tick **Download / export records** and/or **See the expense graphs**.
+
 ## Earlier dates (administrator only)
 Only an administrator can date an entry earlier: a sale (link on the sale screen), expenses, stock received or taken out, stock moves and customer payments. Pick the date and a reason. Everyone else's entries are always dated today.
 

@@ -1,5 +1,10 @@
 # Change log
 
+## 1.17.10
+- **Nothing can be downloaded without the administrator's permission.** CSV, Excel, PDF reports, backups, the full archive, the Change Fund CSV, Analytics exports and original uploaded files are all blocked and their buttons hidden, for everyone except the administrator. The administrator can give a person or a role the new permission **Download / export records**.
+- **Expense graphs are administrator-only.** The "Charts & trend" tab is hidden from everyone else. The administrator can give the new permission **See the expense graphs**.
+- Permissions that used to allow export on their own (the X letter on a page, "Export sales reports") now work only together with the download permission.
+
 ## 1.17.9
 - **Administrator can date any entry earlier; everyone else is always today.** The earlier-date box is back on the sale screen (administrator only), and stock received, stock taken out, stock moves and customer payments now have an administrator-only date too, together with a required reason. Entries made by anyone else are always stamped with today, and a typed or forged date is ignored. Every earlier-dated entry keeps the real time it was entered and is written in the Audit Log.
 
