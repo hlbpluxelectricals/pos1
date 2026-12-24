@@ -1,5 +1,21 @@
 # Change log
 
+## 1.17.14
+- The old **Low-stock alerts** box is removed from the dashboard. The Restock list replaces it.
+
+## 1.17.13
+- **The Restock list is folded on the dashboard.** Only its title and the "N to restock" count show. Tap it to open all three groups, and tap again to fold it.
+
+## 1.17.12
+- **Each Restock group exports and shares on its own.** Out of stock, Almost out and Running low each have their own Export (PDF, Excel, CSV) and Share buttons, and the three lists also appear separately under Reports. "Export all" still gives the whole list.
+- **Share to a saved WhatsApp number.** Share > WhatsApp opens a chat with the saved number (233552195047 to start) with the list typed in, ready to press Send. The administrator changes the number with the "WhatsApp number" button on the card.
+
+## 1.17.11
+- **Restock list on every dashboard.** Three groups: **Out of stock** (0), **Almost out** (1 to 5 left, so "fewer than five" and "five" sit together) and **Running low** (6 to 10 left), each with its count and the quantity left. Tap a row to open Inventory.
+- **Export and share.** Export the list as PDF, Excel or CSV (also under Reports > Restock list), or share it as a message through WhatsApp, Copy text or the phone's share sheet. These need the download permission, so only the administrator, and anyone the administrator allows, can export or share.
+- **Administrator controls who sees it.** The card is on for everyone by default. Tick or untick **See the Restock list on the dashboard** for any person or role.
+- The permission screen now also lists **Download / export records** and **See the expense graphs** under Stock, cost & data.
+
 ## 1.17.10
 - **Nothing can be downloaded without the administrator's permission.** CSV, Excel, PDF reports, backups, the full archive, the Change Fund CSV, Analytics exports and original uploaded files are all blocked and their buttons hidden, for everyone except the administrator. The administrator can give a person or a role the new permission **Download / export records**.
 - **Expense graphs are administrator-only.** The "Charts & trend" tab is hidden from everyone else. The administrator can give the new permission **See the expense graphs**.

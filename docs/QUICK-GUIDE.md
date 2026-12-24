@@ -1,5 +1,10 @@
 # HLB PLUX POS · Quick guide
 
+## Restock list
+The Dashboard shows what to buy: **Out of stock**, **Almost out** (1 to 5 left) and **Running low** (6 to 10 left). The administrator (and anyone given the download permission) can Export it or Share it by WhatsApp. To hide it from someone, untick **See the Restock list on the dashboard** for them.
+
+The three groups export and share separately. **Share > WhatsApp** opens a chat with the saved WhatsApp number with the list ready to send (WhatsApp always needs a tap on Send). The administrator can change the number with the "WhatsApp number" button on the card.
+
 ## Downloads and expense graphs (administrator only)
 Only the administrator can download or export anything (CSV, Excel, PDF reports, backups) and see the expense graphs. To allow someone, open Users (or Roles) and tick **Download / export records** and/or **See the expense graphs**.
 
