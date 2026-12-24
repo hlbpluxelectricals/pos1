@@ -4,7 +4,7 @@
 1. **POS Terminal** → search or scan a product → it goes in the cart.
 2. Choose the customer (or leave *Walk-in*), then the payment type: **Cash, MoMo, Card, Credit, Split**.
 3. Press **Pay**. The receipt **prints straight away** and the till is ready for the next customer.
-   (If the printer fails the sale is still saved and the receipt screen opens.)
+   The sale is saved first, then the receipt prints. If anything stops the sale, nothing is charged and **nothing is printed**. If the printer fails, the sale is still saved and the receipt opens on screen. The internet never delays or cancels a sale: it uploads in the background.
 
 ## Mobile money (MoMo)
 Choose **MoMo**, then pick one of two buttons at the top of the MoMo box:
@@ -15,6 +15,8 @@ Choose **MoMo**, then pick one of two buttons at the top of the MoMo box:
 - **Products** holds product details and prices only. It never changes stock.
 - **Importing a product file** (administrators) creates the products *and* their stock at once: put the shop floor and warehouse quantities in the file (press *Download a sample file* to see the layout).
 - **Inventory** is the place for day-to-day stock: **Receive stock**, **Issue stock** (damaged, lost…), **Adjust**, **Import → Stock quantities**, and click-to-edit **Reorder level** and **Location**.
+- **Move stock** (button at the top of Inventory, or *Move* on a product row) shifts goods between the **warehouse and the shop floor**. The total stays the same.
+- Deleting or refunding an order puts the goods back on the **shop floor**.
 - Reason not in the list? Choose **+ Other: type your own…**. It is remembered for next time.
 
 ## The change fund
@@ -51,6 +53,7 @@ Choose **Credit** when selling. See balances and record payments under **Custome
 | Problem | What to do |
 |---|---|
 | Receipt prints strange symbols (like Chinese writing) | Settings → Printing → Print mode: *Thermal printer text mode*, then *Print a test page*. |
+| Receipt paper size | Set only in Settings → Printing → Receipt paper. |
 | Receipt does not print | Settings → Printing → pick the printer → *Print the latest receipt as a test*. |
 | MoMo says *IP not allowed* (403) | Settings → Mobile money → *Find this shop's IP* and send it to Hubtel. Meanwhile use *Customer pays from own phone*. |
 | SMS says credit is finished | Buy more SMS credit from your provider. |

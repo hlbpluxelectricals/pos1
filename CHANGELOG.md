@@ -1,5 +1,16 @@
 # Change log
 
+## 1.17.4
+- **Pay and print are now one safe step (Windows program and web).** The sale is saved on the computer first; only then is the receipt printed. If the sale fails for any reason, nothing is charged, stock and customer balances are put back exactly as they were, and **nothing is printed**. If the sale is saved, the receipt always prints.
+- **Internet problems can no longer delay, block or undo a sale.** The shared cloud is checked for at most 0.8 seconds; if it is slow or offline the sale carries on with its own receipt number and uploads in the background. Before, a failed upload could cancel a sale after its receipt had already printed, so the printout and the records disagreed.
+- Pressing Pay twice (or three times) quickly records only one sale and prints one receipt.
+- If the printer itself fails, the sale stays saved, the message is a calm blue note (not a red error) and the receipt opens on screen with a Print button.
+
+## 1.17.3
+- **Paper size (58 mm / 80 mm / A4) no longer appears on the Receipts page.** It is chosen only in Settings → Printing; the receipt on screen follows that choice.
+- **Deleting or refunding an order now puts the goods back on the shop floor** (before, they went to the warehouse). The stock movement says "back on the shop floor".
+- **Move stock** (Inventory): move goods from the warehouse to the shop floor, or back, for one product. The total does not change. It checks the quantity available, appears in the Stock Movement Register and is logged.
+
 ## 1.17.2
 - **Expenses → Charts & trend**: choose **Day, Week, Month, Year, Last 3 months or your own dates**, and move **Back / Next** through earlier days, weeks, months or years. A new line graph shows how spending rises and falls (peak, lowest and average marked); switch to bars, or group by day, week or month. Click any point to open that day. Day view lists what was spent. "Busiest days" and the plain-words story now mention the peaks.
 
