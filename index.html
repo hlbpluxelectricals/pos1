@@ -1717,7 +1717,8 @@ window.anFx=()=>{const root=$('#v');if(!root||FX.reduce())return;
 
 const SETO={bk:false,del:false};   // which Settings sections are open
 // ===== What's new (shown once per version to administrators) =====
-const WN=[['Sales totals can no longer be wrong','The daily sales on the Dashboard and reports are now always worked out from the saved receipts, so a refund, delete, date change or sync can never leave a minus figure or a figure that differs from the receipt.'],
+const WN=[['Expense graph you can move around','Expenses → Charts & trend: pick Day, Week, Month, Year or your own dates, step back and forward with the arrows, and see the peaks and dips as a line or bars. Click any point to open that day.'],
+ ['Sales totals can no longer be wrong','The daily sales on the Dashboard and reports are now always worked out from the saved receipts, so a refund, delete, date change or sync can never leave a minus figure or a figure that differs from the receipt.'],
  ['Everything now syncs between computers','The Change Fund and every entry (including backdated expenses and changed receipt dates) now share across all computers. Settings shows each computer and its version. Install 1.17.0 on every computer.'],
  ['Admin-only money rules','Only an administrator can add money to the Change Fund, back-date an expense, or change the date of a receipt (Receipts → Change date). Orders can no longer be back-dated at the till.'],
  ['Expense charts','Expenses → Charts & trend: spending per day and month, where the money went, biggest expenses and a plain-words story.'],
@@ -1863,19 +1864,47 @@ window.rcDateSave=async(e,n)=>{e.preventDefault();const f=e.target,o=SL.find(x=>
   log('ORDER_DATE_CHANGED',ref+' · '+M(r0.t)+' · '+fmt(old)+' → '+fmt(nd)+' · '+why);toast('Receipt date changed to '+nd.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
   cm();R=mk(o);go(cur=='receipts'?'receipts':cur);return false};
 // ===== EXPENSES: charts and how spending is going =====
-const EXV={tab:'List',p:'month',from:'',to:''};
+const EXV={tab:'List',p:'month',off:0,g:'auto',ct:'line',from:'',to:''};
 const exDate=x=>{if(x[6]){const d=new Date(x[6]);if(!isNaN(d))return d}const yr=new Date().getFullYear();let d=new Date(x[0]+' '+yr);if(isNaN(d))return null;if(d>new Date())d=new Date(x[0]+' '+(yr-1));return d};
 const exRows=()=>EX.map(x=>({d:exDate(x),cat:x[1]||'Other',desc:x[2]||'',m:x[3]||'—',amt:+x[5]||0})).filter(x=>x.d&&!isNaN(x.d));
-const exPeriod=()=>{const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),p=EXV.p;let a,b,label,pa,pb,pl;
-  if(p=='last'){a=new Date(y,mo-1,1);b=new Date(y,mo,1);label=MON[a.getMonth()]+' '+a.getFullYear();pa=new Date(y,mo-2,1);pb=a;pl=MON[pa.getMonth()]+' '+pa.getFullYear()}
+const exFmt=(d,o)=>d.toLocaleDateString('en-GB',o||{day:'numeric',month:'short',year:'numeric'});
+const exMon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()),w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x};
+const exAdd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const exPeriod=()=>{const now=new Date(),t0=D0(),y=now.getFullYear(),mo=now.getMonth(),p=EXV.p,o=+EXV.off||0;let a,b,label,pa,pb,pl;
+  if(p=='day'){a=exAdd(t0,o);b=exAdd(a,1);label=exFmt(a,{weekday:'long',day:'numeric',month:'long',year:'numeric'});pa=exAdd(a,-1);pb=a;pl='the day before'}
+  else if(p=='week'){a=exAdd(exMon(t0),7*o);b=exAdd(a,7);label=exFmt(a,{day:'numeric',month:'short'})+' to '+exFmt(exAdd(b,-1),{day:'numeric',month:'short',year:'numeric'});pa=exAdd(a,-7);pb=a;pl='the week before'}
   else if(p=='q'){a=new Date(y,mo-2,1);b=new Date(y,mo+1,1);label='the last 3 months';const len=b-a;pa=new Date(a.getTime()-len);pb=a;pl='the 3 months before'}
-  else if(p=='year'){a=new Date(y,0,1);b=new Date(y+1,0,1);label=String(y);pa=new Date(y-1,0,1);pb=a;pl=String(y-1)}
-  else if(p=='custom'&&EXV.from&&EXV.to&&EXV.to>=EXV.from){a=new Date(EXV.from+'T00:00');b=new Date(new Date(EXV.to+'T00:00').getTime()+864e5);const f=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});label=f(a)+' to '+f(new Date(b-864e5));const len=b-a;pa=new Date(a.getTime()-len);pb=a;pl='the period before'}
-  else{a=new Date(y,mo,1);b=new Date(y,mo+1,1);label=MON[mo]+' '+y;pa=new Date(y,mo-1,1);pb=a;pl=MON[pa.getMonth()]+' '+pa.getFullYear()}
-  let partial=false,done=0;if(now>=a&&now<b){partial=true;done=Math.max(1,Math.ceil((now-a)/864e5));pb=new Date(Math.min(pb.getTime(),pa.getTime()+done*864e5));pl+=' (the same '+done+' day'+(done==1?'':'s')+')'}
+  else if(p=='year'){a=new Date(y+o,0,1);b=new Date(y+o+1,0,1);label=String(y+o);pa=new Date(y+o-1,0,1);pb=a;pl=String(y+o-1)}
+  else if(p=='custom'&&EXV.from&&EXV.to&&EXV.to>=EXV.from){a=new Date(EXV.from+'T00:00');b=new Date(new Date(EXV.to+'T00:00').getTime()+864e5);label=exFmt(a)+' to '+exFmt(new Date(b-864e5));const len=b-a;pa=new Date(a.getTime()-len);pb=a;pl='the period before'}
+  else{a=new Date(y,mo+o,1);b=new Date(y,mo+o+1,1);label=MON[a.getMonth()]+' '+a.getFullYear();pa=new Date(y,mo+o-1,1);pb=a;pl=MON[pa.getMonth()]+' '+pa.getFullYear()}
+  let partial=false,done=0;if(now>=a&&now<b){partial=true;done=Math.max(1,Math.ceil((now-a)/864e5));pb=new Date(Math.min(pb.getTime(),pa.getTime()+done*864e5));if(p!='day')pl+=' (the same '+done+' day'+(done==1?'':'s')+')'}
   return{a,b,label,pa,pb,pl,partial,done,days:Math.round((b-a)/864e5)}};
 const exAgg=(rows,a,b)=>{const g={total:0,n:0,cat:new Map(),meth:new Map(),day:new Map(),top:[]};rows.forEach(x=>{if(x.d<a||x.d>=b)return;g.total+=x.amt;g.n++;g.cat.set(x.cat,(g.cat.get(x.cat)||0)+x.amt);g.meth.set(x.m,(g.meth.get(x.m)||0)+x.amt);const k=dKey(x.d);g.day.set(k,(g.day.get(k)||0)+x.amt);g.top.push(x)});g.top.sort((p,q)=>q.amt-p.amt);return g};
-window.exSet=(k,v)=>{EXV[k]=v;go('expenses')};
+window.exSet=(k,v)=>{EXV[k]=v;if(k=='p'){EXV.off=0;EXV.g='auto'}go('expenses')};
+window.exNav=n=>{EXV.off=Math.min(0,(+EXV.off||0)+n);go('expenses')};
+window.exDrill=(ds,g)=>{const d=new Date(ds+'T00:00'),t0=D0();if(g=='month'){EXV.p='month';EXV.off=(d.getFullYear()-t0.getFullYear())*12+d.getMonth()-t0.getMonth()}else if(g=='week'){EXV.p='week';EXV.off=Math.round((exMon(d)-exMon(t0))/6048e5)}else{EXV.p='day';EXV.off=Math.round((d-t0)/864e5)}EXV.g='auto';go('expenses')};
+const exBuckets=(rows,P)=>{let a=P.a,b=P.b;const tom=exAdd(D0(),1);if(b>tom)b=tom;if(EXV.p=='day')a=exAdd(P.a,-13);const span=Math.round((b-a)/864e5);let g=EXV.g;if(g=='auto'||(EXV.p=='day'))g=EXV.p=='day'?'day':span<=62?'day':span<=190?'week':'month';if(span<=7&&g!='day')g='day';
+  const out=[];let c=g=='week'?exMon(a):g=='month'?new Date(a.getFullYear(),a.getMonth(),1):a;
+  for(;c<b;c=g=='week'?exAdd(c,7):g=='month'?new Date(c.getFullYear(),c.getMonth()+1,1):exAdd(c,1)){const e=g=='week'?exAdd(c,7):g=='month'?new Date(c.getFullYear(),c.getMonth()+1,1):exAdd(c,1),from=c<a?a:c,to=e>b?b:e;
+    const rs=rows.filter(x=>x.d>=from&&x.d<to),v=rs.reduce((q,x)=>q+x.amt,0),days=Math.round((to-from)/864e5);
+    out.push({k:dKey(c),from,to,v,n:rs.length,days,label:g=='day'?(span<=14?exFmt(c,{weekday:'short',day:'numeric'}):span<=40?String(c.getDate()):exFmt(c,{day:'numeric',month:'short'})):g=='week'?exFmt(c,{day:'numeric',month:'short'}):MON[c.getMonth()].slice(0,3)+(span>370?' '+String(c.getFullYear()).slice(2):''),
+      long:g=='day'?exFmt(c,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):g=='week'?'Week of '+exFmt(from,{day:'numeric',month:'short'})+' to '+exFmt(exAdd(to,-1),{day:'numeric',month:'short'}):MON[c.getMonth()]+' '+c.getFullYear()})}
+  return{g,list:out,a,b}};
+// A line that rises and falls with the spending, so the peaks and quiet days stand out
+const svgTrend=(o)=>{const U=(svgTrend.u=(svgTrend.u||0)+1),W=640,H=o.h||250,l=46,r=12,t=22,b=34,n=o.list.length,vals=o.list.map(x=>x.v),mx=niceMax(Math.max(0,...vals)),pw=W-l-r,ph=H-t-b,y=v=>t+ph-(v/mx)*ph,x=i=>n==1?l+pw/2:l+i*pw/(n-1);
+  if(!n||mx<=0)return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" fill-opacity=".5">No spending in this period</text></svg>`;
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);g+=`<line x1="${l}" x2="${W-r}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="currentColor" stroke-opacity=".12"/><text x="${l-6}" y="${(yy+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".65">${kfmt(v)}</text>`}
+  const pts=vals.map((v,i)=>[x(i),y(v)]),line=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' '),area=line+` L${pts[n-1][0].toFixed(1)} ${y(0).toFixed(1)} L${pts[0][0].toFixed(1)} ${y(0).toFixed(1)} Z`,avg=vals.reduce((q,v)=>q+v,0)/n,hi=vals.indexOf(Math.max(...vals)),nz=vals.map((v,i)=>[v,i]).filter(q=>q[0]>0),lo=nz.length>1?nz.reduce((q,w)=>w[0]<q[0]?w:q)[1]:-1;
+  g+=`<defs><linearGradient id="tr${U}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CC0000" stop-opacity=".28"/><stop offset="1" stop-color="#CC0000" stop-opacity=".02"/></linearGradient></defs><path d="${area}" fill="url(#tr${U})"/><path d="${line}" fill="none" stroke="#CC0000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g+=`<line x1="${l}" x2="${W-r}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}" stroke="#0095FF" stroke-dasharray="5 4" stroke-opacity=".9"/><text x="${l+4}" y="${(y(avg)-4).toFixed(1)}" text-anchor="start" font-size="10" fill="#0095FF">average ${esc(kfmt(avg))}</text>`;
+  const step=Math.max(1,Math.ceil(n/(o.maxLabels||10)));
+  o.list.forEach((q,i)=>{const px=x(i),py=y(q.v),isH=i==hi,isL=i==lo,cur=o.cur===i;
+    g+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isH||cur?5.5:n>45?2:3.2}" fill="${isH?'#CC0000':isL?'#1a9d5c':'var(--card)'}" stroke="${isL?'#1a9d5c':'#CC0000'}" stroke-width="${cur?3:1.8}"/>`;
+    g+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${Math.max(7,Math.min(14,pw/n/2))}" fill="transparent" style="cursor:pointer" onclick="exDrill('${q.k}','${o.g}')"><title>${esc(q.long)}: ${esc(M(q.v))} (${q.n} expense${q.n==1?'':'s'}). Click to open.</title></circle>`;
+    if(i%step==0||isH)g+=`<text x="${px.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="${i%step==0?.7:.0}">${esc(q.label)}</text>`});
+  g+=`<text x="${Math.min(W-r-30,Math.max(l+30,pts[hi][0])).toFixed(1)}" y="${(pts[hi][1]-9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#CC0000">Peak ${esc(kfmt(vals[hi]))}</text>`;
+  if(lo>=0)g+=`<text x="${Math.min(W-r-30,Math.max(l+30,pts[lo][0])).toFixed(1)}" y="${(pts[lo][1]+16).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a9d5c">Lowest ${esc(kfmt(vals[lo]))}</text>`;
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-width:100%" role="img">${g}</svg>`};
 const exTabs=()=>`<div class="chips" style="margin:0 0 14px">${['List','Charts'].map(t=>`<span class="chip ${EXV.tab==t?'on':''}" onclick="exSet('tab','${t}')">${t=='List'?'Expense list':'Charts & trend'}</span>`).join('')}</div>`;
 const exCharts=()=>{const rows=exRows(),P=exPeriod(),g=exAgg(rows,P.a,P.b),pg=exAgg(rows,P.pa,P.pb),now=new Date();
   const chgp=(c,p)=>p?(Math.round((c-p)/p*100)):null,pc=chgp(g.total,pg.total),cats=[...g.cat.entries()].sort((a,b)=>b[1]-a[1]);
@@ -1888,10 +1917,12 @@ const exCharts=()=>{const rows=exRows(),P=exPeriod(),g=exAgg(rows,P.a,P.b),pg=ex
   const done=ks.filter(k=>k<nowK).map(k=>(mm.get(k)||{tot:0}).tot),F=anFc(done),curTot=(mm.get(nowK)||{tot:0}).tot;
   const dayN=P.partial?P.done:P.days,avgDay=dayN?g.total/dayN:0,avgMonth=done.length?done.reduce((a,b)=>a+b,0)/done.length:0;
   const kp=[anKpi('Money spent',M(g.total),'#CC0000',pg.total?`<small style="color:var(--${pc>0?'red':'grn'});font-weight:600">${pc>0?'▲':'▼'} ${Math.abs(pc)}% vs before</small>`:'<small style="color:var(--mut)">no earlier spending to compare</small>'),anKpi('Number of expenses',g.n,'#FF7A00',''),anKpi('Average each day',M(avgDay),'#0095FF',''),anKpi('Biggest cost',cats[0]?esc(cats[0][0]):'—','#7c4dff',cats[0]?`<small style="color:var(--mut)">${M(cats[0][1])} · ${g.total?Math.round(cats[0][1]/g.total*100):0}%</small>`:'')];
+  const TB=exBuckets(rows,P),vB=TB.list.map(x=>x.v),avgB=vB.length?vB.reduce((q,v)=>q+v,0)/vB.length:0,pkB=TB.list.reduce((q,x)=>x.v>q.v?x:q,TB.list[0]||{v:0}),nzB=TB.list.filter(x=>x.v>0),loB=nzB.length>1?nzB.reduce((q,x)=>x.v<q.v?x:q):null;
   const story=[];
   if(!g.n)story.push('No expenses were recorded in '+P.label+'.');else{
     story.push(`In ${P.label}${P.partial?' so far':''} the shop spent ${M(g.total)} on ${g.n} expense${g.n==1?'':'s'}${pg.total?`, which is ${pc>0?'up '+pc+'%':pc<0?'down '+(-pc)+'%':'the same'} compared with ${P.pl} (${M(pg.total)})`:''}.`);
     if(cats[0])story.push(`The biggest cost was ${cats[0][0]} at ${M(cats[0][1])} (${Math.round(cats[0][1]/g.total*100)}% of the spending)${cats[1]?`, then ${cats[1][0]} at ${M(cats[1][1])}`:''}.`);
+    if(TB.list.length>1&&pkB.v>0){const nm=TB.g=='day'?'day':TB.g;story.push(`Spending peaked on ${pkB.long} at ${M(pkB.v)}${loB&&loB!==pkB?`, and was lowest on ${loB.long} at ${M(loB.v)}`:''}. The average ${nm} saw ${M(avgB)}.`)}
     if(g.top[0])story.push(`The single biggest expense was “${g.top[0].desc}” at ${M(g.top[0].amt)} on ${g.top[0].d.toLocaleDateString('en-GB',{day:'numeric',month:'long'})}.`);
     if(done.length>=2)story.push(`Over the last ${done.length} full months the shop spent about ${rd(avgMonth)} a month on average.`);
     if(F)story.push(`Looking ahead, we expect about ${rd(F.mid(1))} next month (likely between ${rd(F.lo(1))} and ${rd(F.hi(1))}). This is an estimate from the past months, not a promise.`)}
@@ -1899,10 +1930,18 @@ const exCharts=()=>{const rows=exRows(),P=exPeriod(),g=exAgg(rows,P.a,P.b),pg=ex
   const today=ymd(D0());
   return`${exTabs()}
   <div class="card an-hero fxw afade" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">Expenses · ${esc(P.label)}${P.partial?' so far':''}</h3><div style="color:var(--mut);font-size:13px">Compared with ${esc(P.pl)}.</div></div></div>
-  <div class="chips" style="margin:10px 0 0">${[['month','This month'],['last','Last month'],['q','Last 3 months'],['year','This year'],['custom','Choose dates']].map(x=>`<span class="chip ${EXV.p==x[0]?'on':''}" onclick="exSet('p','${x[0]}')">${x[1]}</span>`).join('')}${EXV.p=='custom'?`<input type="date" class="s" value="${EXV.from}" max="${today}" onchange="EXV.from=this.value"> <span style="align-self:center">to</span> <input type="date" class="s" value="${EXV.to}" max="${today}" onchange="EXV.to=this.value"><button class="btn p" onclick="go('expenses')">Show</button>`:''}</div></div>
+  <div class="chips" style="margin:10px 0 0">${[['day','Day'],['week','Week'],['month','Month'],['q','Last 3 months'],['year','Year'],['custom','Choose dates']].map(x=>`<span class="chip ${EXV.p==x[0]?'on':''}" onclick="exSet('p','${x[0]}')">${x[1]}</span>`).join('')}</div>
+  ${['day','week','month','year'].includes(EXV.p)?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" aria-label="Go back one ${EXV.p}" onclick="exNav(-1)">◀ Back</button><b style="min-width:150px;text-align:center">${esc(P.label)}</b><button class="btn" aria-label="Go forward one ${EXV.p}" onclick="exNav(1)" ${(+EXV.off||0)>=0?'disabled style="opacity:.4"':''}>Next ▶</button>${(+EXV.off||0)<0?`<button class="btn p" onclick="exSet('off',0)">Back to today</button>`:''}</div>`:''}
+  ${EXV.p=='custom'?`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><input type="date" class="s" style="width:auto" value="${EXV.from}" max="${today}" onchange="EXV.from=this.value"> <span>to</span> <input type="date" class="s" style="width:auto" value="${EXV.to}" max="${today}" onchange="EXV.to=this.value"><button class="btn p" onclick="go('expenses')">Show</button></div>`:''}</div></div>
   <div class="card an-story fxw afade" style="margin-bottom:14px"><h3 style="margin:0 0 6px">How spending is going</h3>${story.map(t=>`<p style="margin:6px 0">${esc(t)}</p>`).join('')}</div>
   <div class="grid g4" style="margin-bottom:14px">${kp.join('')}</div>
-  <div class="grid g11" style="margin-bottom:14px"><div class="card fxw afade"><h3 style="margin-top:0">Spending ${P.days>62?'each month':'each day'}</h3><div style="color:var(--mut);font-size:13px;margin-bottom:6px">How much was spent. Hover a bar to see the amount.</div>${svgBars({labels:bars.map(x=>x.label),series:[{name:'Spent (GH₵)',color:'#CC0000',values:bars.map(x=>x.v)}],fmt:M,maxLabels:16})}</div>
+  <div class="card fxw afade" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">How spending goes up and down</h3><div style="color:var(--mut);font-size:13px">${EXV.p=='day'?'The 14 days up to this day. Click a point to open that day.':'Each point is one '+TB.g+'. Click a point to open it.'}</div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">${EXV.p=='day'?'':[['auto','Auto'],['day','Per day'],['week','Per week'],['month','Per month']].map(x=>`<span class="chip ${EXV.g==x[0]?'on':''}" onclick="exSet('g','${x[0]}')">${x[1]}</span>`).join('')}<span style="width:8px"></span>${[['line','Line'],['bars','Bars']].map(x=>`<span class="chip ${EXV.ct==x[0]?'on':''}" onclick="exSet('ct','${x[0]}')">${x[1]}</span>`).join('')}</div></div>
+  <div style="margin-top:8px">${EXV.ct=='bars'?svgBars({labels:TB.list.map(x=>x.label),series:[{name:'Spent (GH₵)',color:'#CC0000',values:vB}],fmt:M,maxLabels:16}):svgTrend({list:TB.list,g:TB.g,cur:EXV.p=='day'?TB.list.length-1:-1})}</div>
+  ${TB.list.length>1?`<div class="grid g3" style="margin-top:10px"><div><small style="color:var(--mut)">HIGHEST (PEAK)</small><div style="font-weight:700;color:#CC0000">${M(pkB.v)}</div><small style="color:var(--mut)">${esc(pkB.long||'')}</small></div><div><small style="color:var(--mut)">LOWEST WITH SPENDING</small><div style="font-weight:700;color:#1a9d5c">${loB?M(loB.v):'—'}</div><small style="color:var(--mut)">${loB?esc(loB.long):''}</small></div><div><small style="color:var(--mut)">AVERAGE EACH ${TB.g.toUpperCase()}</small><div style="font-weight:700;color:#0095FF">${M(avgB)}</div><small style="color:var(--mut)">${TB.list.length} ${TB.g}s shown</small></div></div>`:''}
+  </div>
+  ${EXV.p=='day'?`<div class="card fxw afade" style="margin-bottom:14px"><h3 style="margin-top:0">What was spent on this day</h3>${g.n?`<div class="tw"><table><thead><tr><th>What</th><th>Category</th><th>Paid by</th><th class="r">Amount</th></tr></thead><tbody>${g.top.map(x=>`<tr><td>${esc(x.desc)}</td><td>${esc(x.cat)}</td><td>${esc(x.m)}</td><td class="r">${M(x.amt)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nothing was spent on this day.</p>'}</div>`:''}
+  <div class="grid g11" style="margin-bottom:14px"><div class="card fxw afade"><h3 style="margin-top:0">Busiest ${TB.g}s</h3><div style="color:var(--mut);font-size:13px;margin-bottom:10px">The ${TB.g}s with the most spending.</div>${hbars(TB.list.filter(x=>x.v>0).sort((q,w)=>w.v-q.v).slice(0,6).map(x=>({label:x.long,value:x.v})),M,'#CC0000')}</div>
   <div class="card fxw afade"><h3 style="margin-top:0">Where the money went</h3><div style="color:var(--mut);font-size:13px;margin-bottom:8px">Share of the spending by category.</div>${donutBlock(cat6,g.n+' expenses',M(g.total),M)}</div></div>
   <div class="grid g11" style="margin-bottom:14px"><div class="card fxw afade"><h3 style="margin-top:0">Biggest single expenses</h3><div style="color:var(--mut);font-size:13px;margin-bottom:10px">The 8 largest payments in this period.</div>${hbars(g.top.slice(0,8).map(x=>({label:x.desc+' · '+x.cat,value:x.amt})),M,'#CC0000')}</div>
   <div class="card fxw afade"><h3 style="margin-top:0">How it was paid</h3><div style="color:var(--mut);font-size:13px;margin-bottom:8px">Share of the spending by payment method.</div>${donutBlock(meth,'','',M)}</div></div>
@@ -2126,7 +2165,7 @@ const MMNET=[['mtn-gh','MTN'],['vodafone-gh','Telecel'],['tigo-gh','AirtelTigo']
 const MMHOW='On MTN dial *170#. On Telecel or AirtelTigo dial *110#. Choose Transfer Money / Pay, enter the number above and the amount, then confirm with the PIN.';
 const mmDef=()=>({mode:'off',url:'',token:'',otp:true,shop:'',shopNum:'',how:MMHOW});
 const mmCfg=()=>{try{return{...mmDef(),...JSON.parse(localStorage.getItem('hlb-momo-cfg')||'{}')}}catch(e){return mmDef()}};
-const APPV='1.17.1';
+const APPV='1.17.2';
 const hubD=()=>window.hlbDesktop&&window.hlbDesktop.hubtel;
 let MMD={ready:false,available:false,id:'',account:'',callback:'',hasKey:false};
 const momoDirectLoad=async()=>{try{if(hubD()){const r=await hubD().info();if(!r.error)MMD={...r,ready:!!(r.id&&r.hasKey&&r.account&&r.callback)}}}catch(e){}};

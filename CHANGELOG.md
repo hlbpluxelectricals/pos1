@@ -1,5 +1,8 @@
 # Change log
 
+## 1.17.2
+- **Expenses → Charts & trend**: choose **Day, Week, Month, Year, Last 3 months or your own dates**, and move **Back / Next** through earlier days, weeks, months or years. A new line graph shows how spending rises and falls (peak, lowest and average marked); switch to bars, or group by day, week or month. Click any point to open that day. Day view lists what was spent. "Busiest days" and the plain-words story now mention the peaks.
+
 ## 1.17.1
 - **Fixed: a minus figure (for example -280) on the Dashboard with no sale behind it, and a Dashboard amount that differed from the receipt.** Daily sales, order counts and profit are no longer adjusted by hand; they are recalculated from the saved receipts every time (sale, refund, delete, receipt date change, sync, restore). A refund of an older day's sale can no longer take money off today. A wrong minus figure found in old data is corrected automatically and recorded in the audit log (TOTALS_CORRECTED).
 - Stronger "do not index / do not crawl" settings (robots.txt, robots meta for Google and Bing, no AI-training tags, no referrer).

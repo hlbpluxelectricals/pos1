@@ -23,6 +23,9 @@ Choose **MoMo**, then pick one of two buttons at the top of the MoMo box:
 ## Dates
 Orders are always recorded for **today**. Only an administrator can date an **expense** earlier (reason required). To correct the date of a receipt already printed, an administrator opens **Receipts → Change date** (password and reason needed).
 
+## Expense graph
+**Expenses → Charts & trend**: choose *Day, Week, Month, Year* or *Choose dates*, use *Back / Next* to move through time, and read the line for the peaks and dips. Click a point to open that day. Switch *Line / Bars* or group *per day, week or month*.
+
 ## Several computers
 Install the **same version on every computer** (shown at the bottom of the menu). Settings → Shared Cloud lists each computer and warns about one that is out of date.
 
