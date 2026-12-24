@@ -1,5 +1,11 @@
 # HLB PLUX POS · Quick guide
 
+## Pay & Print
+The pay button reads **Pay & Print**. In the Windows program it prints straight to the printer chosen in Settings (or the Windows default printer) with no print window. In a web browser the browser decides: to print silently there, right-click the Chrome or Edge shortcut, open Properties and add ` --kiosk-printing` at the end of the Target box, then open the website from that shortcut.
+
+## Printing
+The button says **Pay & Print**. In the Windows program it prints directly to the printer chosen in Settings > Printing (or the Windows default printer) with no print window. In a web browser, open Settings > Printing and press **Get the direct-printing shortcut**: save the file to the desktop, make your receipt printer the Windows default printer, and open the system with that shortcut.
+
 ## Restock list
 The Dashboard shows what to buy: **Out of stock**, **Almost out** (1 to 5 left) and **Running low** (6 to 10 left). The administrator (and anyone given the download permission) can Export it or Share it by WhatsApp. To hide it from someone, untick **See the Restock list on the dashboard** for them.
 

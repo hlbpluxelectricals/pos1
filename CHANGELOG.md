@@ -1,5 +1,42 @@
 # Change log
 
+## 1.17.24
+- **Tighter security.** Passwords are now stored with slow, salted PBKDF2 (old passwords upgrade automatically the first time each person signs in; update every computer to this version). Wrong-password pauses grow longer each round and survive a page reload; every pause is recorded in the audit log. Sign-in is also forced out after 12 hours. The page blocks foreign scripts, cannot be embedded in other sites, and asks for no camera, microphone or location. Search engines and AI crawlers are told not to index it (robots.txt, page tags and headers). New SECURITY.md explains the free Cloudflare steps that hide the site from strangers.
+
+## 1.17.23
+- **More professional sign-in.** The heading greets by time of day (Good morning, afternoon or evening). A wrong password shows a clear red message and the box gives a small shake. The Sign in button shows a spinner while checking. A Caps Lock warning appears under the password. The footer shows Online or Offline status, the program version and the copyright year.
+
+## 1.17.22
+- **Premium sign-in page.** Deep navy with slowly drifting blue, violet and amber light, a fine blueprint grid, and faint line drawings of your products at the edges. The sign-in box has a glowing gradient edge, the logo band has a gold line, and the fields are white with a clear border and a blue focus ring so they are easy to see. The Sign in button has a soft glow and a shine on hover, and there is a small "Secure sign-in" line.
+
+## 1.17.21
+- **Sign-in page back to the original look**: the dark blue background with the white sign-in box and the dark logo band, as before the artwork experiments. The username list is kept. All the artwork is removed so the fields stay easy to see.
+
+## 1.17.20
+- **Sign-in page with real product illustrations.** Full-colour, flat illustrations of what you sell (kettle, light bulb, extension socket, standing fan, phone, TV, speaker, laptop, headphones and plug) on a deep blue background with soft light and rings behind the sign-in box. They float gently with soft shadows. On phones a smaller set sits above and below the box.
+
+## 1.17.19
+- **Clean, modern sign-in page.** A smooth blue curve across the top, a pale dotted background below, one tidy row of products in white along the top and one in blue and orange along the bottom, and a clean white sign-in box in the middle. On phones the rows shorten to five items; on very short screens the rows hide so nothing overlaps the box.
+
+## 1.17.18
+- **Blue sign-in page, no boxes behind the artwork.** The background is a rich blue that fades to light. The glass tiles are gone: the items are drawn directly on the background (white on the blue side, blue, orange and gold on the light side). New products: kettle, wall socket, iron, standing fan, TV, blender, rice cooker, next to the extension socket, bulb, plug, phone, headphones, laptop, speaker, power bank and USB cable.
+
+## 1.17.17
+- **Sign-in page polish.** The items now sit in soft glass tiles around the sign-in box, with gentle coloured light behind them. The box has a colour strip along the top, softer fields with a clear focus ring, and a glowing Sign in button.
+
+## 1.17.16
+- **Lighter, centred sign-in page.** The sign-in box sits in the middle of a soft light background with the artwork floating around it. The logo is at the top of the box and the company name appears only as one small, light line underneath.
+
+## 1.17.15
+- **Pay & Print prints straight away.** The button is **Pay & Print** on every computer, including ones where "print straight away" had been switched off before. In the Windows program the receipt goes directly to the printer chosen in Settings (or the Windows default printer), with no print window, from the sale, the receipt screen, reprints and reports.
+- **Web version:** browsers cannot skip their print window by themselves. Settings > Printing now has a button that makes a small Windows launcher (Chrome or Edge in direct-printing mode), which prints to the Windows default printer without any window.
+- **A designed sign-in page.** Artwork of the items you sell (bulb, plug, phone, headphones, laptop, extension socket, USB cable, speaker, power bank) with the company name and tagline from Settings. On phones it becomes a neat header above the sign-in box.
+
+## 1.17.15
+- **Pay & Print.** The pay button now reads **Pay & Print** (when printing on pay is on in Settings) and prints straight to the printer chosen in Settings, or the Windows default printer. The Windows print window never opens in the desktop program: receipts, reprints, the Print button on a receipt, reports and the test page all print directly. The old "Print without showing a print window" switch is gone from Settings because it is always on.
+- The sale is still saved first, and nothing is printed if saving fails.
+- In a web browser, the browser itself decides whether to show its print window. To print without it, start Chrome or Edge with the `--kiosk-printing` option (see the guide).
+
 ## 1.17.14
 - The old **Low-stock alerts** box is removed from the dashboard. The Restock list replaces it.
 
