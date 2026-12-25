@@ -1,5 +1,9 @@
 # Change log
 
+## 1.17.29
+- **Send again to only the ones that failed.** After a send, the result lists who failed (number, name and the reason) with a button "Send again to only the N that failed". It uses the original message, even if the message box has changed, and nobody who already got it is texted twice. The same list and button are in SMS → History → "Who failed", so it can be done later. When a send is stopped or the connection drops, every customer not reached is listed as failed so they can be sent to afterwards. People who then receive it are shown as "Sent (second try)".
+- **Schedule messages.** New "Schedule for later…" button next to Send, and a new Scheduled tab listing what is waiting, with Send now and Cancel. The list is shared by all computers: any computer that is open, signed in and has an SMS provider sends it at the chosen time. The customer list is worked out at sending time. A message more than 3 hours late (every computer was closed) is marked Missed and is not sent by itself.
+
 ## 1.17.28
 - **Messages sound like a person, not a machine.** The welcome message and every suggested message are rewritten in a warm, short, everyday voice ("Hi Ama, welcome to HLB PLUX! So glad to have you with us…"). Most suggestions now have two or three different wordings, with a "Show another wording" link, so messages do not all sound the same.
 

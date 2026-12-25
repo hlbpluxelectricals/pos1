@@ -2164,8 +2164,9 @@ const smsCfg=()=>{let j={};try{j=JSON.parse(localStorage.getItem('hlb-sms-cfg')|
   const prov=SMSP[j.prov]?j.prov:'demo',by={...(j.by||{})};if(!j.by&&j.key!==undefined)by[prov]={id:j.id||'',key:j.key||'',sender:j.sender||''};
   return{id:'',key:'',sender:'',...(by[prov]||{}),prov,_by:by}};
 const smsCfgWrite=(prov,fields)=>{const by={...smsCfg()._by};if(fields)by[prov]=fields;localStorage.setItem('hlb-sms-cfg',JSON.stringify({prov,by}))};
+const smsLogSet=(id,fn)=>{try{const a=smsLogGet(),x=a.find(y=>y.id==id);if(x){fn(x);localStorage.setItem('hlb-sms-log',JSON.stringify(a))}}catch(e){}};
 const smsLogGet=()=>{try{return JSON.parse(localStorage.getItem('hlb-sms-log')||'[]')}catch(e){return[]}};
-const smsLogAdd=x=>{try{const a=smsLogGet();a.unshift(x);localStorage.setItem('hlb-sms-log',JSON.stringify(a.slice(0,200)))}catch(e){}};
+const smsLogAdd=x=>{try{x.id=x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);const a=smsLogGet();a.unshift(x);localStorage.setItem('hlb-sms-log',JSON.stringify(a.slice(0,200)))}catch(e){}};
 const smsReady=()=>{const c=smsCfg(),P=SMSP[c.prov];if(c.prov=='demo')return true;return !!c.key&&(!P.id||!!c.id)&&(P.sender||SND).test(c.sender)};
 
 // Ghana-aware phone clean-up → 233XXXXXXXXX (digits only), or '' when it is not a usable number
@@ -2316,8 +2317,45 @@ window.smsUseIdea=i=>{const x=(window.__ideas||[])[i];if(!x)return;const mg=x.ms
 window.promoModal=()=>{if(!isAdm())return;const p=BZ.promo||{};$('#mo').innerHTML=`<div class="md" style="max-width:480px" onclick="event.stopPropagation()"><h3>Current promo</h3><p style="margin-top:0;color:var(--mut)">Write it as a sentence that fits after "Hi Kofi,". For example: all phone chargers are 10% off this week.</p><form novalidate onsubmit="return promoSave(event)"><div class="set"><div style="grid-column:1/-1"><label>Promo</label><input name="t" maxlength="120" value="${esc(p.text||'')}"></div><div><label>Last day (optional)</label><input name="u" type="date" value="${esc(p.until||'')}"></div><div><label style="display:block">Running</label><label><input type="checkbox" name="on" ${p.on?'checked':''}> Yes, suggest it</label></div></div><div class="err" id="er"></div><div class="act"><button type="button" class="btn" onclick="cm()">Cancel</button><button class="btn p">Save</button></div></form></div>`;$('#mo').classList.add('show')};
 window.promoSave=e=>{e.preventDefault();const f=e.target,t=f.t.value.trim();if(f.on.checked&&t.length<5){$('#er').textContent='Write the promo first.';return false}BZ.promo={text:t,until:f.u.value,on:f.on.checked};log('UPDATE','Promo '+(BZ.promo.on?'set: '+t:'switched off'));saveSoon();cm();toast('Promo saved');smsDraw();return false};
 
+
+// ---------- scheduled messages ----------
+// The list is shared by all computers. Any computer that is open, signed in and has an SMS provider sends a message when its time comes.
+// A message that is more than 3 hours late (nobody had the program open) is not sent by itself: it is marked Missed and you decide.
+const SCHGRACE=3*36e5;
+const smsAudName=a=>(smsAudOpts.find(x=>x[0]==a)||[0,a])[1];
+const smsCountFor=it=>{const keep={aud:SMS.aud,days:SMS.days,sel:SMS.sel,extra:SMS.extra};try{SMS.aud=it.aud;SMS.days=it.days||30;SMS.sel=new Set((it.sel||[]).map(n=>CU.findIndex(c=>c[0]==n)).filter(i=>i>=0));SMS.extra=it.extra||'';return smsRecips().ok}finally{Object.assign(SMS,keep)}};
+window.smsSchedAsk=()=>{if(!perm('Send SMS','C'))return toast('You do not have permission to send SMS','er');const t=SMS.msg.trim(),r=smsRecips();
+  if(!t)return toast('Write the message first','er');if(/\[[^\]]+\]/.test(t))return toast('Replace the words in [brackets] first','er');if(smsBadTok(t).length)return toast('Unknown insert: '+smsBadTok(t).join(' '),'er');if(!r.ok.length)return toast('Choose who should get it first','er');
+  const d=new Date(Date.now()+864e5);d.setHours(8,0,0,0);const v=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  $('#mo').innerHTML=`<div class="md" style="max-width:480px" onclick="event.stopPropagation()"><h3>Schedule this message</h3><p style="margin-top:0;color:var(--mut)">It will go to <b>${r.ok.length}</b> customer${r.ok.length>1?'s':''} (${esc(smsAudName(SMS.aud))}). Who is on the list is worked out again at sending time.</p><form novalidate onsubmit="return smsSchedSave(event)"><div><label>Send on</label><input name="w" type="datetime-local" value="${v}" style="width:100%"></div><div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;white-space:pre-wrap;max-height:120px;overflow:auto">${esc(t)}</div><p class="note" style="margin-top:10px">It is sent by whichever computer is open with an SMS provider set up at that time. If every computer is closed, it waits and is sent when one opens within 3 hours; later than that it is marked Missed and you choose.</p><div class="err" id="er"></div><div class="act"><button type="button" class="btn" onclick="cm()">Cancel</button><button class="btn p">Schedule</button></div></form></div>`;$('#mo').classList.add('show')};
+window.smsSchedSave=e=>{e.preventDefault();const f=e.target,at=new Date(f.w.value);if(isNaN(at)||+at<Date.now()+6e4){$('#er').textContent='Choose a time at least a minute from now.';return false}
+  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),at:+at,msg:SMS.msg.trim(),aud:SMS.aud,days:+SMS.days||30,sel:SMS.aud=='pick'?[...SMS.sel].map(i=>CU[i]&&CU[i][0]).filter(Boolean):[],extra:SMS.extra,by:U[me].n,st:'pending',made:Date.now()};
+  (BZ.smsSch=BZ.smsSch||[]).push(it);log('SMS_SCHEDULED','For '+dtt(at)+' · '+smsAudName(it.aud)+' · '+it.msg.slice(0,50));saveSoon();cm();SMS.tab='Scheduled';toast('Scheduled for '+dtt(at));smsDraw();return false};
+const smsSchedView=()=>{const L=[...(BZ.smsSch||[])].sort((a,b)=>a.at-b.at),stb={pending:bd('Waiting','wn'),sending:bd('Sending…','wn'),done:bd('Sent','ok'),cancelled:bd('Cancelled',''),missed:bd('Missed','er')},can_=perm('Send SMS','C'),real=smsReady()&&smsCfg().prov!='demo';
+  return`<div class="card"><h3>Scheduled messages</h3><p style="margin-top:0;color:var(--mut)">They go out by themselves at the chosen time, from any computer that is open and has an SMS provider set up.${real?'':' <b>This computer has no SMS provider set up</b>, so it will not send them, but another computer can.'}</p>${L.length?tb(['When','Message','To','By','Status',''],L.map(x=>[dtt(new Date(x.at)),esc(x.msg.length>60?x.msg.slice(0,60)+'…':x.msg),esc(smsAudName(x.aud))+(x.res?` · ${x.res.ok} sent${x.res.fail?', '+x.res.fail+' failed':''}`:''),esc(x.by),stb[x.st]||x.st,can_?(x.st=='pending'||x.st=='missed'?`<a class="lnk" onclick="smsSchedNow('${x.id}')">Send now</a> · <a class="lnk" style="color:var(--red)" onclick="smsSchedCancel('${x.id}')">Cancel</a>`:x.st=='sending'?'':`<a class="lnk" onclick="smsSchedDel('${x.id}')">Remove</a>`):''])):none('Nothing is scheduled. Write a message in the Send tab and press “Schedule for later”.')}</div>`};
+window.smsSchedCancel=id=>{const x=(BZ.smsSch||[]).find(y=>y.id==id);if(!x||!perm('Send SMS','C'))return;x.st='cancelled';log('SMS_SCHEDULED','Cancelled · '+x.msg.slice(0,40));saveSoon();smsDraw();toast('Cancelled')};
+window.smsSchedDel=id=>{BZ.smsSch=(BZ.smsSch||[]).filter(y=>y.id!=id);saveSoon();smsDraw()};
+window.smsSchedNow=id=>{const x=(BZ.smsSch||[]).find(y=>y.id==id);if(!x||!perm('Send SMS','C'))return;if(!smsReady()||smsCfg().prov=='demo')return toast('Set up an SMS provider on this computer first','er');x.at=Date.now()-1;x.st='pending';smsSchTick(true)};
+let schBusy=false;
+async function smsSchSend(it){const c=smsCfg(),list=smsCountFor(it),t=it.msg,pers=smsPersonal(t);
+  const jobs=pers?list.map(x=>[[x],smsFill(t,x)]):Array.from({length:Math.ceil(list.length/100)},(_,i)=>[list.slice(i*100,i*100+100),t]),rows=[];let ok=0,fail=0,k=0,net=false;
+  const worker=async()=>{while(k<jobs.length&&!net){const[rs,m]=jobs[k++];let e='';try{e=await smsSend(c,rs.map(x=>x.to),m)}catch(x){e=x.message;if(x.net)net=true}rs.forEach(x=>{rows.push({to:x.to,name:x.name||'',st:e?'failed':'sent',err:e});e?fail++:ok++})}};
+  await Promise.all(Array.from({length:Math.min(pers?4:1,jobs.length)},worker));
+  jobs.slice(k).forEach(j=>j[0].forEach(x=>{rows.push({to:x.to,name:x.name||'',st:'failed',err:'Not sent: connection problem'});fail++}));
+  smsLogAdd({t:new Date(),by:'Scheduled · '+it.by,msg:t,n:list.length,ok,fail,prov:c.prov,rows:rows.slice(0,500)});
+  log('SMS_SENT','Scheduled message: '+ok+' sent, '+fail+' failed · '+t.slice(0,50));it.st='done';it.res={ok,fail};saveSoon();return{ok,fail}}
+window.smsSchTick=async force=>{if(schBusy||!BZ.smsSch||!BZ.smsSch.length)return;if(document.body.classList.contains('locked')&&!force)return;if(!(smsReady()&&smsCfg().prov!='demo'))return;schBusy=true;
+  try{const now=Date.now();for(const it of BZ.smsSch.slice()){
+    if(it.st=='sending'&&now-(it.claim||0)>15*6e4){it.st='missed';saveSoon()}
+    if(it.st!='pending'||it.at>now)continue;
+    if(now-it.at>SCHGRACE&&!force){it.st='missed';log('SMS_SCHEDULED','Missed (nobody had the program open): '+it.msg.slice(0,40));saveSoon();continue}
+    it.st='sending';it.claim=now;try{await saveNow()}catch(e){}
+    try{const r=await smsSchSend(it);if(cur=='sms')toast('Scheduled message sent: '+r.ok+' sent'+(r.fail?', '+r.fail+' failed':''),r.fail?'er':'ok')}catch(e){it.st='pending';saveSoon()}}}catch(e){}
+  schBusy=false;if(cur=='sms')try{smsDraw()}catch(e){}};
+setInterval(()=>smsSchTick(),30000);
+
 // ---------- page ----------
-const smsTabs=()=>`<div class="chips" style="margin:0 0 14px">${['Send','History'].map(t=>`<span class="chip ${SMS.tab==t?'on':''}" onclick="SMS.tab='${t}';smsDraw()">${t}</span>`).join('')}</div>`;
+const smsTabs=()=>`<div class="chips" style="margin:0 0 14px">${['Send','Scheduled','History'].map(t=>{const n=t=='Scheduled'?(BZ.smsSch||[]).filter(x=>x.st=='pending').length:0;return`<span class="chip ${SMS.tab==t?'on':''}" onclick="SMS.tab='${t}';smsDraw()">${t}${n?' <b>'+n+'</b>':''}</span>`}).join('')}</div>`;
 const smsCfgCard=()=>{const c=smsCfg(),pv=SMSP[c.prov],open=SMS.cfgOpen||!smsReady();
   return`<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">SMS provider ${smsReady()?bd(c.prov=='demo'?'Test mode':'Connected: '+pv.n,c.prov=='demo'?'wn':'ok'):bd('Not set up','er')}</h3>${perm('Send SMS','E')?`<button class="btn" onclick="SMS.cfgOpen=!SMS.cfgOpen;smsDraw()">${open?'Hide':'Settings'}</button>`:''}</div>
   ${open&&perm('Send SMS','E')?`<p style="color:var(--mut);margin:8px 0">Messages go out through an SMS provider account you pay for (credit is bought from them). These details are kept on <b>this computer only</b>, so set them on each computer that will send messages.</p>
@@ -2347,7 +2385,7 @@ const smsCounter=()=>{const t=SMS.msg,i=smsInfo(t),bad=smsBadTok(t),r=smsRecips(
   ${t.trim()?`<div style="margin-top:10px"><small style="color:var(--mut)">Preview${r?' for '+esc(r.name||r.to):''}</small><div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:4px;white-space:pre-wrap">${esc(pv)}</div></div>`:''}`};
 window.smsIns=t=>{const e=$('#sms-m'),a=e.selectionStart??e.value.length,b=e.selectionEnd??a;e.value=e.value.slice(0,a)+t+e.value.slice(b);SMS.msg=e.value;e.focus();e.setSelectionRange(a+t.length,a+t.length);smsLive()};
 window.smsLive=()=>{SMS.msg=$('#sms-m').value;$('#sms-c').innerHTML=smsCounter();$('#sms-sum').innerHTML=smsSumHtml();smsBtn()};
-const smsBtn=()=>{const b=$('#sms-go');if(!b)return;const n=smsRecips().ok.length,ok=SMS.msg.trim()&&n&&smsReady();b.disabled=!ok;b.textContent=n?'Send to '+n+' customer'+(n>1?'s':''):'Send message'};
+const smsBtn=()=>{const b=$('#sms-go');if(!b)return;const n=smsRecips().ok.length,ok=SMS.msg.trim()&&n&&smsReady(),sb=$('#sms-sch');if(sb)sb.disabled=!(SMS.msg.trim()&&n&&perm('Send SMS','C'));b.disabled=!ok;b.textContent=n?'Send to '+n+' customer'+(n>1?'s':''):'Send message'};
 window.smsDraw=focusId=>{if(cur!='sms')return;const e=focusId&&$('#'+focusId),p=e?e.selectionStart:0;$('#v').innerHTML=V.sms();if(focusId){const n=$('#'+focusId);if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}}};
 
 const smsSendCard=()=>{const r=smsRecips(),can_=perm('Send SMS','C');
@@ -2363,7 +2401,7 @@ const smsSendCard=()=>{const r=smsRecips(),can_=perm('Send SMS','C');
     <textarea id="sms-m" style="${SMSTA};min-height:140px" placeholder="Hello {name}, thank you for shopping with ${esc(BZ.name)}…" oninput="smsLive()">${esc(SMS.msg)}</textarea>
     <div id="sms-c">${smsCounter()}</div>
     <p style="color:var(--mut);font-size:12px;margin:10px 0 0">Only message customers who agreed to hear from you. Keep it to one clear point and say who it is from.</p>
-    <div class="act" style="justify-content:flex-end;margin-top:10px"><button class="btn p" id="sms-go" ${can_&&SMS.msg.trim()&&r.ok.length&&smsReady()?'':'disabled'} onclick="smsConfirm()">${r.ok.length?'Send to '+r.ok.length+' customer'+(r.ok.length>1?'s':''):'Send message'}</button></div>
+    <div class="act" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="sms-sch" ${can_&&SMS.msg.trim()&&r.ok.length?'':'disabled'} onclick="smsSchedAsk()">Schedule for later…</button><button class="btn p" id="sms-go" ${can_&&SMS.msg.trim()&&r.ok.length&&smsReady()?'':'disabled'} onclick="smsConfirm()">${r.ok.length?'Send to '+r.ok.length+' customer'+(r.ok.length>1?'s':''):'Send message'}</button></div>
     ${can_?'':'<p class="note">You can view this page but you do not have permission to send.</p>'}</div></div>
   ${SMS.run?smsRunCard():''}`};
 
@@ -2376,18 +2414,19 @@ window.smsConfirm=()=>{const r=smsRecips(),c=smsCfg(),t=SMS.msg.trim();if(/\[[^\
   <p style="color:var(--mut);font-size:13px">${c.prov=='demo'?'':'From: <b>'+esc(c.sender)+'</b> · '}Example for ${esc(r.ok[0].name||r.ok[0].to)}. Once sent it cannot be taken back.</p>
   <div class="act"><button type="button" class="btn" onclick="cm()">Cancel</button><button class="btn g" onclick="cm();smsRun()">Yes, send now</button></div></div>`;$('#mo').classList.add('show')};
 
-async function smsRun(only){
-  const list=only||smsRecips().ok,t=SMS.msg.trim(),c=smsCfg(),pers=smsPersonal(t);if(!list.length||SMS.run&&SMS.run.live)return;
+async function smsRun(only,msg,origId){
+  const list=only||smsRecips().ok,t=(msg||SMS.msg).trim(),c=smsCfg(),pers=smsPersonal(t);if(!list.length||SMS.run&&SMS.run.live)return;
   const jobs=pers?list.map(x=>[[x],smsFill(t,x)]):Array.from({length:Math.ceil(list.length/100)},(_,i)=>[list.slice(i*100,i*100+100),t]);
-  const st=SMS.run={live:true,total:list.length,done:0,ok:0,fail:0,rows:[],msg:t,prov:c.prov,t:new Date()};SMS.stop=false;smsDraw();
+  const lid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),st=SMS.run={live:true,total:list.length,done:0,ok:0,fail:0,rows:[],msg:t,prov:c.prov,t:new Date(),id:lid,orig:origId||''};SMS.stop=false;smsDraw();
   let k=0,netErr=false;
   const worker=async()=>{while(k<jobs.length&&!SMS.stop&&!netErr){const[rs,m]=jobs[k++];let e='';
     try{e=await smsSend(c,rs.map(x=>x.to),m)}catch(x){e=x.message;if(x.net)netErr=true}
     rs.forEach(x=>{st.rows.push({to:x.to,name:x.name||'',st:e?'failed':'sent',err:e});e?st.fail++:st.ok++;st.done++});smsProg()}};
   await Promise.all(Array.from({length:Math.min(pers?4:1,jobs.length)},worker));
   st.live=false;st.stopped=SMS.stop||netErr;
-  const left=st.total-st.done;if(left>0){st.rows.push({to:left+' not attempted',name:'',st:'failed',err:netErr?'Stopped: connection problem':'Stopped by you'})}
-  smsLogAdd({t:st.t,by:U[me].n,msg:t,n:st.total,ok:st.ok,fail:st.fail+left,prov:c.prov,rows:st.rows.slice(0,500)});
+  const left=st.total-st.done;if(left>0){jobs.slice(k).forEach(j=>j[0].forEach(x=>st.rows.push({to:x.to,name:x.name||'',st:'failed',err:netErr?'Not sent: connection problem':'Not sent: stopped'})))}
+  smsLogAdd({id:lid,t:st.t,by:U[me].n+(origId?' (sent again to the failed)':''),msg:t,n:st.total,ok:st.ok,fail:st.fail+left,prov:c.prov,rows:st.rows.slice(0,500)});
+  if(origId){const good=new Set(st.rows.filter(r=>r.st=='sent').map(r=>r.to));smsLogSet(origId,x=>{x.rows.forEach(r=>{if(r.st=='failed'&&good.has(r.to)){r.st='sent';r.err='';r.again=1}});x.ok=x.rows.filter(r=>r.st=='sent').length;x.fail=x.rows.filter(r=>r.st=='failed').length})}
   log('SMS_SENT',(c.prov=='demo'?'[TEST] ':'')+st.ok+' sent, '+(st.fail+left)+' failed · '+t.slice(0,60)+(t.length>60?'…':''));
   toast(st.fail||left?st.ok+' sent, '+(st.fail+left)+' not sent':(c.prov=='demo'?'Test finished: ':'')+st.ok+' message'+(st.ok==1?'':'s')+' sent',st.fail||left?'er':'ok');
   smsDraw()}
@@ -2396,21 +2435,23 @@ const smsRunCard=()=>{const s=SMS.run,fails=s.rows.filter(x=>x.st=='failed'&&/^\
   return`<div class="card" style="margin-top:14px"><h3>${s.live?'Sending…':s.stopped?'Stopped':'Finished'}</h3><div class="hb" style="--c:var(--grn,#1a9d5c)"><i id="sms-pg" style="width:${s.done/s.total*100}%"></i></div><p id="sms-pt" style="margin:8px 0">${s.done} of ${s.total} done · ${s.ok} sent${s.fail?' · '+s.fail+' failed':''}</p>
   ${s.live?`<button class="btn" onclick="SMS.stop=true">Stop</button>`:`<p style="color:var(--mut);margin:0 0 8px">“Sent” means the provider accepted the message for delivery.</p>
   ${s.rows.some(x=>x.st=='failed')?tb(['Number','Name','Problem'],s.rows.filter(x=>x.st=='failed').slice(0,40).map(x=>[x.to,esc(x.name),esc(x.err)])):''}
-  <div class="act" style="justify-content:flex-start;margin-top:8px">${fails.length&&!s.stopped?`<button class="btn p" onclick="smsRetry()">Try the ${fails.length} failed again</button>`:''}<button class="btn" onclick="SMS.run=null;smsDraw()">Close</button></div>`}</div>`};
-window.smsRetry=()=>{const s=SMS.run,f=s.rows.filter(x=>x.st=='failed'&&/^\d{8,15}$/.test(x.to)).map(x=>({to:x.to,name:x.name,cust:CU.find(c=>smsNum(c[1])==x.to)||null}));SMS.run=null;smsRun(f)};
+  <div class="act" style="justify-content:flex-start;margin-top:8px">${fails.length?`<button class="btn p" onclick="smsRetry()">Send again to only the ${fails.length} that failed</button>`:''}<button class="btn" onclick="SMS.run=null;smsDraw()">Close</button></div>`}</div>`};
+const smsFailed=rows=>rows.filter(x=>x.st=='failed'&&/^\d{8,15}$/.test(x.to)).map(x=>({to:x.to,name:x.name,cust:CU.find(c=>smsNum(c[1])==x.to)||null}));
+window.smsRetry=()=>{const s=SMS.run,f=smsFailed(s.rows);if(!f.length)return;const m=s.msg,id=s.id;SMS.run=null;smsRun(f,m,id)};
+window.smsHistRetry=id=>{if(!perm('Send SMS','C'))return toast('You do not have permission to send SMS','er');if(SMS.run&&SMS.run.live)return toast('A message is still sending','er');const x=smsLogGet().find(y=>y.id==id);if(!x)return;const f=smsFailed(x.rows);if(!f.length)return toast('Nothing to send again','in');if(!smsReady())return toast('Set up the SMS provider first','er');cm();SMS.tab='Send';smsRun(f,x.msg,id)};
 
 const smsHistory=()=>{const h=smsLogGet();
-  return smsCharts()+`<div class="card"><h3>Sent from this computer</h3><p style="margin-top:0;color:var(--mut)">The last 200 sends made on this computer. Every send from any computer is also written in the Audit Logs.</p>${h.length?tb(['Date','By','Message','To','Sent','Failed',''],h.map((x,i)=>[dtt(new Date(x.t)),esc(x.by),esc(x.msg.length>70?x.msg.slice(0,70)+'…':x.msg)+(x.prov=='demo'?' '+bd('test','wn'):''),x.n,`<b style="color:var(--grn)">${x.ok}</b>`,x.fail?`<b style="color:var(--red)">${x.fail}</b>`:0,`<a class="lnk" onclick="smsHist(${i})">Details</a>`])):none('Nothing has been sent from this computer yet.')}</div>`};
-window.smsHist=i=>{const x=smsLogGet()[i];if(!x)return;$('#mo').innerHTML=`<div class="md" style="max-width:560px" onclick="event.stopPropagation()"><h3>Message details</h3><p style="margin-top:0;color:var(--mut)">${dtt(new Date(x.t))} · ${esc(x.by)} · ${x.ok} sent, ${x.fail} failed</p><div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;white-space:pre-wrap;max-height:160px;overflow:auto">${esc(x.msg)}</div><div style="max-height:260px;overflow:auto;margin-top:10px">${tb(['Number','Name','Result'],x.rows.map(r=>[r.to,esc(r.name),r.st=='sent'?bd('Sent','ok'):bd(esc(r.err||'Failed'),'er')]))}</div><div class="act"><button class="btn" onclick="cm()">Close</button></div></div>`;$('#mo').classList.add('show')};
+  return smsCharts()+`<div class="card"><h3>Sent from this computer</h3><p style="margin-top:0;color:var(--mut)">The last 200 sends made on this computer. Every send from any computer is also written in the Audit Logs.</p>${h.length?tb(['Date','By','Message','To','Sent','Failed',''],h.map((x,i)=>[dtt(new Date(x.t)),esc(x.by),esc(x.msg.length>70?x.msg.slice(0,70)+'…':x.msg)+(x.prov=='demo'?' '+bd('test','wn'):''),x.n,`<b style="color:var(--grn)">${x.ok}</b>`,x.fail?`<b style="color:var(--red)">${x.fail}</b>`:0,`<a class="lnk" onclick="smsHist(${i})">${x.fail?'Who failed':'Details'}</a>`])):none('Nothing has been sent from this computer yet.')}</div>`};
+window.smsHist=i=>{const x=smsLogGet()[i];if(!x)return;$('#mo').innerHTML=`<div class="md" style="max-width:560px" onclick="event.stopPropagation()"><h3>Message details</h3><p style="margin-top:0;color:var(--mut)">${dtt(new Date(x.t))} · ${esc(x.by)} · ${x.ok} sent, ${x.fail} failed</p><div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;white-space:pre-wrap;max-height:160px;overflow:auto">${esc(x.msg)}</div><div style="max-height:260px;overflow:auto;margin-top:10px">${tb(['Number','Name','Result'],[...x.rows].sort((a,b)=>(a.st=='failed'?0:1)-(b.st=='failed'?0:1)).map(r=>[r.to,esc(r.name),r.st=='sent'?bd(r.again?'Sent (second try)':'Sent','ok'):bd(esc(r.err||'Failed'),'er')]))}</div><div class="act"><button class="btn" onclick="cm()">Close</button>${smsFailed(x.rows).length?`<button class="btn p" onclick="smsHistRetry('${x.id}')">Send again to only the ${smsFailed(x.rows).length} that failed</button>`:''}</div></div>`;$('#mo').classList.add('show')};
 
-V.sms=()=>`${smsTabs()}${SMS.tab=='History'?smsHistory():smsSendCard()}`;
+V.sms=()=>`${smsTabs()}${SMS.tab=='History'?smsHistory():SMS.tab=='Scheduled'?smsSchedView():smsSendCard()}`;
 
 // ===== MOBILE MONEY PAYMENT PROMPT (Hubtel, via the HLB PLUX MoMo server) =====
 const MMNET=[['mtn-gh','MTN'],['vodafone-gh','Telecel'],['tigo-gh','AirtelTigo']];
 const MMHOW='On MTN dial *170#. On Telecel or AirtelTigo dial *110#. Choose Transfer Money / Pay, enter the number above and the amount, then confirm with the PIN.';
 const mmDef=()=>({mode:'off',url:'',token:'',otp:true,shop:'',shopNum:'',how:MMHOW});
 const mmCfg=()=>{try{return{...mmDef(),...JSON.parse(localStorage.getItem('hlb-momo-cfg')||'{}')}}catch(e){return mmDef()}};
-const APPV='1.17.28';
+const APPV='1.17.29';
 const hubD=()=>window.hlbDesktop&&window.hlbDesktop.hubtel;
 let MMD={ready:false,available:false,id:'',account:'',callback:'',hasKey:false};
 const momoDirectLoad=async()=>{try{if(hubD()){const r=await hubD().info();if(!r.error)MMD={...r,ready:!!(r.id&&r.hasKey&&r.account&&r.callback)}}}catch(e){}};
