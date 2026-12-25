@@ -78,3 +78,6 @@ Choose **Credit** when selling. See balances and record payments under **Custome
 | MoMo says *IP not allowed* (403) | Settings → Mobile money → *Find this shop's IP* and send it to Hubtel. Meanwhile use *Customer pays from own phone*. |
 | SMS says credit is finished | Buy more SMS credit from your provider. |
 | Not sure which version this computer has | Bottom of the left menu (click it to see what's new). |
+
+## Welcome message and message ideas
+In **SMS**, the administrator sees *Welcome message for new customers*: tick or untick *Send automatically* and change the wording. Each new customer gets it once. Use **Suggest a message** above the message box for ready-made ideas (offers, new stock, thank-you, reminders, seasonal greetings). Fill in anything in [brackets] before sending.

@@ -1,5 +1,16 @@
 # Change log
 
+## 1.17.28
+- **Messages sound like a person, not a machine.** The welcome message and every suggested message are rewritten in a warm, short, everyday voice ("Hi Ama, welcome to HLB PLUX! So glad to have you with us…"). Most suggestions now have two or three different wordings, with a "Show another wording" link, so messages do not all sound the same.
+
+## 1.17.27
+- **Welcome message goes out whoever adds the customer.** The message now includes the shop address and phone (Insert buttons for both, filled from Settings). If the computer that added the customer has no SMS provider, the customer waits in a shared list and the first computer that has an SMS provider sends it within a minute (the SMS page shows how many are waiting, with a Send now link). Still once per phone number, and the administrator can switch it off or change the wording.
+- **Suggested messages now read your shop.** The button looks at today's date and the shop's own figures and suggests what to send: a holiday or event today or in the next 3 days (Christmas, New Year, Valentine's, Independence Day, Easter, Mother's Day, Black Friday and more), your promo, your best seller this month (and "almost sold out" when it is low), your top 3 products, new stock received in the last 14 days, customers who have not bought in 30 days, payment reminders, loyalty points, month-end and weekends. Each shows why it was suggested, and choosing one fills the message and picks the right customers. Nothing is sent until you press Send. New **Set a promo** button lets the administrator write a promo that then appears in the suggestions.
+
+## 1.17.26
+- **Welcome message for new customers.** When a customer is added for the first time, an SMS welcomes them, so they know who is messaging them later. It is sent once per phone number, in the background (a problem sending never stops the customer from being saved), and it shows in the SMS History as "Welcome message". It only goes out when an SMS provider is set up on that computer (not the test mode). The administrator can switch it off or change the wording in the SMS page, under "Welcome message for new customers".
+- **Suggest a message.** New button in the SMS page: ideas for thank-you, new stock, offers, "we miss you", loyalty points, payment reminders and seasonal greetings (Christmas, New Year, Independence Day and others), with the one for this time of year first. Pick one and change it before sending. A message that still has words in [brackets] cannot be sent until they are filled in.
+
 ## 1.17.25
 - **Warehouse and Shop floor links in Inventory.** Above the stock list there are now three links: All products, Warehouse and Shop floor (Retail), each with a count. Tap Warehouse to see only products that have stock in the warehouse, or Shop floor to see only what is on the shop floor. In those views each row has one button, **Move to shop floor** or **Move to warehouse**, that opens the move form already set the right way. The Warehouse and Shop floor lines in "Stock by Location" are links too. The search box works together with the chosen link.
 
