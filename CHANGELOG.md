@@ -1,5 +1,11 @@
 # Change log
 
+## 1.17.31
+- **SMS History charts: three views and date navigation.** Switch between **All messages**, **Bulk messages** (the campaigns you send) and **New customers** (the welcome messages sent when a customer is saved). Move through time with the arrows by **month** or **year**, pick **Custom dates**, or see **All time**. Every view shows messages sent, not sent and the success rate, and the fourth box counts **new customers keyed in** for the chosen period, with a comparison to the period before. New customers get their own chart (per day in a month, per month in a year). Welcome messages and scheduled messages are now counted in the charts too.
+
+## 1.17.30
+- **The welcome message goes the instant the customer is saved.** No waiting, no approval from anyone: whoever clicks Save customer, the SMS leaves at once (a small "Welcome message sent to …" note confirms it). To make this work from every computer without setting up SMS on each one, the administrator ticks "Use these settings on every computer" in SMS → SMS provider. Computers with no SMS settings at all still keep the customer and send the message within 15 seconds of SMS being available. Scheduled messages use the same shared settings.
+
 ## 1.17.29
 - **Send again to only the ones that failed.** After a send, the result lists who failed (number, name and the reason) with a button "Send again to only the N that failed". It uses the original message, even if the message box has changed, and nobody who already got it is texted twice. The same list and button are in SMS → History → "Who failed", so it can be done later. When a send is stopped or the connection drops, every customer not reached is listed as failed so they can be sent to afterwards. People who then receive it are shown as "Sent (second try)".
 - **Schedule messages.** New "Schedule for later…" button next to Send, and a new Scheduled tab listing what is waiting, with Send now and Cancel. The list is shared by all computers: any computer that is open, signed in and has an SMS provider sends it at the chosen time. The customer list is worked out at sending time. A message more than 3 hours late (every computer was closed) is marked Missed and is not sent by itself.
