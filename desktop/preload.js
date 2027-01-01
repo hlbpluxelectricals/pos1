@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('hlbDesktop', {
   printHtml: o => ipcRenderer.invoke('hlb:printHtml', o),
   printPage: o => ipcRenderer.invoke('hlb:printPage', o),
   printRaw: o => ipcRenderer.invoke('hlb:printRaw', o),
+  printImage: o => ipcRenderer.invoke('hlb:printImage', o),
   hubtel: {
     info: () => ipcRenderer.invoke('hlb:hubtel:info'),
     save: c => ipcRenderer.invoke('hlb:hubtel:save', c),

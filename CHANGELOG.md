@@ -1,5 +1,8 @@
 # Change log
 
+## 1.17.39
+- Printing from the Windows program now looks exactly like printing from the website: the same receipt, with the logo, the receipt number box, the totals box and the barcode. The program draws the receipt, turns it into a picture and sends it straight to the thermal printer, so it cannot turn into strange symbols. If the picture ever cannot be made, the receipt still prints as plain text so the customer always gets one. You can choose the style in Settings under Printing (Automatic uses the new look for receipt printers).
+
 ## 1.17.38
 - Click to change the wording: a new Change wording button next to Suggest a message (and one in the welcome message box), plus a Change button on every suggestion. Each click makes a new version with a different greeting, wording and ending, so there are dozens of different messages to pick from, not just a few. Works with or without internet.
 
