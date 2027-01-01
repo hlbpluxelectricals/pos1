@@ -338,6 +338,91 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
 img,svg,a{-webkit-user-drag:none;user-drag:none}
 body.nodl [onclick*="dlBackup("],body.nodl [onclick*="dlArchive("],body.nodl [onclick*="dlUpload("],body.nodl [onclick*="expRep("],body.nodl [onclick*="exportData("],body.nodl [onclick*="repExport("],body.nodl [onclick*="anCsv("],body.nodl [onclick*="anExcel("],body.nodl [onclick*="anPrint("],body.nodl [onclick*="rsShare("],body.nodl [onclick*="rsExp("],body.nodl [onclick*="cfCsv("],body.nodl a[download]{display:none!important}
+
+/* ===== visual polish (v1.17.35): looks only, nothing about how the app works ===== */
+:root{--ring:0 0 0 3px rgba(0,149,255,.22);--sh1:0 1px 2px rgba(11,31,58,.06),0 6px 20px -10px rgba(11,31,58,.16);--sh2:0 2px 4px rgba(11,31,58,.06),0 16px 34px -14px rgba(11,31,58,.26);--rad:14px;--navy2:#12305a}
+:root[data-theme="dark"]{--sh1:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);--sh2:0 2px 4px rgba(0,0,0,.4),0 18px 36px -14px rgba(0,0,0,.7)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh1:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);--sh2:0 2px 4px rgba(0,0,0,.4),0 18px 36px -14px rgba(0,0,0,.7)}}
+body{font-feature-settings:"cv11","ss03","tnum";font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;background:var(--bg) radial-gradient(900px 380px at 85% -120px,rgba(0,149,255,.07),transparent 70%) no-repeat}
+h1,h2,h3{letter-spacing:-.012em}
+/* sidebar */
+.side{background:linear-gradient(180deg,#0d2446 0%,#0B1F3A 42%,#081731 100%);box-shadow:1px 0 0 rgba(255,255,255,.04),8px 0 30px -18px rgba(0,0,0,.5)}
+.side nav{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;padding:6px 10px}
+.side a{padding:9px 12px;border-radius:10px;transition:background .15s,color .15s,transform .15s;font-weight:500}
+.side a:hover{background:rgba(255,255,255,.07)}
+.side a.on{background:linear-gradient(135deg,#ff8a1f,#ff6a00);box-shadow:0 8px 18px -8px rgba(255,106,0,.7),inset 0 1px 0 rgba(255,255,255,.28)}
+.sec{text-transform:none;letter-spacing:.2px;font-size:12px;font-weight:600;color:#7f95b8;padding:16px 12px 5px}
+.me{border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.14)}
+.me .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#dbe6f7;box-shadow:none}.me .btn:hover{background:rgba(255,255,255,.14)}
+/* top bar */
+.top{background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid color-mix(in srgb,var(--bd) 80%,transparent);padding:10px 22px}
+.top h1{font-size:19px;font-weight:700}
+.gsw .s{background:color-mix(in srgb,var(--bg) 92%,#fff);border-color:transparent}
+/* notices: calmer and slimmer */
+.ban{background:linear-gradient(90deg,#fff6dc,#fff1c9);border-bottom:1px solid #f4dea0;color:#6a4c03;padding:7px 22px;font-size:13px;gap:10px;line-height:1.35}
+.ban .btn{padding:3px 11px;font-size:12.5px;border-radius:8px;background:#fff;border-color:#ecd28a;color:#6a4c03}
+:root[data-theme="dark"] .ban{background:linear-gradient(90deg,#3a2f12,#33290f);border-color:#5a4817;color:#f1dca0}
+:root[data-theme="dark"] .ban .btn{background:rgba(255,255,255,.08);border-color:rgba(255,220,130,.3);color:#f6e3ad}
+/* surfaces */
+.wrap{padding:22px 24px}
+.card{border-radius:var(--rad);box-shadow:var(--sh1);border:1px solid color-mix(in srgb,var(--bd) 55%,transparent);padding:18px}
+.card h3{font-size:15px;font-weight:650}
+.md{border-radius:20px;box-shadow:var(--sh2);border:1px solid color-mix(in srgb,var(--bd) 60%,transparent)}
+.md h3{letter-spacing:-.015em}
+.mo{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:rgba(6,14,30,.5)}
+.mo.show .md{animation:mdin .2s cubic-bezier(.2,.8,.3,1)}@keyframes mdin{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+/* buttons and inputs */
+.btn{border-radius:10px;padding:8px 14px;font-weight:500;box-shadow:0 1px 1px rgba(11,31,58,.05);transition:background .15s,border-color .15s,box-shadow .15s,transform .08s}
+.btn:hover{border-color:color-mix(in srgb,var(--mut) 40%,var(--bd))}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.p{background:linear-gradient(135deg,#ff8a1f,#ff6a00);border-color:#ef6400;box-shadow:0 6px 14px -6px rgba(255,106,0,.65),inset 0 1px 0 rgba(255,255,255,.3)}.btn.p:hover{filter:brightness(1.05);background:linear-gradient(135deg,#ff8a1f,#ff6a00)}
+.btn.g{background:linear-gradient(135deg,#21b06a,#168a50);border-color:#137b47;box-shadow:0 6px 14px -6px rgba(22,138,80,.65),inset 0 1px 0 rgba(255,255,255,.25)}.btn.g:hover{filter:brightness(1.05);background:linear-gradient(135deg,#21b06a,#168a50)}
+.s,input.s,.set input,.set select,.dr input{border-radius:10px;transition:border-color .15s,box-shadow .15s,background .15s}
+.s:focus,.set input:focus,.set select:focus,.dr input:focus{outline:0;border-color:var(--blue);box-shadow:var(--ring);background:var(--card)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+/* dashboard */
+.hello h2{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.st{border-left-width:0;position:relative;overflow:hidden;padding:18px 18px 18px 22px;border-radius:var(--rad)}
+.st::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.st small{text-transform:none;letter-spacing:.1px;font-size:12.5px;font-weight:500}
+.st b{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:2px 0 3px}
+.st:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.ic{border-radius:14px}
+.chip{padding:6px 14px;border-radius:999px;transition:background .15s,border-color .15s,box-shadow .15s}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:linear-gradient(135deg,#1aa3ff,#0086e8);border-color:#0086e8;box-shadow:0 6px 14px -6px rgba(0,134,232,.7);font-weight:600}
+.bars i{background:linear-gradient(180deg,#ff8a1f,#ffb066);border-radius:7px 7px 0 0}
+/* tables and lists */
+th{text-transform:none;font-size:12.5px;font-weight:600;letter-spacing:.1px;background:color-mix(in srgb,var(--bg) 70%,var(--card));border-bottom:1px solid var(--bd);position:relative}
+th:first-child{border-top-left-radius:8px}th:last-child{border-top-right-radius:8px}
+td{border-bottom:1px solid color-mix(in srgb,var(--bd) 70%,transparent);padding:10px 12px}
+tr:hover td{background:color-mix(in srgb,var(--hov) 85%,transparent)}
+.bg{padding:3px 10px;font-weight:600;letter-spacing:.1px}
+.tw{scrollbar-width:thin}
+/* POS */
+.pt{border-radius:14px;box-shadow:0 1px 2px rgba(11,31,58,.04);transition:transform .15s,box-shadow .15s,border-color .15s}
+.pt:hover{box-shadow:var(--sh2);border-color:var(--or)}
+.pt em{border-radius:16px}
+.pr{border-radius:12px;transition:border-color .15s,background .15s,box-shadow .15s}.pr:hover{box-shadow:var(--sh1)}
+.pa{background:linear-gradient(135deg,#ff8a1f,#ff6a00);box-shadow:0 5px 12px -4px rgba(255,106,0,.7)}
+.cartc{box-shadow:var(--sh2)}
+.tot .big{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.pm .btn{border-radius:10px}.pm .on{border-color:var(--or);background:rgba(255,122,0,.14);box-shadow:0 0 0 2px rgba(255,122,0,.18);font-weight:600}
+.act2 .g{font-size:15px;padding:12px;border-radius:12px}
+.mbar{background:linear-gradient(135deg,#ff8a1f,#ff6a00);box-shadow:0 12px 28px -8px rgba(255,106,0,.6)}
+/* toasts, notes, scrollbars */
+.ts{border-radius:12px;box-shadow:var(--sh2);font-weight:500}
+.note{line-height:1.5}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 40%,transparent) transparent}
+::selection{background:rgba(0,149,255,.22)}
+@media(max-width:991px){.wrap{padding:12px 12px 14px}.top{padding:8px 12px}.ban{padding:6px 12px}.hello h2{font-size:21px}}
+.ib{padding:0;width:38px;height:36px}
+.st b{font-size:22px;white-space:nowrap}
+.act2 .btn{padding:10px 12px;white-space:nowrap}.act2 .g{font-size:14px;padding:10px 12px}
+@media(min-width:992px){.ban{flex-wrap:nowrap}.ban>span{flex:1}.ban .btn{white-space:nowrap}}
+@media(max-width:480px){.st b{font-size:17px}}
+@media(max-width:991px){.side:not(.open){box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body class="locked"><section id="login"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="p-bulb" viewBox="0 0 64 64"><path d="M32 6a17 17 0 0 0-9 31c2 1.5 3 3.5 3 6v3h12v-3c0-2.5 1-4.5 3-6A17 17 0 0 0 32 6z"/><path d="M26 50h12M28 56h8M27 27l3.5 5 3-5 3.5 5"/></symbol>
 <symbol id="p-plug" viewBox="0 0 64 64"><path d="M24 6v12M40 6v12"/><path d="M18 18h28v10a14 14 0 0 1-28 0z"/><path d="M32 42v16"/></symbol>
@@ -559,9 +644,11 @@ const rng=p=>{const t=D0(),a=n=>{const d=new Date(t);d.setDate(d.getDate()-n);re
 const inPer=d=>{if(rper=='all')return true;const[f,t]=rng({k:rper});return d>=f&&d<new Date(+t+864e5)};
 const DAILY=(()=>{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,o=[],t=D0();for(let i=759;i>=0;i--){const d=new Date(t);d.setDate(d.getDate()-i);const w=d.getDay(),base=2600+(760-i)*3.2,fc=[.7,.95,.9,.95,1.05,1.3,1.35][w],v=Math.round(base*fc*(.8+r()*.4)*100)/100;let e=50+r()*150;if(d.getDate()==1)e+=3500;if(d.getDate()==15)e+=640;if(d.getDate()==25)e+=2200;o.push({d,s:v,t:Math.round(v/(70+r()*50)),gp:v/1.15*.27,e:Math.round(e)})}return o})();
 const addDaily=()=>dailyFix();
+// called every time the dashboard or reports are drawn: redo the daily totals only if a receipt was added, refunded, deleted or its date changed
+let dsSig='';const dailySync=()=>{let a=0,b=0;for(const o of SL){if(!o)continue;if(o.st)b++;a+=(+new Date(o.time)||0)%1e9+(+o.rv||0)+(o.d||0)+(o.da||0)}let c=0;for(const x of EX)if(x)c+=(+x[5]||0)+((+new Date(x[6])||0)%1e9);const sig=SL.length+':'+b+':'+a+':'+(BZ.vat||0)+':'+EX.length+':'+c+':'+P.reduce((q,p)=>q+(+p[5]||0),0);if(sig!=dsSig){dsSig=sig;try{dailyFix()}catch(e){}}};
 const sumR=(f,t)=>{const o={s:0,t:0,gp:0,e:0};DAILY.forEach(x=>{if(x.d>=f&&x.d<=t){o.s+=x.s;o.t+=x.t;o.gp+=x.gp;o.e+=x.e}});return o};
 const fd=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const agg=p=>{const[f,t,label]=rng(p),n=Math.round((t-f)/864e5)+1,c=sumR(f,t),pf=new Date(f),pt=new Date(f);pf.setDate(pf.getDate()-n);pt.setDate(pt.getDate()-1);const pv=sumR(pf,pt);let series=[];
+const agg=p=>{dailySync();const[f,t,label]=rng(p),n=Math.round((t-f)/864e5)+1,c=sumR(f,t),pf=new Date(f),pt=new Date(f);pf.setDate(pf.getDate()-n);pt.setDate(pt.getDate()-1);const pv=sumR(pf,pt);let series=[];
 if(n<=62)for(let i=0;i<n;i++){const d=new Date(f);d.setDate(d.getDate()+i);const x=DAILY.find(y=>+y.d==+d);series.push([n<=8?d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'}):d.getDate()+'/'+(d.getMonth()+1),x?x.s:0])}
 else{const m={};DAILY.forEach(x=>{if(x.d>=f&&x.d<=t){const k=x.d.getFullYear()*100+x.d.getMonth();m[k]=m[k]||[x.d.toLocaleDateString('en-GB',{month:'short',year:'2-digit'}),0];m[k][1]+=x.s}});series=Object.keys(m).sort().map(k=>m[k])}
 return{...c,pv,n,series,label:label+' · '+fd(f)+(n>1?' – '+fd(t):'')}};
@@ -646,10 +733,10 @@ window.expModal=()=>{$('#mo').innerHTML=`<div class="md" onclick="event.stopProp
 window.expDateChg=el=>{const w=$('#exp-why');if(w)w.style.display=el.value&&el.value!=ymd(D0())?'block':'none'};
 window.saveE=e=>{e.preventDefault();const f=e.target,d=f.d.value.trim(),a=+f.a.value,adm=isAdm(),t=adm&&f.t&&f.t.value?new Date(f.t.value+'T00:00'):D0(),bdx=ymd(t)!=ymd(D0()),er=[];if(d.length<3)er.push('Enter a description.');{const oe=othCheck(f,'c','category');if(oe)er.push(oe)}if(!(a>0))er.push('Amount must be greater than zero.');if(isNaN(t)||t>D0())er.push('Choose a valid date that is not in the future.');else if(bdx&&!adm)er.push('Only an administrator can date an expense earlier.');else if(bdx&&t<new Date(Date.now()-366*864e5))er.push('The date cannot be more than a year back.');else if(bdx){const oe=othCheck(f,'w','reason');if(oe)er.push(oe)}
 if(er.length){$('#er').innerHTML=er.join('<br>');return false}EX.unshift([t.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),othVal(f,'c'),esc(d),f.m.value,U[me].n.split(' ')[0],a,t,...(bdx?[othVal(f,'w'),new Date()]:[])]);addExp(t,a);log(bdx?'EXPENSE_BACKDATED':'EXPENSE',d+' · '+M(a)+(bdx?' · dated '+t.toLocaleDateString('en-GB')+' · entered '+new Date().toLocaleDateString('en-GB')+' · '+othVal(f,'w'):''));cm();toast('Expense recorded');go('expenses');return false};
-const grp=(kf,lf)=>{const m=new Map();DAILY.forEach(x=>{const k=kf(x.d),o=m.get(k)||{l:lf(x.d),s:0,t:0,gp:0,e:0};o.s+=x.s;o.t+=x.t;o.gp+=x.gp;o.e+=x.e;m.set(k,o)});return[...m.values()]};
+const grp=(kf,lf)=>{dailySync();const m=new Map();DAILY.forEach(x=>{const k=kf(x.d),o=m.get(k)||{l:lf(x.d),s:0,t:0,gp:0,e:0};o.s+=x.s;o.t+=x.t;o.gp+=x.gp;o.e+=x.e;m.set(k,o)});return[...m.values()]};
 const n2=x=>+x.toFixed(2),mon=()=>grp(d=>d.getFullYear()*100+d.getMonth(),d=>d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})),wk=d=>{const w=new Date(d);w.setDate(w.getDate()-((w.getDay()+6)%7));return ymd(w)};
 const live=()=>SL.map(mk).filter(r=>r.st!='deleted'&&r.st!='refunded');
-const REPS=[['Daily Sales Report',()=>{const[f,t]=rng(per);return{h:['Date','Transactions','Sales','Gross Profit'],r:DAILY.filter(x=>x.d>=f&&x.d<=t).map(x=>[ymd(x.d),x.t,n2(x.s),n2(x.gp)])}}],
+const REPS=[['Daily Sales Report',()=>{dailySync();const[f,t]=rng(per);return{h:['Date','Transactions','Sales','Gross Profit'],r:DAILY.filter(x=>x.d>=f&&x.d<=t).map(x=>[ymd(x.d),x.t,n2(x.s),n2(x.gp)])}}],
 ['Weekly Sales Report',()=>({h:['Week starting','Transactions','Sales','Gross Profit'],r:grp(wk,wk).slice(-26).map(o=>[o.l,o.t,n2(o.s),n2(o.gp)])})],
 ['Monthly Sales Report',()=>({h:['Month','Transactions','Sales','Gross Profit'],r:mon().slice(-12).map(o=>[o.l,o.t,n2(o.s),n2(o.gp)])})],
 ['Annual Report',()=>({h:['Year','Transactions','Sales','Gross Profit','Expenses'],r:grp(d=>d.getFullYear(),d=>String(d.getFullYear())).map(o=>[o.l,o.t,n2(o.s),n2(o.gp),n2(o.e)])})],
@@ -887,7 +974,7 @@ let rp={id:'sales',per:'30d',from:null,to:null,group:'day',cashier:'All',custome
 const rpRange=()=>{const t=D0();if(rp.per=='all')return[new Date(2000,0,1),t];if(rp.per=='custom'&&rp.from&&rp.to)return[rp.from,rp.to];return rng({k:rp.per=='custom'?'30d':rp.per}).slice(0,2)};
 const rpLabel=()=>{const[f,t]=rpRange();return fd(f)+' – '+fd(t)};
 const gk={day:d=>ymd(d),week:d=>wk(d),month:d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),year:d=>String(d.getFullYear())};
-const gmap=(f,t,g)=>{const m=new Map();DAILY.forEach(x=>{if(x.d>=f&&x.d<=t){const k=gk[g](x.d),o=m.get(k)||{l:k,t:0,s:0,gp:0,e:0};o.t+=x.t;o.s+=x.s;o.gp+=x.gp;o.e+=x.e;m.set(k,o)}});return[...m.values()]};
+const gmap=(f,t,g)=>{dailySync();const m=new Map();DAILY.forEach(x=>{if(x.d>=f&&x.d<=t){const k=gk[g](x.d),o=m.get(k)||{l:k,t:0,s:0,gp:0,e:0};o.t+=x.t;o.s+=x.s;o.gp+=x.gp;o.e+=x.e;m.set(k,o)}});return[...m.values()]};
 const ordIn=()=>{const[f,t]=rpRange(),e=new Date(+t+864e5);return SL.map(mk).filter(r=>r.time>=f&&r.time<e&&(can('viewall')||r.u==meName()))};
 const withTot=(r,idx)=>{if(!r.length)return r;const t=r[0].map((_,j)=>idx.includes(j)?n2b(r.reduce((a,x)=>a+(+x[j]||0),0)):'');t[0]='Total';return[...r,t]};
 const agg2=(os,keyf)=>{const m={};os.forEach(r=>keyf(r).forEach(([k,q,s])=>{const x=m[k]=m[k]||[k,0,0];x[1]+=q;x[2]+=s}));return Object.values(m).sort((a,b)=>b[2]-a[2])};
@@ -946,12 +1033,20 @@ function markSaved(ok,msg){const e=document.getElementById('sv');if(e){e.textCon
 // Daily sales figures are never adjusted by hand: they are always worked out again from the saved receipts
 // (earlier history that has no receipts is kept as a fixed starting amount per day). So a refund, a delete, a date change or a
 // sync between computers can never leave a minus figure or a figure that disagrees with the receipts.
-function dailyFix(){if(!DAILY.length)return;const L=new Map(),vat=1+(BZ.vat||0)/100;
-  SL.forEach(o=>{if(!o||!o.live||o.st=='refunded'||o.st=='deleted')return;const k=dKey(new Date(o.time)),t=+mk(o).t||0,e=L.get(k)||{s:0,t:0,g:0};e.s+=t;e.t+=1;e.g+=t/vat*.27;L.set(k,e)});
-  DAILY.forEach(x=>{const e=L.get(dKey(new Date(x.d)))||{s:0,t:0,g:0};
-    if(x.bs===undefined){x.bs=Math.max(0,(+x.s||0)-e.s);x.bt=Math.max(0,(+x.t||0)-e.t);x.bg=Math.max(0,(+x.gp||0)-e.g)}
+// The one rule for profit on a receipt, used by the dashboard and by Analytics, so they can never disagree.
+const saleProfit=r=>{const f=r.g?r.t/r.g:1;let pf=0;Object.entries(r.it||{}).forEach(([id,q])=>{const p=P[id-1];if(!p)return;const pr=(r.pr&&r.pr[id]!=null)?r.pr[id]:p[3];pf+=q*pr*f-q*(p[5]||0)});return pf};
+function dailyFix(){if(!DAILY.length)return;const L=new Map(),has=new Set();
+  // Every day that has receipts is worked out from those receipts (exactly what Analytics reads). Refunded and deleted receipts do not count.
+  // Only days with no receipts at all keep their saved starting amount (earlier history).
+  SL.forEach(o=>{if(!o)return;let r;try{r=mk(o);r.time=new Date(r.time);if(isNaN(r.time))return}catch(e){return}const k=dKey(r.time);has.add(k);if(r.st)return;const e=L.get(k)||{s:0,t:0,g:0};e.s+=+r.t||0;e.t+=1;e.g+=saleProfit(r);L.set(k,e)});
+  const EXD=new Map();EX.forEach(x=>{if(!x||!x[6])return;const d=new Date(x[6]);if(isNaN(d))return;const k=dKey(d);EXD.set(k,(EXD.get(k)||0)+(+x[5]||0))});
+  DAILY.forEach(x=>{const k=dKey(new Date(x.d));
+    if(x.bs===undefined){const e0=L.get(k)||{s:0,t:0,g:0};x.bs=Math.max(0,(+x.s||0)-e0.s);x.bt=Math.max(0,(+x.t||0)-e0.t);x.bg=Math.max(0,(+x.gp||0)-e0.g)}
     if(x.s<-.005||x.t<0){try{log('TOTALS_CORRECTED',ymd(x.d)+' · the daily total had a wrong minus figure and was recalculated from the receipts')}catch(_){}}
-    x.s=+((x.bs||0)+e.s).toFixed(2);x.t=Math.round((x.bt||0)+e.t);x.gp=+((x.bg||0)+e.g).toFixed(2);if(x.e<0)x.e=0})}
+    {const ex=EXD.get(k)||0;if(x.be===undefined)x.be=Math.max(0,(+x.e||0)-ex);x.e=+((x.be||0)+ex).toFixed(2)}
+    if(has.has(k)){const e=L.get(k)||{s:0,t:0,g:0};x.s=+e.s.toFixed(2);x.t=Math.round(e.t);x.gp=+e.g.toFixed(2)}
+    else{x.s=+(x.bs||0).toFixed(2);x.t=Math.round(x.bt||0);x.gp=+(x.bg||0).toFixed(2)}
+    if(x.e<0)x.e=0})}
 function ensureDays(){dailyFix();if(!DAILY.length)return;const d=new Date(DAILY[DAILY.length-1].d);d.setDate(d.getDate()+1);while(d<=D0()){DAILY.push({d:new Date(d),s:0,t:0,gp:0,e:0,bs:0,bt:0,bg:0});d.setDate(d.getDate()+1)}}
 function applyState(s){arrSet(P,s.P);arrSet(CU,s.CU);arrSet(SU,s.SU);arrSet(EX,s.EX);arrSet(CF,s.CF||[]);arrSet(SL,s.SL);arrSet(MV,s.MV);arrSet(LG,s.LG);arrSet(LY,s.LY);arrSet(AUD,s.AUD);arrSet(U,s.U);arrSet(IH,s.IH);arrSet(CAT,s.CAT);arrSet(BRAND,s.BRAND||[]);arrSet(DAILY,s.DAILY);arrSet(BIN,s.BIN||[]);lfb=s.lfb||null;objSet(ROLES,s.ROLES);objSet(BZ,s.BZ);held=s.held||[];rno=s.rno||0;arrSet(PM,s.PM||[]);CH.m=(s.CH&&s.CH.m)||[];CH.img=(s.CH&&s.CH.img)||{};migv=s.mig||1;if(s.AUTH)AUTH=s.AUTH;R=SL[0]?mk(SL[0]):BLANK;ensureDays();migrate()}
 async function saveNow(){if(!idbOK)return;try{if(!CL.on)markSaved(true,'Saving…');await IDB.put('kv',{...snap(),SB:sbRec()},'state');lastSaved=new Date();if(CL.on&&CL.ok===false)setSync('Offline: saved on this device only',0);if(!CL.on)markSaved(true,'All changes saved')}catch(e){markSaved(false,'Could not save: '+(e.name||'error'))}}
@@ -1594,11 +1689,17 @@ const adjExtra=()=>MV.filter(m=>m.type=='Adjustment').map(m=>m.ref);
 const outExtra=()=>MV.filter(m=>m.cr).map(m=>m.type);
 
 // ===== PRINTING: straight to the chosen printer =====
-const prCfg=()=>{try{return{auto:true,printer:'',copies:1,width:'80',mode:'windows',cols:0,cut:true,...(()=>{const o=JSON.parse(localStorage.getItem('hlb-print')||'{}');if(!o.v)o.auto=true;return o})(),silent:true}}catch(e){return{auto:true,printer:'',silent:true,copies:1,width:'80',mode:'windows',cols:0,cut:true}}};
+const prCfg=()=>{try{return{auto:true,printer:'',copies:1,width:'80',mode:'auto',cols:0,cut:true,...(()=>{const o=JSON.parse(localStorage.getItem('hlb-print')||'{}');if(!o.v)o.auto=true;if((o.v||0)<3&&o.mode=='windows')o.mode='auto';return o})(),silent:true}}catch(e){return{auto:true,printer:'',silent:true,copies:1,width:'80',mode:'auto',cols:0,cut:true}}};
+// Thermal receipt printers must get plain text: sent through the Windows driver as a picture, many of them print rows of Chinese-looking symbols.
+const THERMAL=/(pos|thermal|receipt|xprinter|xp-?\d|gprinter|gp-?\d|rongta|rp-?\d{2}|bixolon|srp-?\d|tm-?[tmu]\d|epson tm|tsp\d|star |citizen|ct-?s\d|zj-?\d|hprt|snbc|sewoo|\b(58|80)\s?(mm)?\b|mini|label)/i;
+// Which printer to use. If none was chosen, never fall into a "Save as PDF / OneNote / XPS" printer (they open a window): pick the receipt printer, else the default real printer.
+const VIRT=/(pdf|xps|onenote|fax|document writer|snagit|print to file|image writer|send to)/i;
+const prPick=()=>{const c=prCfg(),L=PRN||[];if(c.printer&&(!L.length||L.some(p=>p.name==c.printer)))return c.printer;const g=L.filter(p=>!VIRT.test(p.name));return(g.find(p=>THERMAL.test(p.name))||g.find(p=>p.def)||g[0]||L.find(p=>p.def)||{}).name||''};
+const prEff=c=>{if(c.mode=='escpos'||c.mode=='windows')return c.mode;if(c.width=='58')return'escpos';const n=prPick();return THERMAL.test(n)?'escpos':'windows'};
 const prD=()=>!!(window.hlbDesktop&&window.hlbDesktop.printHtml);
 let PRN=null;
 const prLoad=async()=>{if(!prD()){PRN=[];return}try{const r=await hlbDesktop.printers();PRN=Array.isArray(r)?r:[]}catch(e){PRN=[]}};
-const prOpts=sel=>{const l=PRN||[],d=l.find(x=>x.def);return`<option value="">Windows default printer${d?' ('+esc(d.label)+')':''}</option>${l.map(x=>`<option value="${esc(x.name)}" ${x.name==sel?'selected':''}>${esc(x.label)}</option>`).join('')}${sel&&!l.some(x=>x.name==sel)?`<option value="${esc(sel)}" selected>${esc(sel)} (not found on this computer)</option>`:''}`};
+const prOpts=sel=>{const l=PRN||[],d=l.find(x=>x.def);return`<option value="">Automatic: the receipt printer${prPick()?' ('+esc(prPick())+')':''}</option>${l.map(x=>`<option value="${esc(x.name)}" ${x.name==sel?'selected':''}>${esc(x.label)}</option>`).join('')}${sel&&!l.some(x=>x.name==sel)?`<option value="${esc(sel)}" selected>${esc(sel)} (not found on this computer)</option>`:''}`};
 // a complete little web page holding just the receipt, so it prints alone and at the right paper width
 const rcDoc=(r,width)=>{const old=rw;rw=width;let h;try{h=rcp(r)}finally{rw=old}
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n'),a4=width=='A4',mm=width=='58'?'50':'72';
@@ -1609,9 +1710,10 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
 window.printReceipt=async(r,o)=>{
   if(!r||r.empty)return false;
   const c=prCfg(),width=(o&&o.width)||c.width;
-  if(prD()&&c.mode=='escpos'&&hlbDesktop.printRaw){try{const res=await hlbDesktop.printRaw({printer:c.printer,data:escB64(escBytes(escLines(r,escCols({...c,width})),{cut:c.cut!==false})),copies:c.copies});if(res&&res.error){toast('The sale is saved. The printer did not print: '+res.error+' The receipt is on screen.','in');return false}return true}catch(e){toast('The sale is saved. The printer did not print. The receipt is on screen.','in');return false}}
+  if(prD()&&PRN===null)await prLoad();
+  if(prD()&&prEff(c)=='escpos'&&hlbDesktop.printRaw){try{const res=await hlbDesktop.printRaw({printer:prPick(),data:escB64(escBytes(escLines(r,escCols({...c,width})),{cut:c.cut!==false})),copies:c.copies});if(res&&res.error){toast('The sale is saved. The printer did not print: '+res.error+' The receipt is on screen.','in');return false}return true}catch(e){toast('The sale is saved. The printer did not print. The receipt is on screen.','in');return false}}
   const html=rcDoc(r,width);
-  if(prD()){const res=await hlbDesktop.printHtml({html,printer:c.printer,silent:c.silent,copies:c.copies,width});if(res&&res.error){toast('The sale is saved. The printer did not print: '+res.error+' The receipt is on screen.','in');return false}return true}
+  if(prD()){const res=await hlbDesktop.printHtml({html,printer:prPick(),silent:c.silent,copies:c.copies,width});if(res&&res.error){toast('The sale is saved. The printer did not print: '+res.error+' The receipt is on screen.','in');return false}return true}
   const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
   f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('The sale is saved. Use the Print button on the receipt.','in')}setTimeout(()=>f.remove(),60000)};f.srcdoc=html;return true};
 // the moment a sale is paid: print, stay on the POS ready for the next customer
@@ -1620,7 +1722,7 @@ window.afterSale=()=>{const c=prCfg(),r=R;toast('Sale saved · '+rn(r)+' · '+M(
 // anything else that calls window.print() (reports): use the chosen printer in the Windows program
 const _origPrint=window.print.bind(window);
 window.printAsk=()=>prD()?hlbDesktop.printPage({printer:prCfg().printer,silent:true,copies:1}).then(r=>{if(r&&r.error)toast(r.error,'er')}):_origPrint();
-window.print=()=>{if(!prD())return _origPrint();const c=prCfg();return hlbDesktop.printPage({printer:c.printer,silent:c.silent,copies:1}).then(r=>{if(r&&r.error)toast(r.error,'er')})};
+window.print=()=>{if(!prD())return _origPrint();const c=prCfg();return hlbDesktop.printPage({printer:prPick(),silent:c.silent,copies:1}).then(r=>{if(r&&r.error)toast(r.error,'er')})};
 
 
 // web version: a small Windows launcher that opens this site in Chrome or Edge in "kiosk printing" mode (prints to the default printer without the print window)
@@ -1633,17 +1735,17 @@ const printCard=()=>{if(!perm('Settings','E'))return'';const c=prCfg(),d=prD();
   return`<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">Printing <span style="font-weight:400;font-size:12px;color:var(--mut)">· this computer</span></h3>
   ${d?'':`<div class="note" style="text-align:left;padding:0 0 10px">A web browser shows its own print window unless it is opened in <b>direct printing</b> mode. The Windows program always prints straight away. For the web version on this computer: make your receipt printer the Windows default printer, then open the system with the shortcut below. Pressing Pay &amp; Print then prints at once, with no print window.<div style="margin-top:8px"><button type="button" class="btn p" onclick="prKiosk()">Get the direct-printing shortcut</button></div></div>`}
   <div class="set"><div style="grid-column:1/-1"><label>Printer for receipts and reports</label><div style="display:flex;gap:8px"><select id="pr-p" style="flex:1" ${d?'':'disabled'}>${prOpts(c.printer)}</select>${d?'<button type="button" class="btn" onclick="prRefresh()">Refresh list</button>':''}</div></div>
-  ${d?`<div style="grid-column:1/-1"><label>How should receipts be printed?</label><select id="pr-m" onchange="prSave(true);go('settings')"><option value="windows" ${c.mode=='windows'?'selected':''}>Standard: through the Windows printer driver</option><option value="escpos" ${c.mode=='escpos'?'selected':''}>Thermal receipt printer, text mode (choose this if receipts print as strange symbols or Chinese-looking characters)</option></select>${c.mode=='escpos'?`<small style="color:var(--mut)">Text mode sends plain text and the printer’s own commands straight to the printer, so nothing can be mistaken for another language. The logo is not printed in this mode.</small>`:''}</div>`:''}
-  ${d&&c.mode=='escpos'?`<div><label>Characters per line</label><input id="pr-cl" type="number" min="24" max="64" value="${c.cols||''}" placeholder="auto: ${c.width=='58'?32:48}"></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pr-cut" style="width:auto;flex:none" ${c.cut!==false?'checked':''}> Cut the paper after each receipt</label>`:''}
+  ${d?`<div style="grid-column:1/-1"><label>How should receipts be printed?</label><select id="pr-m" onchange="prSave(true);go('settings')"><option value="auto" ${c.mode=='auto'?'selected':''}>Automatic (recommended)</option><option value="escpos" ${c.mode=='escpos'?'selected':''}>Thermal receipt printer: plain text mode</option><option value="windows" ${c.mode=='windows'?'selected':''}>Normal printer: through the Windows printer driver</option></select><small style="color:var(--mut)">${c.mode=='auto'?'Automatic: this printer will be used in <b>'+(prEff(c)=='escpos'?'plain text mode (thermal receipt printer)':'Windows driver mode')+'</b>. If receipts ever print strange symbols or Chinese-looking characters, choose “Thermal receipt printer: plain text mode”.':prEff(c)=='escpos'?'Text mode sends plain text and the printer’s own commands straight to the printer, so nothing can be mistaken for another language. The logo is not printed in this mode.':'Use this only for normal office printers. A thermal receipt printer may print strange symbols in this mode.'}</small></div>`:''}
+  ${d&&prEff(c)=='escpos'?`<div><label>Characters per line</label><input id="pr-cl" type="number" min="24" max="64" value="${c.cols||''}" placeholder="auto: ${c.width=='58'?32:48}"></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pr-cut" style="width:auto;flex:none" ${c.cut!==false?'checked':''}> Cut the paper after each receipt</label>`:''}
   <div><label>Receipt paper</label><select id="pr-w">${[['58','58 mm roll'],['80','80 mm roll'],['A4','A4 sheet']].map(x=>`<option value="${x[0]}" ${c.width==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
   <div><label>Copies</label><input id="pr-c" type="number" min="1" max="5" value="${c.copies}"></div>
   <label style="display:flex;gap:8px;align-items:center;grid-column:1/-1"><input type="checkbox" id="pr-a" style="width:auto;flex:none" ${c.auto?'checked':''}> Pay &amp; Print: print the receipt straight away when a sale is paid (no receipt screen, no print window)</label>
   ${d?`<p class="note" style="grid-column:1/-1;margin:0">Printing always goes straight to the printer chosen above (or the Windows default printer). No print window is shown.</p>`:''}</div>
   <div class="act" style="justify-content:flex-start"><button class="btn p" onclick="prSave()">Save</button><button class="btn" onclick="prTest()">Print the latest receipt as a test</button><button class="btn" onclick="printTestPage()">Print a test page</button></div>
-  ${d&&c.mode=='escpos'?(()=>{const o=SL.find(x=>!x.st)||SL[0];let t='';try{t=o?escPreview(mk(o),escCols(c)):'Make a sale to see a preview.'}catch(e){t='Preview unavailable.'}return`<details class="fold" style="margin-top:12px"><summary><span>Preview of the text-mode receipt</span></summary><pre style="margin:0;white-space:pre;overflow:auto;font:12px/1.3 Consolas,monospace">${esc(t)}</pre></details>`})():''}</div>`};
+  ${d&&prEff(c)=='escpos'?(()=>{const o=SL.find(x=>!x.st)||SL[0];let t='';try{t=o?escPreview(mk(o),escCols(c)):'Make a sale to see a preview.'}catch(e){t='Preview unavailable.'}return`<details class="fold" style="margin-top:12px"><summary><span>Preview of the text-mode receipt</span></summary><pre style="margin:0;white-space:pre;overflow:auto;font:12px/1.3 Consolas,monospace">${esc(t)}</pre></details>`})():''}</div>`};
 window.prRefresh=async()=>{await prLoad();const e=$('#pr-p');if(e)e.innerHTML=prOpts(prCfg().printer);toast(PRN.length?PRN.length+' printer'+(PRN.length>1?'s':'')+' found':'No printers found. Check they are installed in Windows.',PRN.length?'ok':'er')};
 window.prSave=quiet=>{const n={auto:$('#pr-a').checked,printer:d0($('#pr-p'),'value',''),silent:true,copies:Math.min(5,Math.max(1,Math.floor(+$('#pr-c').value)||1)),width:$('#pr-w').value,mode:$('#pr-m')?$('#pr-m').value:prCfg().mode,cols:$('#pr-cl')?Math.min(64,Math.max(0,Math.floor(+$('#pr-cl').value)||0)):prCfg().cols,cut:$('#pr-cut')?$('#pr-cut').checked:prCfg().cut};
-  n.v=2;localStorage.setItem('hlb-print',JSON.stringify(n));rw=n.width;if(quiet===true)return;log('UPDATE','Printing set to '+(n.printer||'Windows default printer')+(n.auto?'; receipts print straight away':'; receipts shown on screen'));toast('Printing settings saved')};
+  n.v=3;localStorage.setItem('hlb-print',JSON.stringify(n));rw=n.width;if(quiet===true)return;log('UPDATE','Printing set to '+(n.printer||'Windows default printer')+(n.auto?'; receipts print straight away':'; receipts shown on screen'));toast('Printing settings saved')};
 const d0=(e,k,dv)=>e&&!e.disabled?e[k]:(e?prCfg().printer:dv);
 window.prTest=()=>{prSave(true);const o=SL.find(x=>!x.st)||SL[0];if(!o)return toast('Make a sale first, then test printing','er');printReceipt(mk(o)).then(ok=>{if(ok)toast(prD()?'Test receipt sent to the printer':'Print window opened')})};
 
@@ -1658,25 +1760,25 @@ const niceMax=v=>{if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v))
 
 // ---------- data ----------
 let ANC={sig:'',rows:[]};
-const anRows=()=>{const sig=SL.length+':'+SL.reduce((a,o)=>a+(o.st?1:0),0);if(ANC.sig!=sig){const rows=[];SL.forEach(o=>{try{const r=mk(o);r.time=new Date(r.time);if(!isNaN(r.time))rows.push(r)}catch(e){}});ANC={sig,rows}}return ANC.rows};
+const anRows=()=>{const sig=SL.length+':'+SL.reduce((a,o)=>a+(o.st?1:0)+((+new Date(o.time)||0)%1e9)+(+o.rv||0)+(o.d||0)+(o.da||0),0)+':'+P.reduce((a,p)=>a+(+p[3]||0)+(+p[5]||0),0);if(ANC.sig!=sig){const rows=[];SL.forEach(o=>{try{const r=mk(o);r.time=new Date(r.time);if(!isNaN(r.time))rows.push(r)}catch(e){}});ANC={sig,rows}}return ANC.rows};
 const anPeriod=()=>{const now=new Date();let a,b,label,prevA,prevB,prevLabel;
   if(AN.mode=='year'){const y=AN.year||now.getFullYear();a=new Date(y,0,1);b=new Date(y+1,0,1);label=String(y);prevA=new Date(y-1,0,1);prevB=a;prevLabel=String(y-1)}
   else if(AN.mode=='custom'&&AN.from&&AN.to&&AN.to>=AN.from){a=new Date(AN.from+'T00:00');b=new Date(new Date(AN.to+'T00:00').getTime()+864e5);const f=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});label=f(a)+' to '+f(new Date(b-864e5));const len=b-a;prevA=new Date(a-len);prevB=a;prevLabel='the period before'}
   else{const ym=AN.ym||(now.getFullYear()+'-'+pad2(now.getMonth()+1)),[y,m]=ym.split('-').map(Number);a=new Date(y,m-1,1);b=new Date(y,m,1);label=MON[m-1]+' '+y;prevA=new Date(y,m-2,1);prevB=a;prevLabel=MON[(m+10)%12]+' '+(m==1?y-1:y)}
   let partial=false,done=0;if(now>=a&&now<b){partial=true;done=Math.max(1,Math.ceil((now-a)/864e5));prevB=new Date(Math.min(prevB.getTime(),prevA.getTime()+done*864e5));prevLabel+=' (the same '+done+' day'+(done==1?'':'s')+')'}
   return{a,b,label,prevA,prevB,prevLabel,now,partial,done,days:Math.round((b-a)/864e5)}};
-const anAgg=(rows,a,b)=>{const g={n:0,sales:0,received:0,credit:0,units:0,profit:0,refN:0,refAmt:0,walk:0,cust:new Map(),day:new Map(),meth:new Map(),prod:new Map(),cat:new Map(),dow:Array(7).fill(0),dowN:Array(7).fill(0),hour:Array(24).fill(0)};
+const anAgg=(rows,a,b)=>{const g={gross:0,disc:0,n:0,sales:0,received:0,credit:0,units:0,profit:0,refN:0,refAmt:0,walk:0,cust:new Map(),day:new Map(),meth:new Map(),prod:new Map(),cat:new Map(),dow:Array(7).fill(0),dowN:Array(7).fill(0),hour:Array(24).fill(0)};
   rows.forEach(r=>{const t=r.time;if(t<a||t>=b)return;
     if(r.st=='refunded'){g.refN++;g.refAmt+=r.t;return}if(r.st)return;
-    g.n++;g.sales+=r.t;
+    g.n++;g.sales+=r.t;g.gross+=r.g;g.disc+=r.g-r.t;
     const lines=(r.pl&&r.pl.length)?r.pl:null,cr=r.credit!=null?+r.credit||0:(lines?lines.filter(l=>l.m=='Credit').reduce((x,l)=>x+(+l.a||0),0):(r.m=='Credit'?r.t:0)),recv=Math.max(0,r.t-cr);
     g.received+=recv;g.credit+=cr;
     if(lines)lines.forEach(l=>{if(l.m!='Credit')g.meth.set(l.m,(g.meth.get(l.m)||0)+(+l.a||0))});else if(r.m!='Credit'&&recv>0)g.meth.set(r.m,(g.meth.get(r.m)||0)+recv);
     if(cr>0)g.meth.set('On credit (not yet paid)',(g.meth.get('On credit (not yet paid)')||0)+cr);
     const f=r.g?r.t/r.g:1;
-    Object.entries(r.it||{}).forEach(([id,q])=>{const p=P[id-1];if(!p)return;const pr=(r.pr&&r.pr[id]!=null)?r.pr[id]:p[3],rev=q*pr*f,name=(r.nm&&r.nm[id])||p[1];
+    Object.entries(r.it||{}).forEach(([id,q])=>{const p=P[id-1];if(!p)return;const pr=(r.pr&&r.pr[id]!=null)?r.pr[id]:p[3],rev=q*pr,net=rev*f,name=(r.nm&&r.nm[id])||p[1];
       g.units+=q;const e=g.prod.get(id)||{id,name,cat:p[4],units:0,rev:0,cost:0};e.units+=q;e.rev+=rev;e.cost+=q*(p[5]||0);g.prod.set(id,e);
-      const ce=g.cat.get(p[4])||{units:0,rev:0};ce.units+=q;ce.rev+=rev;g.cat.set(p[4],ce);g.profit+=rev-q*(p[5]||0)});
+      const ce=g.cat.get(p[4])||{units:0,rev:0};ce.units+=q;ce.rev+=rev;g.cat.set(p[4],ce);g.profit+=net-q*(p[5]||0)});
     if(r.c&&r.c!='Walk-in customer'){const e=g.cust.get(r.c)||{name:r.c,n:0,amt:0,last:t};e.n++;e.amt+=r.t;if(t>e.last)e.last=t;g.cust.set(r.c,e)}else g.walk++;
     const k=dKey(t),de=g.day.get(k)||{amt:0,n:0};de.amt+=r.t;de.n++;g.day.set(k,de);
     g.dow[t.getDay()]+=r.t;g.dowN[t.getDay()]++;g.hour[t.getHours()]+=r.t});
@@ -1781,7 +1883,7 @@ V.analytics=()=>{const V0=anBuild(),{d,p,pd,mo,dayList,fcl,salesF,nF,cF,demand}=
   <div class="card fxw afade"><h3 style="margin-top:0">Busiest hours of the day</h3><div style="color:var(--mut);font-size:13px;margin-bottom:6px">Money taken in each hour.</div>${svgBars({labels:d.hour.map((_,i)=>i+'h'),series:[{name:'Sales (GH₵)',color:anPal[5],values:d.hour}],fmt:M,h:200,maxLabels:12})}</div></div>
   <div class="card fxw afade" style="margin-bottom:14px"><h3 style="margin-top:0">Month by month, and what we expect next</h3><div style="color:var(--mut);font-size:13px;margin-bottom:6px">Solid bars are real sales for each full month. Dashed bars are the forecast for this month and the next two.</div>${trend||'<p class="note">There is no sales history yet.</p>'}${hasFc?legend([{name:'Real sales',color:anPal[0]},{name:'Forecast (dashed)',color:anPal[0]}]):''}${mo.cur?`<p style="margin:8px 0 0">So far this month: <b>${M(mo.cur.sales)}</b> from ${mo.cur.n} sale${mo.cur.n==1?'':'s'}${hasFc?`, on pace for about <b>${M(mo.cur.sales/Math.max(1,now.getDate())*new Date(now.getFullYear(),now.getMonth()+1,0).getDate())}</b> by the end of the month`:''}.</p>`:''}${hasFc?`<div style="margin-top:10px">${fcTable}</div>`:''}${fcWhy}</div>
   <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">Customers who bought <span style="font-weight:400;color:var(--mut)">· ${custs.length}</span></h3><div style="color:var(--mut);font-size:13px">Everyone who bought in this period, biggest spenders first.</div></div><div style="display:flex;gap:8px"><input class="s" id="an-cq" placeholder="Search a customer…" value="${esc(AN.cq)}" oninput="anCQ(this.value)" style="max-width:200px">${exp?'<button class="btn" onclick="anCsv(\'customers\')">Download CSV</button>':''}</div></div><div id="an-ct" style="margin-top:8px">${anCustTable(custs)}</div></div>
-  <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">Products sold <span style="font-weight:400;color:var(--mut)">· ${prods.length}</span></h3><div style="color:var(--mut);font-size:13px">Every product that sold in this period.</div></div>${exp?'<button class="btn" onclick="anCsv(\'products\')">Download CSV</button>':''}</div><div style="margin-top:8px">${prods.length?tb(['Product','Category','Sold','Money','Share'],prods.map(x=>[esc(x.name),esc(x.cat),x.units,M(x.rev),d.sales?Math.round(x.rev/d.sales*100)+'%':'—'])):'<p class="note">No products sold in this period.</p>'}</div></div>
+  <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div><h3 style="margin:0">Products sold <span style="font-weight:400;color:var(--mut)">· ${prods.length}</span></h3><div style="color:var(--mut);font-size:13px">Every product that sold in this period, at its selling price (number sold × price).${d.disc>.005?` Discounts and points used at the till (${M(d.disc)}) are taken off in the sales total, so the products add up to ${M(d.gross)} before them.`:''}</div></div>${exp?'<button class="btn" onclick="anCsv(\'products\')">Download CSV</button>':''}</div><div style="margin-top:8px">${prods.length?tb(['Product','Category','Sold','Money','Share'],prods.map(x=>[esc(x.name),esc(x.cat),x.units,M(x.rev),d.gross?Math.round(x.rev/d.gross*100)+'%':'—'])):'<p class="note">No products sold in this period.</p>'}</div></div>
   <div class="card"><h3 style="margin-top:0">Stock we are likely to need</h3><div style="color:var(--mut);font-size:13px;margin-bottom:6px">Based on how fast each product sold over the last ${V0.m3n||0} full month${V0.m3n==1?'':'s'}. “Months of stock” is how long today's stock would last at that speed.</div>${demand.length?tb(['Product','Sold per month','Expect next month','In stock now','Months of stock','Advice'],demand.map(x=>[esc(x.name),x.avg.toFixed(1),x.exp,x.stock,x.cover>=99?'—':x.cover.toFixed(1),bd(x.advice,x.advice=='OK'?'ok':x.advice=='Order soon'?'wn':'er')])):'<p class="note" style="text-align:left;padding:0">This appears once there is at least one full month of sales history.</p>'}</div>`};
 const anCustTable=list=>{const q=AN.cq.trim().toLowerCase(),L=q?list.filter(x=>x.name.toLowerCase().includes(q)):list;return L.length?tb(['Customer','Purchases','Money spent','Average','Last purchase'],L.map(x=>[esc(x.name),x.n,M(x.amt),M(x.amt/x.n),x.last.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})])):'<p class="note">No customers found.</p>'};
 window.anCQ=v=>{AN.cq=v;if(ANV)$('#an-ct').innerHTML=anCustTable([...ANV.d.cust.values()].sort((a,b)=>b.amt-a.amt))};
@@ -1827,7 +1929,7 @@ const anReportDoc=()=>{const V=ANV||anBuild(),{d,p,pd,mo,dayList,fcl,salesF,dema
   ${demand.length?`<h2>Stock we are likely to need</h2>${tr(demand.slice(0,12).map(x=>[esc(x.name),x.avg.toFixed(1),x.exp,x.stock,x.cover>=99?'—':x.cover.toFixed(1),x.advice]),['Product','Sold per month','Expect next month','In stock','Months of stock','Advice'])}`:''}
   </body></html>`};
 window.printDoc=async(html,o)=>{o=o||{};
-  if(prD()){const c=prCfg(),res=await hlbDesktop.printHtml({html,printer:c.printer,silent:true,copies:1,width:'A4'});if(res&&res.error&&!/cancel/i.test(res.error))toast('Printing failed: '+res.error,'er');return}
+  if(prD()){const c=prCfg(),res=await hlbDesktop.printHtml({html,printer:prPick(),silent:true,copies:1,width:'A4'});if(res&&res.error&&!/cancel/i.test(res.error))toast('Printing failed: '+res.error,'er');return}
   const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('The sale is saved. Use the Print button on the receipt.','in')}setTimeout(()=>f.remove(),60000)};f.srcdoc=html};
 window.anPrint=()=>{if(!perm('Analytics','X'))return toast('You do not have export permission','er');anBuild();log('EXPORT','Analytics report printed · '+ANV.pd.label);printDoc(anReportDoc())};
 
@@ -2165,9 +2267,9 @@ const escB64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.
 const escPreview=(r,cols)=>escLines(r,cols).map(l=>{if(l.bc){const t='[ barcode '+l.bc+' ]';return ' '.repeat(Math.max(0,Math.floor((cols-t.length)/2)))+t}const s=l.s;return l.a=='c'?' '.repeat(Math.max(0,Math.floor((cols-(l.z?s.length*2:s.length))/2)))+s:s}).join('\n');
 const escTestLines=cols=>{const L=[],p=(s,o)=>L.push({s:escSan(s),...o});p(BZ.name,{a:'c',b:1});p('PRINTER TEST',{a:'c',b:1,z:1});L.push({s:'-'.repeat(cols)});p('ABCDEFGHIJKLMNOPQRSTUVWXYZ');p('abcdefghijklmnopqrstuvwxyz');p('0123456789  GH₵ 1,234.50  (VAT) x - /');L.push({s:'1234567890'.repeat(Math.ceil(cols/10)).slice(0,cols)});p('The line above has '+cols+' characters. If it wraps or is cut, change "Characters per line" in Settings.');L.push({s:'-'.repeat(cols)});p('If you can read this clearly, printing works.',{a:'c'});return L};
 window.printTestPage=async()=>{if($("#pr-a"))prSave(true);const c=prCfg(),cols=escCols(c);
-  if(prD()&&c.mode=='escpos'&&hlbDesktop.printRaw){const res=await hlbDesktop.printRaw({printer:c.printer,data:escB64(escBytes(escTestLines(cols),{cut:c.cut!==false})),copies:1});return res&&res.error?toast('Printing failed: '+res.error,'er'):toast('Test page sent to the printer')}
+  if(prD()&&prEff(c)=='escpos'&&hlbDesktop.printRaw){const res=await hlbDesktop.printRaw({printer:prPick(),data:escB64(escBytes(escTestLines(cols),{cut:c.cut!==false})),copies:1});return res&&res.error?toast('Printing failed: '+res.error,'er'):toast('Test page sent to the printer')}
   const html='<!doctype html><meta charset="utf-8"><style>body{font:12px/1.35 Consolas,monospace;margin:0;padding:2mm;width:72mm}pre{margin:0;white-space:pre-wrap}</style><pre>'+esc(escTestLines(cols).map(l=>l.s).join('\n'))+'</pre>';
-  if(prD()){const res=await hlbDesktop.printHtml({html,printer:c.printer,silent:c.silent,copies:1,width:c.width});return res&&res.error?toast('Printing failed: '+res.error,'er'):toast('Test page sent to the printer')}
+  if(prD()){const res=await hlbDesktop.printHtml({html,printer:prPick(),silent:c.silent,copies:1,width:c.width});return res&&res.error?toast('Printing failed: '+res.error,'er'):toast('Test page sent to the printer')}
   const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);f.onload=()=>{try{f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),60000)};f.srcdoc=html};
 
 // ===== MOVE STOCK between the warehouse and the shop floor (the total does not change) =====
@@ -2301,11 +2403,24 @@ const welCard=()=>{if(!isAdm())return'';const on=welOn(),n=(BZ.welQ||[]).length;
 ${welReal()?'':'<div class="note" style="margin-bottom:8px;color:var(--red)">This computer has no SMS settings, so welcome messages would have to wait. Set up the SMS provider above and tick “Use these settings on every computer”.</div>'}
 ${n?`<div class="note" style="margin-bottom:8px;color:var(--org)">${n} welcome message${n>1?'s are':' is'} waiting to be sent. ${welReal()?'<a class="lnk" onclick="welFlush().then(()=>toast(\'Sending…\',\'in\'))">Send now</a>':'Set up an SMS provider on this computer, or open the program on one that has it.'}</div>`:''}
 ${BZ.tel&&BZ.addr?'':'<div class="note" style="margin-bottom:8px;color:var(--org)">Add your shop phone and address in Settings so they appear in this message.</div>'}
-<textarea id="wel-m" style="${SMSTA};min-height:84px" oninput="welLive()">${esc(welMsg())}</textarea><div class="chips" style="margin:8px 0 0"><span style="color:var(--mut);font-size:13px;align-self:center">Insert:</span>${[['{name}','First name'],['{business}','Business name'],['{phone}','Shop phone'],['{address}','Address']].map(x=>`<button type="button" class="btn" style="padding:4px 10px" onclick="welIns('${x[0]}')">${x[1]}</button>`).join('')}<button type="button" class="btn" style="padding:4px 10px" onclick="welReset()">Use the standard message</button></div>
+<textarea id="wel-m" style="${SMSTA};min-height:84px" oninput="welLive()">${esc(welMsg())}</textarea><div class="chips" style="margin:8px 0 0"><span style="color:var(--mut);font-size:13px;align-self:center">Insert:</span>${[['{name}','First name'],['{business}','Business name'],['{phone}','Shop phone'],['{address}','Address']].map(x=>`<button type="button" class="btn" style="padding:4px 10px" onclick="welIns('${x[0]}')">${x[1]}</button>`).join('')}<button type="button" class="btn g" style="padding:4px 10px" onclick="welSugOpen()">💡 Suggest wordings</button><button type="button" class="btn" style="padding:4px 10px" onclick="welShuffle()">🔄 Change wording</button><button type="button" class="btn" style="padding:4px 10px" onclick="welReset()">Use the standard message</button></div>
 <div id="wel-p" style="margin:10px 0;padding:10px;border-radius:10px;background:var(--bg);font-size:13px">${welPH(welMsg())}</div><div class="act" style="justify-content:flex-end"><button class="btn p" onclick="welSave()">Save welcome message</button></div></div>`};
 const welPH=t=>{const i=smsInfo(t),bad=smsBadTok(t);return'<b>Example:</b> '+esc(smsFill(t,{name:'Kofi Mensah',cust:null}))+'<div style="margin-top:6px;color:var(--mut)">'+i.len+' characters · '+i.parts+' SMS'+(i.parts>1?'es':'')+(bad.length?' · <span style="color:var(--red)">Unknown: '+esc(bad.join(' '))+'</span>':'')+'</div>'};const welPrev=()=>{const e=$('#wel-p');if(e)e.innerHTML=welPH($('#wel-m').value)};
 window.welLive=welPrev;window.welIns=t=>{const e=$('#wel-m'),a=e.selectionStart??e.value.length;e.value=e.value.slice(0,a)+t+e.value.slice(e.selectionEnd??a);e.focus();welPrev()};
 window.welReset=()=>{$('#wel-m').value=WELDEF();welPrev()};
+
+const WELSUG=()=>{const ad=BZ.addr?' You can find us at {address}.':'',tl=BZ.tel?' Call us on {phone}.':'';return[
+ 'Hi {name}, welcome to {business}! So glad to have you with us.'+ad+tl+' Thank you for choosing us!',
+ 'Welcome {name}! Thank you for joining {business}. We will take good care of you.'+ad+tl,
+ '{name}, you are now part of the {business} family. We are happy to have you.'+ad+tl+' See you soon!',
+ 'Hello {name}, thanks for signing up with {business}. We will send you news about new stock and offers now and then.'+ad,
+ 'Hi {name}! Great to meet you. Whatever you need, {business} is here for you.'+ad+tl,
+ 'Welcome to {business}, {name}. Good service and fair prices, that is our promise.'+ad+tl,
+ '{name}, thank you for trusting {business}. We look forward to serving you again and again.'+ad+tl,
+ 'Akwaaba {name}! Welcome to {business}. We are glad you are here.'+ad+tl+' Thank you!']};
+window.welShuffle=()=>{if(!isAdm())return;const t=$('#wel-m');if(!t)return;t.value=smsVar(WELSUG(),t.value);welPrev();toast('New wording. Press it again for another','in')};
+window.welSugOpen=()=>{if(!isAdm())return;const L=WELSUG();window.__wsug=L;$('#mo').innerHTML=`<div class="md" style="max-width:620px" onclick="event.stopPropagation()"><h3>Welcome message wordings</h3><p style="margin-top:0;color:var(--mut)">Pick the one that sounds most like you. It goes into the box, and you can still change it before you save.</p><div style="max-height:60vh;overflow:auto">${L.map((m,j)=>`<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 0;${j?'border-top:1px dashed var(--bd)':''}"><div style="font-size:13px;flex:1">${esc(m)}</div><button class="btn p" style="padding:4px 10px;flex:none" onclick="welSugUse(${j})">Use this</button></div>`).join('')}</div><div class="act"><button type="button" class="btn" onclick="cm()">Close</button></div></div>`;$('#mo').classList.add('show')};
+window.welSugUse=j=>{const m=(window.__wsug||[])[j];if(m==null)return;cm();const t=$('#wel-m');if(t){t.value=m;welPrev()}toast('Wording chosen. Press "Save welcome message" to keep it','in')};
 window.welToggle=v=>{if(!isAdm())return;BZ.wel=Object.assign({},BZ.wel,{on:!!v});log('UPDATE','Welcome message '+(v?'switched on':'switched off'));saveSoon();toast(v?'Welcome message is on':'Welcome message is off')};
 window.welSave=()=>{if(!isAdm())return;const t=$('#wel-m').value.trim();if(t.length<10)return toast('Write a longer message','er');if(smsBadTok(t).length)return toast('Unknown insert: '+smsBadTok(t).join(' '),'er');if(/\[[^\]]+\]/.test(t))return toast('Remove the [brackets] first','er');BZ.wel=Object.assign({},BZ.wel,{msg:t});log('UPDATE','Welcome message changed');saveSoon();toast('Welcome message saved')};
 
@@ -2329,6 +2444,39 @@ const smsEvents=y=>{const E=easter(y),add=(d,n)=>{const x=new Date(d);x.setDate(
  ['Christmas',new Date(y,11,25),['Merry Christmas {name}! Thank you for shopping with us this year. Enjoy the day with your family. From all of us at {business}.','{name}, Merry Christmas to you and your family! It has been a pleasure serving you this year. {business}.','Merry Christmas {name}! God bless you and your family. Thank you for trusting {business}.']],
  ['Boxing Day',new Date(y,11,26),['Hi {name}, hope you enjoyed Christmas! We are open at {business} if you need anything. Come and see us.']],
  ['New Year\'s Eve',new Date(y,11,31),['{name}, thank you for a wonderful year with {business}. We wish you a Happy New Year in advance, and a great one ahead!']]]};
+
+// A bigger bank of wordings. Every suggestion shows all of its wordings at once, so there is always a choice (works with or without internet).
+const SMSX={
+ "New Year's Day":["{name}, Happy New Year! Thank you for another year with {business}. Wishing you a great year ahead.","Happy New Year {name}! New year, new plans. Whatever you need for them, {business} is here for you.","Hi {name}, a blessed and prosperous New Year to you and your family. Thank you for your trust in {business}."],
+ "Valentine's Day":["{name}, Happy Valentine's Day! Treat someone special today. Pass by {business} and we will help you pick something nice.","Happy Valentine's {name}! Love is in the air and a gift is always welcome. Come and see us at {business}.","Hi {name}, wishing you a lovely Valentine's Day. From all of us at {business}."],
+ "Independence Day":["{name}, Happy Independence Day! Proud to serve you, Ghana. From {business}.","Happy 6th of March {name}! Enjoy the holiday with your loved ones. {business}.","Hi {name}, wishing you a happy Independence Day. Thank you for supporting a local business like {business}."],
+ "Good Friday":["Hi {name}, wishing you a peaceful and blessed Good Friday. {business}.","{name}, may this Good Friday bring you peace and rest. From all of us at {business}.","Blessed Good Friday {name}. Thank you for being part of the {business} family."],
+ "Easter":["Happy Easter {name}! May this season bring you hope and joy. From all of us at {business}.","{name}, wishing you a blessed Easter with family and friends. {business}.","Hi {name}, Happy Easter! Enjoy the long weekend. We will be glad to see you again at {business}."],
+ "Workers' Day":["{name}, Happy Workers' Day! Thank you for the hard work you do every day. {business}.","Happy Workers' Day {name}! Take a break and enjoy the holiday. From {business}.","Hi {name}, today we celebrate everyone who works hard. Happy Workers' Day from {business}."],
+ "Mother's Day":["Happy Mother's Day {name}! Wishing every mum a day full of love. {business}.","{name}, Happy Mother's Day! Still need a thoughtful gift? Pass by {business}.","Hi {name}, to all the mothers who keep us going: Happy Mother's Day. From {business}."],
+ "Republic Day":["{name}, Happy Republic Day! Enjoy the holiday. From all of us at {business}.","Happy Republic Day {name}! Thank you for your support this year. {business}.","Hi {name}, wishing you a restful Republic Day holiday. {business}."],
+ "Founders' Day":["{name}, Happy Founders' Day! Enjoy the holiday. {business}.","Happy Founders' Day {name}! Thank you for being part of our story. From {business}.","Hi {name}, wishing you and your family a lovely Founders' Day. {business}."],
+ "Black Friday":["{name}, Black Friday has started at {business}! [write your offer here]. Limited stock, so come early.","Hi {name}, our biggest prices of the year are on today at {business}: [write your offer here]. Don't miss it.","{name}, today only at {business}: [write your offer here]. Tell a friend too!"],
+ "Farmers' Day":["{name}, Happy Farmers' Day! Thank you to all who feed the nation. {business}.","Happy Farmers' Day {name}! Enjoy the day. From all of us at {business}.","Hi {name}, today we say thank you to our farmers. Happy Farmers' Day from {business}."],
+ "Christmas":["Merry Christmas {name}! Wishing you joy, peace and good health. Thank you for choosing {business}.","{name}, Merry Christmas! Enjoy the day with the people you love. With thanks from {business}.","Hi {name}, Merry Christmas to you and your family! We are grateful for your support this year. {business}."],
+ "Boxing Day":["{name}, hope your Christmas was wonderful! {business} is open today if you need anything.","Hi {name}, Happy Boxing Day! Pass by {business} and see what we have for you.","{name}, Happy Boxing Day! Thank you for the great year. Come and say hello at {business}."],
+ "New Year's Eve":["{name}, thank you for your support this year. Happy New Year in advance from {business}!","Hi {name}, one more day to go! It has been a pleasure serving you this year. {business} wishes you a happy New Year.","{name}, cheers to a great year and an even better one ahead. From all of us at {business}."],
+ "Your promo is running":["{name}, our offer is on at {business}: PROMO. Limited time, so pass by soon.","Hi {name}, PROMO. Available now at {business}. Tell a friend too!","{name}, don't miss this at {business}: PROMO. Come before it ends."],
+ "Your best seller this month":["{name}, our NAME is the one to get this month at {business}. GHS PRICE. Pass by and have a look.","Hi {name}, customers keep asking for the NAME. We have it at {business} for GHS PRICE.","{name}, looking for a good NAME? Ours is GHS PRICE at {business}. Come and see it."],
+ "Top products this month":["{name}, these are the favourites at {business} this month: LIST. Come and see.","Hi {name}, our best sellers this month: LIST. Find them at {business}.","{name}, wondering what to buy? Many customers picked LIST at {business}."],
+ "New stock has arrived":["Hi {name}, new at {business}: LIST. Be one of the first to get it.","{name}, we have restocked: LIST. Pass by {business} and take a look.","Good news {name}! LIST is back in stock at {business}."],
+ "Win back quiet customers":["Hi {name}, we have not seen you for a while and we would love to. Pass by {business} when you can.","{name}, thinking of you! Come and see what is new at {business}.","Hello {name}, it would be great to serve you again. {business} is open and we have new things."],
+ "Payment reminder":["Hello {name}, please remember the {balance} on your account at {business}. Thank you for your support.","Hi {name}, a gentle reminder that {balance} is still open at {business}. Kindly pay when you can. Thank you.","{name}, thank you for shopping on credit with us. Your balance at {business} is {balance}. We appreciate your help settling it."],
+ "Loyalty points reminder":["Hi {name}, you have {points} points at {business}. Come and turn them into savings.","{name}, your {points} points are waiting for you at {business}. Use them on your next visit.","Hello {name}, don't let your {points} loyalty points sit idle. Pass by {business} and use them."],
+ "Month-end shopping":["Hi {name}, payday is here. Treat yourself at {business}: [write your offer here].","{name}, month-end special at {business}: [write your offer here]. Come and see us.","Hi {name}, planning your month-end shopping? {business} has you covered. [write your offer here]"],
+ "Weekend shopping":["Hi {name}, happy weekend! {business} is open. Pass by if you need anything.","{name}, make your weekend easier. Come to {business} for what you need.","Hello {name}, we are open this weekend at {business}. See you soon!"],
+ "Simple thank-you":["{name}, thank you for your support. It means a lot to everyone at {business}.","Hi {name}, we are grateful to have you as a customer. Thank you from {business}.","Hello {name}, just a note to say thank you for choosing {business}. See you again soon!"]
+};
+const SMSEXTRA=[
+ {k:'feedback',title:'Ask how we are doing',why:'Any time',msg:["Hi {name}, thank you for shopping at {business}. How was your experience? Reply and tell us, we read every message.","{name}, we want to serve you better at {business}. Was there anything we could do better? Just reply to this message.","Hello {name}, your opinion matters to us at {business}. Tell us how we did on your last visit.","Hi {name}, was everything okay with your purchase from {business}? If not, reply and we will make it right.","{name}, thank you for your last visit to {business}. Any feedback for us? We would love to hear it."],aud:'recent',days:7,pri:11},
+ {k:'friend',title:'Bring a friend',why:'Any time',msg:["Hi {name}, love {business}? Tell a friend about us. Good service is best shared!","{name}, know someone who needs electronics or accessories? Send them to {business}, we will take good care of them.","Hello {name}, thank you for being with us. Please tell your friends about {business}.","Hi {name}, the best compliment is a friend sent our way. If someone needs anything, point them to {business}.","{name}, share {business} with family and friends. We will look after them like we look after you."],aud:'all',pri:12},
+ {k:'newweek',title:'Start of the week',why:'Any time',msg:["Hi {name}, happy new week! {business} is open and ready to serve you.","{name}, wishing you a productive week. If you need anything, {business} is here.","Good morning {name}! A new week at {business}. Pass by when you need anything.","Hi {name}, new week, fresh stock and the same good service at {business}.","{name}, start your week right. If you need anything, {business} is just a visit away."],aud:'all',pri:13}
+];
 window.smsSmart=()=>{const out=[],now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),day=864e5;
  const nice=n=>{n=+n;return Number.isInteger(n)?String(n):n.toFixed(2)};
  [...smsEvents(now.getFullYear()),...smsEvents(now.getFullYear()+1)].forEach(e=>{const dd=Math.round((e[1]-t0)/day);if(dd>=0&&dd<=3)out.push({hot:1,title:e[0]+(dd==0?' is today':dd==1?' is tomorrow':' is in '+dd+' days'),why:'Calendar',msg:e[2],aud:'all',pri:0})});
@@ -2346,10 +2494,26 @@ window.smsSmart=()=>{const out=[],now=new Date(),t0=new Date(now.getFullYear(),n
  if(now.getDate()>=25||now.getDate()<=2)out.push({title:'Month-end shopping',why:'It is payday time',msg:['Hi {name}, month-end is here. If you are planning to buy something, pass by {business}. [write your offer here]','{name}, payday shopping at {business}! [write your offer here] Come and see us.'],aud:'all',pri:8});
  if([5,6].includes(now.getDay()))out.push({title:'Weekend shopping',why:'Friday or Saturday',msg:['Hi {name}, we are open this weekend at {business}. Pass by if you need anything.','{name}, enjoy your weekend! {business} is open if you need anything for the house or the shop.'],aud:'all',pri:9});
  out.push({title:'Simple thank-you',why:'Any time',msg:['Hi {name}, thank you for shopping with {business}. We really appreciate you. See you again soon!','{name}, just saying thank you for your support. We appreciate you at {business}.'],aud:'all',pri:10});
- out.forEach(x=>{if(!Array.isArray(x.msg))x.msg=[x.msg];x.i=0});return out.sort((a,b)=>a.pri-b.pri)};
-window.smsIdeas=()=>{const L=smsSmart();window.__ideas=L;const who=a=>{const o=smsAudOpts.find(x=>x[0]==a);return o?o[1]:''};$('#mo').innerHTML=`<div class="md" style="max-width:640px" onclick="event.stopPropagation()"><h3>Suggested messages for today</h3><p style="margin-top:0;color:var(--mut)">Built from the calendar and your own sales and stock. Pick one and it goes into the message box with the right customers chosen. Nothing is sent until you press Send. Fill in anything in [brackets].</p><div style="max-height:60vh;overflow:auto;display:grid;gap:10px">${L.map((x,i)=>`<div class="card" style="padding:12px;${x.hot?'border-color:var(--org)':''}"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><b>${esc(x.title)}</b>${x.hot?' <span class="bg wn">Now</span>':''}<div style="font-size:12px;color:var(--mut)">${esc(x.why)} · to: ${esc(who(x.aud))}</div></div><button class="btn p" onclick="smsUseIdea(${i})">Use this</button></div><div style="margin-top:6px;font-size:13px" id="idm${i}">${esc(x.msg[0])}</div>${x.msg.length>1?`<a class="lnk" style="font-size:12px" onclick="ideaNext(${i})">Show another wording</a>`:''}</div>`).join('')}</div><div class="act"><button type="button" class="btn" onclick="cm()">Close</button></div></div>`;$('#mo').classList.add('show')};
+ SMSEXTRA.forEach(x=>out.push({...x,msg:x.msg.slice()}));
+ const top1=top[0]?P[top[0][0]-1]:null,promoT=(BZ.promo&&BZ.promo.text||'').trim().replace(/[.!\s]+$/,''),lst=(()=>{const a=[];MV.filter(m=>m.type=='Received'&&+new Date(m.t)>=+now-14*day&&m.q>0).forEach(m=>{const p=P[m.p-1];if(p&&!p[8]&&!a.includes(p))a.push(p)});return a.slice(0,3).map(p=>unE(p[1])).join(', ')})(),tl=top.map(x=>unE(P[x[0]-1][1])).join(', ');
+ out.forEach(x=>{if(!Array.isArray(x.msg))x.msg=[x.msg];const key=Object.keys(SMSX).find(k=>x.title==k||x.title.startsWith(k+' is '));if(key){SMSX[key].forEach(t=>{t=t.replace('PROMO',promoT).replace(/NAME/g,top1?unE(top1[1]):'').replace('PRICE',top1?nice(top1[3]):'').replace('LIST',x.title=='New stock has arrived'?lst:tl);if(!/NAME|PRICE|LIST|PROMO/.test(t)&&!x.msg.includes(t))x.msg.push(t)})}x.i=0});return out.sort((a,b)=>a.pri-b.pri)};
+
+// Click-to-change: rewrites a message with a different greeting, wording and ending every time, so there are far more than a few fixed choices.
+const SMSGR=['Hi {name},','Hello {name},','Dear {name},','Hey {name},','Good day {name},','Hello dear {name},','Hi there {name},','Greetings {name},'],
+ SMSCL=['',' Thank you.',' See you soon!',' We look forward to seeing you.',' Have a lovely day!',' God bless you.',' We appreciate you.'],SMSCN=['',' Have a lovely day!',' Stay blessed.',' We are here for you.',' Come and see us.',' Tell a friend too!',' Take care.',' Enjoy your day!'],
+ SMSNL=/^(Happy|Merry|Blessed|Black|Easter|Christmas|Akwaaba|Ghana|GHS|I|Mother|Valentine|Independence|Workers|Republic|Founders|Farmers|Good|Boxing|New|Welcome)\b/;
+const smsMixOne=(base,avoid)=>{const re=/^(?:Hi|Hello|Dear|Hey|Hello dear|Good (?:morning|day))\s*\{name\}[,!]\s*/i;let best=base;
+ for(let k=0;k<12;k++){let body=base,g=null;const m=base.match(re);if(m){body=base.slice(m[0].length);g=SMSGR[Math.floor(Math.random()*SMSGR.length)];if(g.endsWith(',')&&!SMSNL.test(body)&&!/^\{/.test(body))body=body[0].toLowerCase()+body.slice(1)}
+  let out=(g?g+' ':'')+body;const thx=/thank|god bless|see you|appreciate|look forward|lovely day|take care/i.test(out),L=thx?SMSCN:SMSCL,c=L[Math.floor(Math.random()*L.length)];
+  if(c&&!out.includes(c.trim())&&(out+c).length<=300)out+=c;
+  best=out;if(out!==avoid&&out!==base||k==11)break}
+ return best};
+const smsVar=(pool,avoid)=>{let m=avoid;for(let k=0;k<12&&(m==avoid||m==null);k++){const b=pool[Math.floor(Math.random()*pool.length)];m=smsMixOne(b,avoid)}return m};
+window.smsShuffle=()=>{let x=SMS.idea;if(!x){const L=smsSmart();x=L[0];SMS.aud=x.aud;if(x.days)SMS.days=x.days}SMS.idea={title:x.title,msg:x.msg,aud:x.aud,days:x.days};SMS.msg=smsVar(x.msg,SMS.msg);smsDraw();toast('New wording. Press it again for another','in')};
+window.ideaShuf=i=>{const x=(window.__ideas||[])[i];if(!x)return;x.cur=smsVar(x.msg,x.cur);const e=$('#ish'+i);if(e)e.textContent=x.cur};
+window.smsIdeas=()=>{const L=smsSmart();window.__ideas=L;const who=a=>{const o=smsAudOpts.find(x=>x[0]==a);return o?o[1]:''};$('#mo').innerHTML=`<div class="md" style="max-width:680px" onclick="event.stopPropagation()"><h3>Suggested messages for today</h3><p style="margin-top:0;color:var(--mut)">Built from the calendar and your own sales and stock. Press "Change" as many times as you like to get a new wording, and "Use this" on the one you like and it goes into the message box with the right customers chosen. Nothing is sent until you press Send. Fill in anything in [brackets].</p><div style="max-height:62vh;overflow:auto;display:grid;gap:12px">${L.map((x,i)=>`<div class="card" style="padding:12px;${x.hot?'border-color:var(--or)':''}"><div><b>${esc(x.title)}</b>${x.hot?' <span class="bg wn">Now</span>':''}<div style="font-size:12px;color:var(--mut)">${esc(x.why)} · to: ${esc(who(x.aud))} · ${x.msg.length} wordings</div></div><div style="margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--bg);display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div style="font-size:13px;flex:1" id="ish${i}">${esc(x.cur=smsVar(x.msg,''))}</div><div style="display:flex;gap:6px;flex:none"><button class="btn" style="padding:4px 10px" onclick="ideaShuf(${i})">🔄 Change</button><button class="btn p" style="padding:4px 10px" onclick="smsUseIdea(${i},-1)">Use this</button></div></div><div style="margin-top:4px">${x.msg.map((m,j)=>`<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:8px 0;${j?'border-top:1px dashed var(--bd)':''}"><div style="font-size:13px;flex:1">${esc(m)}</div><button class="btn p" style="padding:4px 10px;flex:none" onclick="smsUseIdea(${i},${j})">Use this</button></div>`).join('')}</div></div>`).join('')}</div><div class="act"><button type="button" class="btn" onclick="cm()">Close</button></div></div>`;$('#mo').classList.add('show')};
 window.ideaNext=i=>{const x=(window.__ideas||[])[i];if(!x)return;x.i=(x.i+1)%x.msg.length;$('#idm'+i).textContent=x.msg[x.i]};
-window.smsUseIdea=i=>{const x=(window.__ideas||[])[i];if(!x)return;const mg=x.msg[x.i||0];SMS.msg=mg;SMS.aud=x.aud;if(x.days)SMS.days=x.days;SMS.tab='Send';cm();smsDraw();toast(/\[[^\]]+\]/.test(mg)?'Fill in the [brackets] before sending':'Ready. Check it and press Send when you are happy','in')};
+window.smsUseIdea=(i,j)=>{const x=(window.__ideas||[])[i];if(!x)return;const mg=j==-1?(x.cur||x.msg[0]):x.msg[j==null?(x.i||0):j];SMS.idea={title:x.title,msg:x.msg,aud:x.aud,days:x.days};SMS.msg=mg;SMS.aud=x.aud;if(x.days)SMS.days=x.days;SMS.tab='Send';cm();smsDraw();toast(/\[[^\]]+\]/.test(mg)?'Fill in the [brackets] before sending':'Ready. Check it and press Send when you are happy','in')};
 // a promo the owner can switch on, which then shows up in the suggestions
 window.promoModal=()=>{if(!isAdm())return;const p=BZ.promo||{};$('#mo').innerHTML=`<div class="md" style="max-width:480px" onclick="event.stopPropagation()"><h3>Current promo</h3><p style="margin-top:0;color:var(--mut)">Write it as a sentence that fits after "Hi Kofi,". For example: all phone chargers are 10% off this week.</p><form novalidate onsubmit="return promoSave(event)"><div class="set"><div style="grid-column:1/-1"><label>Promo</label><input name="t" maxlength="120" value="${esc(p.text||'')}"></div><div><label>Last day (optional)</label><input name="u" type="date" value="${esc(p.until||'')}"></div><div><label style="display:block">Running</label><label><input type="checkbox" name="on" ${p.on?'checked':''}> Yes, suggest it</label></div></div><div class="err" id="er"></div><div class="act"><button type="button" class="btn" onclick="cm()">Cancel</button><button class="btn p">Save</button></div></form></div>`;$('#mo').classList.add('show')};
 window.promoSave=e=>{e.preventDefault();const f=e.target,t=f.t.value.trim();if(f.on.checked&&t.length<5){$('#er').textContent='Write the promo first.';return false}BZ.promo={text:t,until:f.u.value,on:f.on.checked};log('UPDATE','Promo '+(BZ.promo.on?'set: '+t:'switched off'));saveSoon();cm();toast('Promo saved');smsDraw();return false};
@@ -2436,7 +2600,7 @@ const smsSendCard=()=>{const r=smsRecips(),can_=perm('Send SMS','C');
     <div style="margin-top:12px"><label style="display:block;margin-bottom:4px">Other numbers (optional)</label><textarea id="sms-x" style="${SMSTA};min-height:70px" placeholder="One per line, or separated by commas" oninput="SMS.extra=this.value;smsLive()">${esc(SMS.extra)}</textarea></div>
     <div id="sms-sum" style="margin-top:10px">${smsSumHtml()}</div></div>
   <div class="card"><h3>2 · Your message</h3>
-    <div class="chips" style="margin-top:0"><button type="button" class="btn g" style="padding:4px 10px" onclick="smsIdeas()">💡 Suggest a message</button>${isAdm()?'<button type="button" class="btn" style="padding:4px 10px" onclick="promoModal()">'+(BZ.promo&&BZ.promo.on?'Edit promo':'Set a promo')+'</button>':''}<span style="color:var(--mut);font-size:13px;align-self:center">Insert:</span>${[['{name}','First name'],['{balance}','Amount owed'],['{points}','Loyalty points'],['{business}','Business name']].map(x=>`<button type="button" class="btn" style="padding:4px 10px" onclick="smsIns('${x[0]}')">${x[1]}</button>`).join('')}</div>
+    <div class="chips" style="margin-top:0"><button type="button" class="btn g" style="padding:4px 10px" onclick="smsIdeas()">💡 Suggest a message</button><button type="button" class="btn" style="padding:4px 10px" onclick="smsShuffle()" title="Get a different wording each time you click">🔄 Change wording</button>${isAdm()?'<button type="button" class="btn" style="padding:4px 10px" onclick="promoModal()">'+(BZ.promo&&BZ.promo.on?'Edit promo':'Set a promo')+'</button>':''}<span style="color:var(--mut);font-size:13px;align-self:center">Insert:</span>${[['{name}','First name'],['{balance}','Amount owed'],['{points}','Loyalty points'],['{business}','Business name']].map(x=>`<button type="button" class="btn" style="padding:4px 10px" onclick="smsIns('${x[0]}')">${x[1]}</button>`).join('')}</div>
     <textarea id="sms-m" style="${SMSTA};min-height:140px" placeholder="Hello {name}, thank you for shopping with ${esc(BZ.name)}…" oninput="smsLive()">${esc(SMS.msg)}</textarea>
     <div id="sms-c">${smsCounter()}</div>
     <p style="color:var(--mut);font-size:12px;margin:10px 0 0">Only message customers who agreed to hear from you. Keep it to one clear point and say who it is from.</p>
@@ -2490,7 +2654,7 @@ const MMNET=[['mtn-gh','MTN'],['vodafone-gh','Telecel'],['tigo-gh','AirtelTigo']
 const MMHOW='On MTN dial *170#. On Telecel or AirtelTigo dial *110#. Choose Transfer Money / Pay, enter the number above and the amount, then confirm with the PIN.';
 const mmDef=()=>({mode:'off',url:'',token:'',otp:true,shop:'',shopNum:'',how:MMHOW});
 const mmCfg=()=>{try{return{...mmDef(),...JSON.parse(localStorage.getItem('hlb-momo-cfg')||'{}')}}catch(e){return mmDef()}};
-const APPV='1.17.31';
+const APPV='1.17.38';
 const hubD=()=>window.hlbDesktop&&window.hlbDesktop.hubtel;
 let MMD={ready:false,available:false,id:'',account:'',callback:'',hasKey:false};
 const momoDirectLoad=async()=>{try{if(hubD()){const r=await hubD().info();if(!r.error)MMD={...r,ready:!!(r.id&&r.hasKey&&r.account&&r.callback)}}}catch(e){}};

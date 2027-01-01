@@ -1,5 +1,29 @@
 # Change log
 
+## 1.17.38
+- Click to change the wording: a new Change wording button next to Suggest a message (and one in the welcome message box), plus a Change button on every suggestion. Each click makes a new version with a different greeting, wording and ending, so there are dozens of different messages to pick from, not just a few. Works with or without internet.
+
+## 1.17.37
+- Suggested messages: every idea now shows 5 different wordings at once (3 or more for the new ideas), each with its own Use this button, instead of one at a time. Added new ideas: Ask how we are doing, Bring a friend, Start of the week. The wordings are built into the program, so they work with or without internet.
+- New customer welcome message: new Suggest wordings button with 8 different welcome messages to choose from.
+
+## 1.17.36
+- Fixed: in Analytics, products showed a slightly lower amount than number sold × price when a discount or points had been used on the sale (for example 25 antennas at GH₵ 130 did not show GH₵ 3,250). Products and categories now show the selling price, the same as the Dashboard, Reports and receipts. The sales total still has discounts taken off, and a short note under Products sold shows the discounts so everything adds up. Profit is still worked out after discounts.
+
+## 1.17.35
+- A nicer look all round (looks only, nothing works differently): cleaner side menu, softer cards and shadows, slimmer notice bars, smoother buttons and pop-up windows, tidier tables and headings, a stronger Pay button, and the same polish in dark mode and on phones.
+
+## 1.17.34
+- Fixed: the sales total for a month on the Dashboard did not match Analytics. Both now count exactly the same receipts: refunded and deleted receipts are left out, and every receipt counts on the day printed on it. Old sales that had no "live" mark were being skipped by the Dashboard; that is fixed. Sales, number of sales and profit now agree in both places, and stay in step after a refund, a delete or a date change.
+- Fixed: Analytics could keep showing old figures after a receipt's date or amount was edited. It now refreshes.
+- Fixed: expenses on the Dashboard and Reports could drift from Expenses after an edit, a date change or a delete. They are now worked out from the expense list, so Analytics and the Dashboard agree.
+
+## 1.17.33
+- **Printing goes straight to the receipt printer, with no print window.** If no printer has been chosen, the program no longer falls back to whatever Windows lists as the default, which is often "Microsoft Print to PDF" or "OneNote" and opens a Save window. It now picks the receipt printer by itself (or the first real printer), ignoring PDF, XPS, OneNote and fax printers. A printer you choose yourself in Settings is always respected; if a chosen printer has been removed, the program picks again. Nothing else changed.
+
+## 1.17.32
+- **No more Chinese-looking symbols on receipts.** Thermal receipt printers now get plain text by default. The printing mode is **Automatic**: if the printer looks like a receipt printer (names such as XP-80, POS-80, TM-T20, RP80, Rongta, Xprinter, 58mm/80mm), the receipt is sent as plain text with the printer's own commands, exactly as the printer expects, so nothing can be read as Chinese. Normal office printers still print through the Windows driver. Computers that had saved the old "Standard" mode are switched to Automatic once. In Settings → Printing, "How should receipts be printed?" shows which mode is being used and lets you force "Thermal receipt printer: plain text mode".
+
 ## 1.17.31
 - **SMS History charts: three views and date navigation.** Switch between **All messages**, **Bulk messages** (the campaigns you send) and **New customers** (the welcome messages sent when a customer is saved). Move through time with the arrows by **month** or **year**, pick **Custom dates**, or see **All time**. Every view shows messages sent, not sent and the success rate, and the fourth box counts **new customers keyed in** for the chosen period, with a comparison to the period before. New customers get their own chart (per day in a month, per month in a year). Welcome messages and scheduled messages are now counted in the charts too.
 
